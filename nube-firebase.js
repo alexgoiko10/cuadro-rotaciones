@@ -58,6 +58,14 @@ try{
     })),
     versiones:con(async antes=>(await F.getDocs(F.query(F.collection(ref,"versiones"),F.orderBy("rev","desc"),...(antes==null?[]:[F.startAfter(antes)]),F.limit(50))))
       .docs.map(d=>{ const v=d.data(); return {...v,cuando:v.cuando.toMillis()} })),
+    /* borra las anteriores a esa fecha menos la más reciente de ellas, en tandas (límite de las reglas) */
+    purgar:con(async limite=>{
+      const viejas=(await F.getDocs(F.query(F.collection(ref,"versiones"),F.where("cuando","<",F.Timestamp.fromMillis(limite)),F.orderBy("cuando","desc"),F.limit(200)))).docs.slice(1);
+      for(let i=0;i<viejas.length;i+=8){
+        const b=F.writeBatch(fs);
+        viejas.slice(i,i+8).forEach(d=>{ b.delete(F.doc(ref,"contenidos",d.id)); b.delete(d.ref) });
+        await b.commit();
+      } }),
     contenido:con(async rev=>{ const d=await F.getDoc(F.doc(ref,"contenidos",String(rev)));
       if(!d.exists()) throw new Error("Esa versión ya no existe."); return d.data().json }),
   };

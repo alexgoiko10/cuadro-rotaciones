@@ -13,7 +13,8 @@ let revVista=0;           // hasta qué versión de la nube se ve en pantalla
 let subiendo=false, tSubir=null, fallo=null, dejarOir=null, usuario=null, horaGuardado=null;
 
 /* Versiones: antes de un cambio se guarda aparte el plan que había, si la última versión tiene
-   más de 15 minutos o si el cambio es grande (Actualizar plan, restaurar una copia…). */
+   más de 15 minutos o si el cambio es grande (Actualizar plan, restaurar una copia…). Duran 7 días;
+   se conserva además la que estaba vigente hace justo una semana (dentroDePlazo, en la app). */
 const CADA=15*60000, CAMBIO_GRANDE=8, POR_PAGINA=50;
 let forzarVersion=false;
 
@@ -74,7 +75,15 @@ async function subir(){
     if(e.code==="sin-acceso") return expulsar();
     fallo=e; console.warn("No se ha podido guardar:",e); tSubir=setTimeout(subir,5000);
   }finally{ subiendo=false }
-  pintarNube(); integrar();
+  pintarNube(); integrar(); limpiarVersiones();
+}
+/* Borra las versiones de más de una semana, como mucho una vez por hora. Si las reglas publicadas
+   en Firebase son las de antes, no deja: no pasa nada, en la lista tampoco salen. */
+let ultimaLimpieza=0;
+function limpiarVersiones(){
+  if(Date.now()-ultimaLimpieza<3600000) return;
+  ultimaLimpieza=Date.now();
+  CR_NUBE.purgar(limiteVersiones()).catch(e=>console.warn("No se han podido borrar las versiones antiguas:",e.message));
 }
 const conLimite=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(Object.assign(new Error("Sin respuesta"),{code:"sin-red"})),ms))]);
 
@@ -141,7 +150,7 @@ function alRecibir(d){
   S=normalizar(soloDatos(n.estado)); PLAN_PREVIO=null;
   const movido=abrirEstado(lunesGenerado(S.plan));
   document.body.classList.add("dentro"); $("portada").innerHTML="";
-  pintarNube();
+  pintarNube(); limpiarVersiones();
   if(movido) guardarEquipo();
   if(!QUIEN) pedirNombre();
 }
@@ -153,6 +162,7 @@ function escuchar(){
   });
 }
 function cerrarTablero(){
+  cerrarPerfil();
   if(dejarOir){ dejarOir(); dejarOir=null }
   clearTimeout(tSubir); tSubir=null;
   BASE=null; NUBE_DOC=null; revVista=0; fallo=null;
@@ -219,7 +229,7 @@ function pantallaVacia(){
 
 /* ---------- Menú ---------- */
 $("menuMas").insertAdjacentHTML("beforeend",`<button id="btnUltimos" role="menuitem">Últimos cambios…<em>Quién ha cambiado qué, y cuándo</em></button>
-  <button id="btnVersiones" role="menuitem">Versiones anteriores…<em>Ver, descargar o recuperar un plan de antes</em></button>
+  <button id="btnVersiones" role="menuitem">Versiones anteriores…<em>Ver, descargar o recuperar el plan de cualquier momento de la última semana</em></button>
   <button id="btnSalir" role="menuitem">Cerrar sesión<em id="quienSoy"></em></button>`);
 $("btnSalir").onclick=async()=>{ if(sinSubir()) await subir(); if(!sinSubir()||confirm("Hay cambios sin guardar y se perderán. ¿Salir?")) CR_NUBE.salir() };
 $("btnUltimos").onclick=()=>{
@@ -233,19 +243,19 @@ $("btnUltimos").onclick=()=>{
 const fechaVersion=ms=>new Date(ms).toLocaleString("es-ES",{weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
 $("btnVersiones").onclick=async()=>{
   const pie=`<button class="btn" onclick="window.__cerrar()">Cerrar</button>`;
-  abrir("Versiones anteriores","Se guardan solas, como mucho cada 15 minutos, y siempre antes de un cambio grande","<p>Cargando…</p>",pie);
+  abrir("Versiones anteriores","Las de los últimos 7 días. Se guardan solas, cada 15 minutos como mucho y antes de un cambio grande","<p>Cargando…</p>",pie);
   $("dBody").innerHTML='<div id="vLista"></div><button class="btn sm" id="vMas">Ver más antiguas</button>';
   let ultima=null;
   const mas=async()=>{
     $("vMas").disabled=true; $("vMas").textContent="Cargando…";
     try{
-      const vs=await conLimite(CR_NUBE.versiones(ultima),20000), l=$("vLista"); if(!l) return;
+      const todas=await conLimite(CR_NUBE.versiones(ultima),20000), vs=dentroDePlazo(todas), l=$("vLista"); if(!l) return;
       l.insertAdjacentHTML("beforeend",vs.map(v=>`<div class="ultimo version"><div><b>${fechaVersion(v.cuando)}</b><br>Último cambio de ${esc(v.quien)}</div>
         <button class="btn sm" data-vbajar="${v.rev}" data-cuando="${v.cuando}">Descargar</button>
         <button class="btn sm" data-vver="${v.rev}" data-cuando="${v.cuando}">Recuperar…</button></div>`).join(""));
       if(!vs.length&&ultima===null) l.innerHTML="<p>Todavía no hay versiones: la primera se guarda con el próximo cambio.</p>";
       if(vs.length) ultima=vs[vs.length-1].rev;
-      $("vMas").disabled=false; $("vMas").textContent="Ver más antiguas"; $("vMas").hidden=vs.length<POR_PAGINA;
+      $("vMas").disabled=false; $("vMas").textContent="Ver más antiguas"; $("vMas").hidden=todas.length<POR_PAGINA||vs.length<todas.length||vs[vs.length-1].cuando<limiteVersiones();
     }catch(e){ if($("vMas")){ $("vMas").disabled=false; $("vMas").textContent="Reintentar"; aviso("No se han podido cargar las versiones: "+e.message) } }
   };
   $("vMas").onclick=mas; mas();

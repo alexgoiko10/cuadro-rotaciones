@@ -74,12 +74,15 @@ const Fusion = (() => {
       historial: lista(b.historial, m.historial, n.historial, canon, entero),
       config: valor(b.config, m.config, n.config),
     };
-    const { asignaciones: _a, liberadas: _l, ...pb } = b.plan, { asignaciones: _c, liberadas: _d, ...pm } = m.plan,
-      { asignaciones: _e, liberadas: _f, ...pn } = n.plan;
+    const resto = ({ asignaciones, liberadas, dias, ...r }) => r;
+    const pb = resto(b.plan), pm = resto(m.plan), pn = resto(n.plan);
     x.plan = Object.assign({}, valor(pb, pm, pn), {
       asignaciones: asignaciones(b.plan.asignaciones, m.plan.asignaciones, n.plan.asignaciones),
       liberadas: lista(b.plan.liberadas, m.plan.liberadas, n.plan.liberadas, canon, entero),
     });
+    /* los días sueltos, día a día y persona a persona */
+    if (b.plan.dias || m.plan.dias || n.plan.dias)
+      x.plan.dias = lista(b.plan.dias, m.plan.dias, n.plan.dias, d => d.sid + "|" + d.f, entero);
     /* la bolsa (EUROPA) va siempre la última, también si se ha añadido un proyecto */
     x.proyectos = x.proyectos.filter(p => !p.bolsa).concat(x.proyectos.filter(p => p.bolsa));
     /* nada puede apuntar a alguien o a un proyecto que otra persona ha borrado */
@@ -87,6 +90,7 @@ const Fusion = (() => {
     const vale = o => S.has(o.sid) && P.has(o.pid);
     x.plan.asignaciones = x.plan.asignaciones.filter(vale);
     x.plan.liberadas = x.plan.liberadas.filter(vale);
+    if (x.plan.dias) x.plan.dias = x.plan.dias.filter(d => S.has(d.sid) && (!d.pid || P.has(d.pid) || d.nombre));
     x.restricciones = x.restricciones.filter(r => (r.ambito === "supervisor" ? S : P).has(r.ref));
     x.supervisores = x.supervisores.map(s => (s.prefs || []).some(f => f.tipo === "proyecto" && !P.has(f.valor))
       ? { ...s, prefs: s.prefs.filter(f => f.tipo !== "proyecto" || P.has(f.valor)) } : s);
@@ -114,6 +118,7 @@ const Fusion = (() => {
     };
     dif(cuadro(a), cuadro(b), x => x.sid, nomS);
     dif(a.plan.liberadas, b.plan.liberadas, canon, (k, x) => nomS(x.sid));
+    dif(a.plan.dias || [], b.plan.dias || [], d => d.sid + "|" + d.f, (k, d) => nomS(d.sid));
     if (!igual(a.config, b.config)) nombres.add("las reglas generales");
     return [...nombres];
   }

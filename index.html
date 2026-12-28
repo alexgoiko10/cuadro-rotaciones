@@ -476,7 +476,7 @@ input.wk{width:38px;text-align:center;font-family:"IBM Plex Mono",monospace;padd
 .gin>.gr:first-child .gl{border-top-left-radius:12px}
 .gin>.gr.gs:nth-last-child(3) .gl{border-bottom-left-radius:12px}
 .gin>.gr.gs:nth-last-child(3),.gin>.gr.gcov:nth-last-child(3),.gin>.gempty{border-bottom:1px solid var(--line-2);border-radius:0 0 12px 12px}
-.gr{display:grid;grid-template-columns:var(--glab) repeat(var(--nw),minmax(20px,1fr));min-width:calc(var(--glab) + var(--nw)*20px);position:relative}
+.gr{display:grid;grid-template-columns:var(--glab) var(--gcols);min-width:calc(var(--glab) + var(--gmin));position:relative}
 @media (max-width:1500px){.gantt{--glab:180px}}
 .gr>*{grid-row:1}
 .gr .gl{grid-column:1;position:sticky;left:0;z-index:3;background:var(--paper);display:flex;align-items:center;gap:8px;padding:0 10px;
@@ -604,6 +604,118 @@ body.arrastrando,body.arrastrando *{user-select:none!important;-webkit-user-sele
 .hero .ht .loc .btn{color:#fff;background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.55);backdrop-filter:blur(2px)}
 .hero .ht .loc .btn:hover{background:rgba(0,0,0,.45);border-color:#fff}
 @media (max-width:700px){.form .dos,.form .tres{grid-template-columns:1fr}}
+/* ---- v11: días, meses, perfil completo ---- */
+:root{--aus:#D08A1D}
+.hm,.hs,.hd{border:0;background:none;font:inherit;color:var(--ink-2);cursor:pointer;padding:0;min-width:0;overflow:clip;white-space:nowrap;text-align:center}
+.hm:hover,.hs:hover,.hd:hover,.hs.ab{background:var(--accent-soft);color:var(--accent)}
+.hm:focus-visible,.hs:focus-visible,.hd:focus-visible{outline-offset:-2px}
+.hm{font-size:11px;font-weight:600;letter-spacing:.03em;padding:7px 6px 4px;border-left:1px solid var(--line);border-bottom:1px solid var(--line-2)}
+.hm.uno{padding-inline:0;font-size:9.5px;letter-spacing:0}
+.hm span{position:sticky;left:calc(var(--lab-w) + 8px);right:8px}
+.gantt .hm span{left:calc(var(--glab) + 8px)}
+.hm[aria-expanded=true]{color:var(--accent)}
+.hs{border-left:1px solid var(--line-2);font-variant-numeric:tabular-nums}
+.hs.mes,.hd.mes{border-left-color:var(--line)}
+.hs b{font-weight:600}.hs u{text-decoration:none}
+.gantt .hs:not(.ab){font-size:10.5px;padding:3px 0 7px}
+.gantt .hs:not(.ab) small,.gantt .hs:not(.ab) u{display:none}
+.gantt .hs:not(.ab) b{font-weight:400}
+#rejilla .hs{font-family:"IBM Plex Mono",monospace;font-size:11.5px}
+#rejilla .hs:not(.ab) small{display:block;font:400 9.5px "IBM Plex Sans",sans-serif;color:var(--ink-3)}
+.hs.ab{font-size:11px;padding:4px 2px;border-bottom:1px solid var(--line-2);color:var(--accent)}
+.hs.ab small{font-size:10px;font-family:"IBM Plex Sans",sans-serif;font-weight:400}
+.hd{border-left:1px solid var(--line-2);display:flex;flex-direction:column;align-items:center;font-size:10.5px;line-height:1.25;padding:3px 0 4px;font-variant-numeric:tabular-nums}
+.hd small{font-size:9px;color:var(--ink-3)}.hd b{font-weight:600}
+.hd.finde b{color:var(--ink-3);font-weight:400}
+.hd.esHoy{box-shadow:inset 0 -2px 0 var(--accent-2);color:var(--accent)}
+.row.head.porDias .cell.lab{min-height:0;padding-left:12px}
+.gr .gc.finde,.cell.finde,.row.proj .cell.finde{background:color-mix(in srgb,var(--ink-3) 9%,var(--paper))}
+.gr .gc.lunes,.cell.lunes{box-shadow:inset 1px 0 0 var(--line)}
+.gr.ghd.porDias>*{grid-row:auto}
+.cell:has(>.bar){padding:0}
+#rejilla .cell .cv{font-size:10px}
+/* una semana con varias cosas: el color de lo que más días ocupa y, debajo, el de cada día */
+.gb.mix,.bar.mix{position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 55%,transparent)}
+.bar.mix{width:calc(100% - 4px);margin:0 2px;border-radius:4px}
+.tira{position:absolute;left:1px;right:1px;bottom:1px;height:45%;display:flex;border-top:1.5px solid var(--paper);background:var(--paper)}
+.tira i{flex:1;display:block}
+.gx.mano,.otroDia{background:color-mix(in srgb,var(--c) 60%,var(--paper))!important;box-shadow:none}
+.bar.otroDia{height:11px}
+.cv.dif{position:relative}
+.cv.dif::after{content:"";position:absolute;right:1px;top:1px;border:3.5px solid;border-color:var(--warn) var(--warn) transparent transparent}
+.lg.mixta{background:linear-gradient(var(--ok-bar) 50%,var(--paper) 50% 58%,transparent 58%),linear-gradient(90deg,var(--ok-bar) 60%,var(--aus) 60%)}
+[data-edsup].gl,.row.sup .cell.lab[data-edsup],.dt .who[data-edsup]{cursor:pointer}
+.gl[data-edsup]:hover .gn,.cell.lab[data-edsup]:hover .sn,.who[data-edsup]:hover b,.ppl [data-edsup]:hover{text-decoration:underline}
+.wmes{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line-2);background:var(--panel-2);padding:6px 12px;font:600 12px inherit;font-family:inherit;cursor:pointer;color:var(--ink-2)}
+.wmes:hover{color:var(--accent)}
+.wsem{border:0;background:none;padding:0;font:inherit;text-align:left;cursor:pointer}
+.wsem span{color:var(--ink-3);font-size:11.5px}.wsem:hover b{color:var(--accent);text-decoration:underline}
+.wrow.dia{background:var(--panel);padding-block:5px}.wdia{padding-left:12px;font-size:12px;color:var(--ink-2)}.wdia.finde{color:var(--ink-3)}
+.dsel{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:8px}
+.dsel button{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:5px 0 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.3}
+.dsel button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent)}
+.dsel small{font-size:10px;color:var(--ink-3)}.dsel i{width:18px;height:5px;border-radius:3px;margin-top:3px}
+.ahora{font-size:12.5px;margin:0 0 14px;color:var(--ink-2)}
+/* ausencias y asignaciones, una debajo de la otra */
+.plegable+.plegable{margin-top:14px}
+.plegable>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 18px}
+.plegable>summary::-webkit-details-marker{display:none}
+.plegable>summary::before{content:"";width:8px;height:8px;border:solid var(--ink-2);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;flex:none}
+.plegable[open]>summary::before{transform:rotate(45deg)}
+.plegable>summary:hover{background:var(--panel)}
+.plegable>summary h2{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.plegable>summary .hint{font-size:12px;color:var(--ink-3)}
+.plegable .filtro{padding:0 18px 12px}.plegable .filtro input{max-width:280px}
+.plegable .lista-tbl{max-height:56vh;border-top:1px solid var(--line-2)}
+/* planes anteriores */
+.ultimo{padding:10px 0;border-bottom:1px solid var(--line-2);font-size:13px}
+.version{display:flex;gap:6px;align-items:center}.version>div{flex:1;margin:0;min-width:0;color:var(--ink-2)}
+#dBody>p{font-size:13px;line-height:1.5}
+/* perfil completo */
+body.conPerfil{overflow:hidden}
+.perfil{position:fixed;inset:0;z-index:58;background:var(--ground);overflow:auto}
+.pf{max-width:1480px;margin:0 auto;padding:16px;display:grid;gap:14px}
+.pf section{padding:16px 18px;min-width:0}
+.pf h2{margin:0 0 12px;font-size:16px;font-weight:700}
+.pf-cab{display:flex;align-items:center;gap:16px;padding:14px 18px;flex-wrap:wrap}
+.pf-cab .av{width:60px;height:60px;font-size:21px}
+.pf-nom{flex:1;min-width:220px}.pf-nom h1{margin:0;font-size:32px;line-height:1.15;letter-spacing:-.02em}
+.pf-nom p{margin:4px 0 0;color:var(--ink-2);font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pf-nom .tag{margin:0}
+.pf-dos{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+.pf-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px 18px;margin:0}
+.pf-dl dt{font-size:11.5px;color:var(--ink-3)}.pf-dl dd{margin:1px 0 0;font-size:13.5px;overflow-wrap:anywhere}
+.pf-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}.pf-h h2{margin:0}
+.pf-ct{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:7px 26px}
+.ct{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;min-height:28px}
+.ct input{width:130px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 7px;font:inherit}:root[data-theme=dark] .ct input{color-scheme:dark}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ct input{color-scheme:dark}}
+.ct>span:first-child{min-width:0}.ct>span:first-child{min-width:0;overflow-wrap:anywhere}
+.lapiz{border:0;background:none;color:var(--ink-3);cursor:pointer;padding:2px 5px;border-radius:4px}.lapiz:hover{color:var(--accent);background:var(--accent-soft)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;flex:none}
+.seg button{border:0;border-left:1px solid var(--line);background:var(--paper);min-width:28px;padding:3px 7px;font-size:12px;cursor:pointer;color:var(--ink-2)}
+.seg button:first-child{border-left:0}.seg button:hover{background:var(--accent-soft)}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--paper);font-weight:600}
+.pf-n{margin:12px 0 0;font-size:11.5px!important;color:var(--ink-3);line-height:1.5}
+.pf-nav{display:flex;gap:6px}
+.pf-cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:start}
+.mcal{table-layout:fixed;border-collapse:separate;border-spacing:2px;width:100%}
+.mcal caption{font-weight:700;font-size:14px;padding-bottom:6px;text-align:center}
+.mcal th{position:static;background:none;border:0;padding:0;text-align:center;font-size:10.5px;letter-spacing:0;font-weight:500}
+.mcal tr:hover td{background:none}
+.mcal td{padding:0;border:0;height:36px}
+.mcal button{width:100%;height:36px;border:1px solid transparent;border-radius:6px;background:none;cursor:pointer;padding:2px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;color:var(--ink-2);overflow:hidden}
+.mcal button b{font-size:12px;font-weight:600}.mcal button small{font-size:9px;height:10px}
+.mcal .p,.mcal .a{background:color-mix(in srgb,var(--c) 34%,var(--paper));color:var(--ink);border-color:color-mix(in srgb,var(--c) 70%,var(--paper))}
+.mcal .p.fut,.mcal .a.fut{background:color-mix(in srgb,var(--c) 12%,var(--paper));border-color:color-mix(in srgb,var(--c) 35%,var(--paper));color:var(--ink-2)}
+.mcal .l{background:var(--panel)}
+.mcal .sr{color:var(--ink-3)}.mcal .sr small::before{content:"–"}
+.mcal .finde b{font-weight:400}
+.mcal .esHoy{box-shadow:0 0 0 2px var(--accent-2)}
+.mcal button:not([disabled]):hover{border-color:var(--accent)}
+.mcal button[disabled]{cursor:default}
+.pf-ley{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:12.5px;color:var(--ink-2)}
+.pf-ley span{display:flex;align-items:center;gap:6px}.pf-ley i{width:12px;height:12px;border-radius:3px}.pf-ley b{color:var(--ink)}
+@media (max-width:1000px){.pf-dos{grid-template-columns:1fr}.pf-cal{gap:14px}}
+@media (max-width:820px){.pf-cal{grid-template-columns:1fr;max-width:420px}.pf{padding:8px}.pf-nom h1{font-size:25px}}
 </style>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="equipo.css">
@@ -618,8 +730,7 @@ body.arrastrando,body.arrastrando *{user-select:none!important;-webkit-user-sele
       <button class="tab on" data-v="plan"><svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14h3"/></svg>Planificación</button>
       <button class="tab" data-v="proyectos"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h4"/></svg>Proyectos y necesidades</button>
       <button class="tab" data-v="supervisores"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5c1.9.8 3 2.7 3 5.5"/></svg>Supervisores</button>
-      <button class="tab" data-v="ausencias"><svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M9.5 13.5l5 5M14.5 13.5l-5 5"/></svg>Ausencias</button>
-      <button class="tab" data-v="asignaciones"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Asignaciones</button>
+      <button class="tab" data-v="ausencias" title="Ausencias y asignaciones fijas"><svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M9.5 13.5l5 5M14.5 13.5l-5 5"/></svg>Ausencias y asignaciones</button>
       <button class="tab" data-v="restricciones"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 13h5M15.5 15.5l2 2M17.5 15.5l-2 2"/></svg>Restricciones</button>
       <button class="tab" data-v="capacidad"><svg class="ico" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5M4 20.5h16"/></svg>Capacidad</button>
     </nav>
@@ -652,6 +763,7 @@ body.arrastrando,body.arrastrando *{user-select:none!important;-webkit-user-sele
           <button id="btnRehacer" role="menuitem">Rehacer desde cero…<em>Recalcula los equipos conservando solo lo anclado (asignaciones fijas incluidas) y lo congelado</em></button>
           <button id="btnMenuExcel" role="menuitem">Importar desde Excel…<em>Solo para cargar una plantilla antigua: sustituye equipo, cartera, vetos y ausencias</em></button>
           <button id="btnQuien" role="menuitem">Cambiar mi nombre…<em>El nombre que ven los demás cuando guardas</em></button>
+          <button id="btnPlanes" role="menuitem">Planes anteriores…<em>Ver, descargar o recuperar el plan de cualquier momento de la última semana</em></button>
           <button id="btnAnclarBloque" role="menuitem">Anclar próximas semanas…<em>Anclar o desanclar de una vez los bloques que empiezan pronto</em></button>
         </div>
       </div>
@@ -682,7 +794,8 @@ body.arrastrando,body.arrastrando *{user-select:none!important;-webkit-user-sele
           <div class="panel" id="vistaGeneral" hidden>
             <div class="panel-head">
               <h2>Ocupación semanal por proyecto</h2>
-              <span class="hint">Clic en una barra para anclar o liberar · clic en una celda roja para saber por qué no se cubre</span>
+              <span class="hint">Clic en una semana o en un mes para verlo día a día · en un nombre, su perfil · en una barra, anclar o liberar · en una celda roja, por qué no se cubre</span>
+              <span id="btnAgrupar"></span>
               <button class="btn sm" id="btnGrande" title="Ver la rejilla a pantalla completa (Esc para salir)">
                 <svg class="ico" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Pantalla completa</span></button>
             </div>
@@ -696,6 +809,7 @@ body.arrastrando,body.arrastrando *{user-select:none!important;-webkit-user-sele
               <span><i class="lg" style="box-shadow:inset 0 0 0 2px var(--pin);border-radius:3px"></i> Anclado (el motor no lo toca)</span>
               <span><i class="lg" style="box-shadow:inset 0 0 0 2px var(--bad);border-radius:3px"></i> En conflicto (decide tú)</span>
               <span><i class="lg" style="background:repeating-linear-gradient(45deg,var(--line),var(--line) 2px,transparent 2px,transparent 4px)"></i> Descanso de rotación</span>
+              <span><i class="lg mixta"></i> Varias cosas esa semana: arriba, lo que más días ocupa; abajo, cada día</span>
             </div>
           </div>
         </div>
@@ -735,10 +849,10 @@ body.arrastrando,body.arrastrando *{user-select:none!important;-webkit-user-sele
           de la obra; y antes quien la tiene en sus <b>Preferencias</b> (1º, 2º, 3º: proyecto, país o región, cerca de su base; y resta un país que no quiere). Los <b>externos</b> solo entran cuando no queda nadie de la casa libre y elegible.<br>
           <b>Sin rotación</b> (lo normal): cada uno se queda en su obra mientras haga falta, también fuera de España, y los descansos
           se marcan como ausencias en la cuadrícula de Disponibilidad (pestaña Supervisores). <b>Con rotación</b>, fuera de España se hace el ciclo de arriba con su descanso.
-          <b>Ausencias:</b> cada una dice si es <b>reemplazable</b> (pestaña Ausencias). Si lo es, entra un <b>relevo</b> en su obra solo hasta
+          <b>Ausencias:</b> cada una dice si es <b>reemplazable</b> (pestaña Ausencias y asignaciones). Si lo es, entra un <b>relevo</b> en su obra solo hasta
           que vuelve (barra más clara en la rejilla). Si no (lo normal), nadie le sustituye y la obra se queda con uno menos esas semanas
           (celda de borde discontinuo). Con rotación, el descanso tampoco se sustituye. Si quieres mandar a alguien igualmente,
-          fíjalo en la pestaña Asignaciones.
+          fíjalo en Ausencias y asignaciones.
           Pulsa <b>Actualizar plan</b> o <b>Rehacer desde cero</b> para aplicar los cambios.</div>
       </div>
     </section>
@@ -749,7 +863,7 @@ body.arrastrando,body.arrastrando *{user-select:none!important;-webkit-user-sele
         <div class="panel-head"><h2>Equipo</h2><span class="hint" id="supHint"></span>
           <button class="btn sm primary" id="btnNuevoSup">＋ Nuevo supervisor</button></div>
         <div style="overflow:auto;max-height:calc(100vh - 250px)"><table id="tblSup"></table></div>
-        <div class="note">Clic en una fila para editar a esa persona (datos, preferencias, vetos, si es interno o externo y asignaciones fijas).</div>
+        <div class="note">Clic en una fila para ver y editar a esa persona. Desde ahí, <b>Perfil completo</b> enseña sus características técnicas y qué ha hecho día a día.</div>
       </div>
       <div class="panel" style="margin-top:14px">
         <div class="panel-head"><h2>Disponibilidad por semana</h2>
@@ -758,35 +872,31 @@ body.arrastrando,body.arrastrando *{user-select:none!important;-webkit-user-sele
         <div class="gscroll"><div class="grid av-grid" id="rejillaDisp"></div></div>
         <div class="note"><b>Internos:</b> están disponibles salvo las semanas marcadas en rojo (vacaciones, formación, baja…).
           <b>Externos:</b> solo están disponibles en las semanas en verde; el motor los usa únicamente cuando no queda nadie de la casa libre y elegible.
-          En gris, el proyecto en el que está cada uno según el plan. Para decir si una ausencia es <b>reemplazable</b>, ve a la pestaña Ausencias.</div>
+          En gris, el proyecto en el que está cada uno según el plan. Para decir si una ausencia es <b>reemplazable</b>, ve a Ausencias y asignaciones.</div>
       </div>
     </section>
 
-    <!-- AUSENCIAS -->
+    <!-- AUSENCIAS Y ASIGNACIONES -->
     <section class="view" id="v-ausencias">
-      <div class="panel">
-        <div class="panel-head"><h2>Ausencias</h2><span class="hint" id="ausHint"></span>
-          <input type="text" id="ausFiltro" placeholder="Filtrar por supervisor o motivo…" style="margin-left:auto;width:220px"></div>
+      <details class="panel plegable" id="plAus" open>
+        <summary><h2>Ausencias</h2><span class="hint" id="ausHint"></span></summary>
+        <div class="filtro"><input type="text" id="ausFiltro" placeholder="Filtrar por supervisor o motivo…"></div>
         <div class="lista-tbl"><table id="tblAus"></table></div>
         <div class="note"><b>Reemplazable:</b> con <b>SÍ</b>, mientras falta entra otra persona en su obra (un <b>relevo</b>) y sale cuando vuelve.
           Con <b>NO</b> (lo que se pone si no se elige nada), nadie le sustituye: la obra se queda con uno menos esas semanas
           (casilla de borde discontinuo, no cuenta como hueco). Si la obra necesita más gente que su equipo, el motor cubre esas plazas igualmente.<br>
           Es lo mismo que se pinta en <b>Supervisores → Disponibilidad por semana</b>: lo que cambies aquí se ve allí y al revés.
           Pulsa <b>Actualizar plan</b> para que el motor recoloque a la gente.</div>
-      </div>
-    </section>
-
-    <!-- ASIGNACIONES -->
-    <section class="view" id="v-asignaciones">
-      <div class="panel">
-        <div class="panel-head"><h2>Asignaciones fijas</h2><span class="hint" id="asgHint"></span>
-          <input type="text" id="asgFiltro" placeholder="Filtrar por supervisor o proyecto…" style="margin-left:auto;width:220px"></div>
+      </details>
+      <details class="panel plegable" id="plAsg" open>
+        <summary><h2>Asignaciones fijas</h2><span class="hint" id="asgHint"></span></summary>
+        <div class="filtro"><input type="text" id="asgFiltro" placeholder="Filtrar por supervisor o proyecto…"></div>
         <div class="lista-tbl"><table id="tblAsg"></table></div>
         <div class="note">Obliga a un supervisor a estar en un proyecto entre dos semanas. Quedan <b>ancladas</b>: el motor no las mueve
           y coloca al resto alrededor. Si chocan con una ausencia o con otra asignación fija, salen en rojo para que decidas.
           Incluye también los bloques que se anclan con el candado en la ficha del bloque.
           Pulsa <b>Actualizar plan</b> para que el motor recoloque a los demás.</div>
-      </div>
+      </details>
     </section>
 
     <!-- RESTRICCIONES -->
@@ -814,9 +924,11 @@ body.arrastrando,body.arrastrando *{user-select:none!important;-webkit-user-sele
   </main>
 </div>
 
+<section class="perfil" id="perfil" role="dialog" aria-modal="true" aria-labelledby="pfNom" hidden></section>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true">
   <header><div style="flex:1"><h3 id="dTit">—</h3><div class="m" id="dSub"></div></div>
+    <button class="btn sm" id="dFull" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Perfil completo</button>
     <button class="x" id="dClose" aria-label="Cerrar">✕</button></header>
   <div class="body" id="dBody"></div>
   <footer id="dFoot"></footer>
@@ -1002,8 +1114,10 @@ function construirSemanas(n){
   for(let i=0;i<n;i++){
     const d=new Date(lun.getFullYear(),lun.getMonth(),lun.getDate()+i*7);
     const {ano,num}=isoWeek(d);
-    out.push({i,ano,num,label:"S"+num,fecha:d.getDate()+" "+MES[d.getMonth()],mes:d.getMonth(),
-              nuevoMes:i>0&&d.getMonth()!==new Date(lun.getFullYear(),lun.getMonth(),lun.getDate()+(i-1)*7).getMonth()});
+    /* una semana a caballo entre dos meses es del que tiene más días: el de su jueves */
+    const j=new Date(d.getFullYear(),d.getMonth(),d.getDate()+3);
+    out.push({i,ano,num,label:"S"+num,fecha:d.getDate()+" "+MES[d.getMonth()],mes:j.getMonth(),
+              mk:j.getFullYear()+"-"+String(j.getMonth()+1).padStart(2,"0"),nuevoMes:i>0&&j.getDate()<=7});
   }
   return out;
 }
@@ -1019,6 +1133,7 @@ const utcDe=s=>{const [y,m,d]=String(s).split("-").map(Number); return Date.UTC(
 const semanasEntre=(a,b)=>Math.round((utcDe(b)-utcDe(a))/604800000);
 function sumarSemanas(s,k){const t=new Date(utcDe(s)+k*604800000); return t.toISOString().slice(0,10)}
 const INICIO = fechaISO(lunesDe(new Date()));
+SEM.forEach(s=>s.lunes=sumarSemanas(INICIO,s.i));
 function etiquetaSemana(s){const [y,m,d]=s.split("-").map(Number); const w=isoWeek(new Date(y,m-1,d)); return "S"+w.num+" de "+w.ano}
 
 /* Lleva el estado de su semana de referencia a la de hoy. Lo que queda atrás
@@ -1040,6 +1155,11 @@ function avanzarHorizonte(base,delta){
     S.plan.asignaciones.forEach(b=>{
       if(b.w0>=delta) return;
       S.historial.push({sid:b.sid,pid:b.pid,desde:sumarSemanas(base,b.w0),semanas:Math.min(b.w1,delta-1)-b.w0+1});
+    });
+    /* las ausencias que quedan atrás también, para el calendario del perfil */
+    S.restricciones.forEach(r=>{
+      if(r.tipo!=="no_disponible"||r.p.desde>=delta) return;
+      S.historial.push({sid:r.ref,aus:r.p.motivo||"No disponible",desde:sumarSemanas(base,r.p.desde),semanas:Math.min(r.p.hasta,delta-1)-r.p.desde+1});
     });
   }
   S.proyectos.forEach(p=>{
@@ -1089,6 +1209,7 @@ function normalizar(x){
   x.plan=x.plan||{asignaciones:[],generado:null};
   x.plan.asignaciones=x.plan.asignaciones||[];
   x.plan.liberadas=x.plan.liberadas||[];
+  x.plan.dias=x.plan.dias||[];
   x.config=Object.assign({congelar:2,equidad:true,respetarDescanso:true,veterano:1,estanciaLejos:4},x.config||{});
   /* desde la v10: preferencias 1º/2º/3º e internos/externos */
   x.supervisores.forEach(s=>{
@@ -1685,6 +1806,227 @@ function desmarcarLiberadas(sid,pid,w0,w1){
   S.plan.liberadas=(S.plan.liberadas||[]).filter(x=>!(x.sid===sid&&x.pid===pid&&x.w>=w0&&x.w<=w1));
 }
 
+/* ================================================================
+   DÍAS: el plan va por semanas y encima lleva una capa de días sueltos.
+   S.plan.dias = [{sid, f:"2026-12-31", pid | aus | libre}] dice qué hace alguien un día
+   concreto cuando no es lo mismo que el resto de su semana. Va por fecha, no por posición:
+   no hay que desplazarla al cambiar de semana. El motor no la mueve ni la tiene en cuenta;
+   si una semana entera cambia, se guarda como semana (bloque o ausencia) y ahí sí cuenta.
+   ================================================================ */
+const LETRA=["L","M","X","J","V","S","D"], DIA=["lun","mar","mié","jue","vie","sáb","dom"];
+const MESL=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const sumarDias=(f,k)=>new Date(utcDe(f)+k*864e5).toISOString().slice(0,10);
+const diaSem=f=>(new Date(utcDe(f)).getUTCDay()+6)%7;          // 0 = lunes
+const lunesISO=f=>sumarDias(f,-diaSem(f));
+const fechaCorta=f=>+f.slice(8)+" "+MES[+f.slice(5,7)-1];
+const fechaDia=f=>DIA[diaSem(f)]+" "+fechaCorta(f);
+/* [0,1,2,4] → «L–X, V» */
+function textoDias(ds){
+  const t=[]; ds.forEach(d=>{const u=t[t.length-1]; if(u&&u[1]===d-1) u[1]=d; else t.push([d,d])});
+  return t.map(([a,b])=>LETRA[a]+(b>a?"–"+LETRA[b]:"")).join(", ");
+}
+let DIAS=new Map(), DIAS_SEM=new Set(), DIAS_FECHA=new Map(), HIST=new Map(), REGISTRO=INICIO;
+function indexarDias(){
+  const mete=(m,k,x)=>m.has(k)?m.get(k).push(x):m.set(k,[x]);
+  DIAS=new Map(); DIAS_SEM=new Set(); DIAS_FECHA=new Map(); HIST=new Map(); REGISTRO=INICIO;
+  (S.plan.dias||[]).forEach(x=>{ const l=lunesISO(x.f);
+    DIAS.set(x.sid+"|"+x.f,x); DIAS_SEM.add(x.sid+"|"+l); DIAS_SEM.add(l); mete(DIAS_FECHA,x.f,x) });
+  (S.historial||[]).forEach(h=>{ mete(HIST,h.sid,h); if(h.desde<REGISTRO) REGISTRO=h.desde });
+}
+/* Qué hace alguien un día según su semana: el plan (de esta semana en adelante) o el historial.
+   null = no hay nada apuntado de esa fecha. */
+function estadoBase(sid,f){
+  const lun=lunesISO(f), w=semanasEntre(INICIO,lun);
+  if(w>=HORIZONTE) return null;
+  if(w>=0){
+    const o=PLAN&&PLAN.occ[sid]&&PLAN.occ[sid][w], a=PLAN&&PLAN.aus[sid]&&PLAN.aus[sid][w];
+    if(o&&o.p) return {k:"p",pid:o.p};
+    if(a) return {k:"aus",t:a,ext:/^Externo: fuera/.test(a)};
+    return {k:o==="DESC"?"desc":"libre"};
+  }
+  const hs=(HIST.get(sid)||[]).filter(h=>{const k=semanasEntre(h.desde,lun); return k>=0&&k<h.semanas});
+  const h=hs.find(x=>x.pid)||hs[0];
+  if(h) return h.pid?{k:"p",pid:h.pid,nombre:h.nombre}:{k:"aus",t:h.aus};
+  return f<REGISTRO?null:{k:"libre"};
+}
+function estadoDia(sid,f){
+  const x=DIAS.get(sid+"|"+f);
+  if(!x) return estadoBase(sid,f);
+  return x.pid?{k:"p",pid:x.pid,nombre:x.nombre,mano:true}:x.aus?{k:"aus",t:x.aus,mano:true}:{k:"libre",mano:true};
+}
+const claveEstado=e=>e?e.k+"|"+(e.pid||e.t||""):"";
+const nombreEstado=e=>!e?"Sin registro":e.k==="p"?(proy(e.pid)||{}).nombre||e.nombre||e.pid:e.k==="aus"?e.t:e.k==="desc"?"Descanso":"Libre";
+function colorEstado(e){
+  if(!e||e.k==="libre") return "var(--line)";
+  if(e.k==="p"){ const p=proy(e.pid); return p?`hsl(${p.hue} var(--proj-s) var(--proj-l))`:"var(--bolsa)" }
+  return e.k==="aus"?(e.ext?"var(--line)":"var(--aus)"):"var(--ink-3)";
+}
+/* Semana con días sueltos: qué hay en ella, de más a menos días (manda de lunes a viernes; el fin de
+   semana solo desempata). null si todos los días son lo mismo que la semana. */
+function semanaVaria(sid,lun){
+  if(!DIAS_SEM.has(sid+"|"+lun)) return null;
+  const dias=LETRA.map((_,d)=>estadoDia(sid,sumarDias(lun,d))), m=new Map();
+  dias.forEach((e,d)=>{ const k=claveEstado(e), g=m.get(k)||{e,n:0,dias:[],mano:false};
+    g.n+=d<5?1:.01; g.dias.push(d); g.mano=g.mano||!!(e&&e.mano); m.set(k,g) });
+  const grupos=[...m.values()].filter(g=>g.n>=1||g.mano).sort((a,b)=>b.n-a.n);
+  if(!grupos.some(g=>g.mano)) return null;
+  return {main:grupos[0].e,grupos,dias,varias:grupos.length>1,
+    txt:grupos.slice().sort((a,b)=>a.dias[0]-b.dias[0]).map(g=>textoDias(g.dias.filter(d=>d<5||g.n<1))+" "+nombreEstado(g.e)).join(" · ")};
+}
+/* Tira de colores, un tramo por día laborable: la marca de «esta semana hay varias cosas» */
+const tira=v=>`<span class="tira">${v.dias.map((e,d)=>d<5||(e&&e.mano)?`<i style="background:${colorEstado(e)}"></i>`:"").join("")}</span>`;
+
+/* Gente en una obra un día: la de la semana más y menos los días sueltos */
+function covDia(pid,f){
+  let n=PLAN.cov[pid][semanasEntre(INICIO,lunesISO(f))];
+  (DIAS_FECHA.get(f)||[]).forEach(x=>{ const b=estadoBase(x.sid,f), antes=!!b&&b.pid===pid, ahora=x.pid===pid; n+=ahora-antes });
+  return n;
+}
+function difDias(p,s){
+  if(p.bolsa||!DIAS_SEM.has(s.lunes)) return "";
+  const out=[];
+  for(let d=0;d<5;d++){ const n=covDia(p.id,sumarDias(s.lunes,d)); if(n!==PLAN.cov[p.id][s.i]) out.push(`${LETRA[d]} ${n}/${p.demanda[s.i]}`) }
+  return out.join(" · ");
+}
+function celdaCov(p,c,conNov){
+  if(!PLAN) return "";
+  const w=c.w, d=p.demanda[w], n=c.f?covDia(p.id,c.f):PLAN.cov[p.id][w];
+  const t=(PLAN.tolerados||[]).find(x=>x.pid===p.id&&x.w===w);
+  let cls="none",tx="";
+  if(d>0){ cls=n>=d?"ok":(t&&n+t.n>=d?"tol":(n>0?"part":"gap")); tx=n+"/"+d }
+  else if(n>0){ cls="part"; tx=n+"/0" }
+  const nov=conNov&&soloNovatos(p.id,w), dif=c.f?"":difDias(p,c.s);
+  return `<div class="cv ${cls}${nov?" nov":""}${dif?" dif":""}" ${cls!=="ok"&&cls!=="none"?`data-why="${p.id}:${w}"`:""} title="${c.f?fechaDia(c.f):c.s.label}: pide ${d}, hay ${n}${
+    dif?` · por días: ${dif}`:""}${nov?` · nadie con ${anosVet()} de experiencia o más`:""}">${tx}</div>`;
+}
+
+/* ---------- Semanas y meses desplegables ----------
+   ABIERTAS = lunes de las semanas que se ven día a día. Lo comparten la vista del proyecto y la
+   general. Clic en una semana: la abre o la cierra. Clic en un mes: todas las suyas. */
+const ABIERTAS=new Set();
+function columnas(){
+  const out=[];
+  SEM.forEach(s=>{
+    if(!ABIERTAS.has(s.lunes)) out.push({w:s.i,s,mes:s.nuevoMes});
+    else for(let d=0;d<7;d++) out.push({w:s.i,s,d,f:sumarDias(s.lunes,d),finde:d>4,mes:d===0&&s.nuevoMes,ini:d===0});
+  });
+  return out;
+}
+const claseCol=c=>(c.mes?" mes":"")+(c.finde?" finde":"")+(c.ini?" lunes":"")+(c.f&&c.f===hoyISO()?" esHoy":"");
+const datosCol=c=>`data-sw="${c.w}"${c.f?` data-f="${c.f}"`:""}`;
+/* Cabecera: mes, semana y, si hay alguna abierta, sus días. Va en columnas a partir de la 2. */
+function cabeceraCols(cols){
+  const hayDias=cols.some(c=>c.f), meses=[];
+  cols.forEach((c,i)=>{ const u=meses[meses.length-1]; if(u&&u.mk===c.s.mk) u.n++; else meses.push({mk:c.s.mk,i,n:1}) });
+  let h=meses.map(x=>{
+    const ss=SEM.filter(s=>s.mk===x.mk), ab=ss.every(s=>ABIERTAS.has(s.lunes)), [a,m]=x.mk.split("-");
+    return `<button class="hm${x.n<3?" uno":""}${x.i?" mes":""}" style="grid-row:1;grid-column:${x.i+2}/span ${x.n}" data-tmes="${x.mk}" aria-expanded="${ab}"
+      title="${MESL[m-1]} ${a}: ${ab?"agrupar otra vez por semanas":"ver todas sus semanas día a día"}"><span>${MES[m-1].toUpperCase()}${x.n>3?` ${a}`:""}</span></button>`}).join("");
+  cols.forEach((c,i)=>{
+    const s=c.s, r=`${s.fecha} – ${fechaCorta(sumarDias(s.lunes,6))}`;
+    if(!c.f) h+=`<button class="hs${c.mes?" mes":""}" style="grid-row:2${hayDias?"/span 2":""};grid-column:${i+2}" data-tsem="${s.lunes}" aria-expanded="false"
+      title="${s.label} · ${r}: ver día a día"><b><u>S</u>${s.num}</b><small>${s.fecha}</small></button>`;
+    else{
+      if(c.ini) h+=`<button class="hs ab${c.mes?" mes":""}" style="grid-row:2;grid-column:${i+2}/span 7" data-tsem="${s.lunes}" aria-expanded="true"
+        title="Agrupar otra vez la ${s.label}"><b>${s.label}</b> <small>${r}</small></button>`;
+      h+=`<button class="hd${claseCol(c)}" style="grid-row:3;grid-column:${i+2}" data-tsem="${s.lunes}" title="${fechaDia(c.f)}: agrupar otra vez la ${s.label}"><small>${LETRA[c.d]}</small><b>${+c.f.slice(8)}</b></button>`;
+    }
+  });
+  return h;
+}
+const btnAgrupar=()=>ABIERTAS.size?`<button class="btn sm" data-tsem="*">Agrupar por semanas</button>`:"";
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-tsem],[data-tmes]"); if(!t) return;
+  /* lo pulsado se queda donde estaba en la pantalla */
+  const caja=t.closest(".gantt,.gscroll"), x=caja?t.getBoundingClientRect().left:0, sel=t.dataset.tmes?`[data-tmes="${t.dataset.tmes}"]`:`.hs[data-tsem="${t.dataset.tsem}"]`;
+  if(t.dataset.tmes){
+    const ls=SEM.filter(s=>s.mk===t.dataset.tmes).map(s=>s.lunes), cerrarlas=ls.every(l=>ABIERTAS.has(l));
+    ls.forEach(l=>cerrarlas?ABIERTAS.delete(l):ABIERTAS.add(l));
+  }
+  else if(t.dataset.tsem==="*") ABIERTAS.clear();
+  else if(!ABIERTAS.delete(t.dataset.tsem)) ABIERTAS.add(t.dataset.tsem);
+  const enGantt=!!t.closest(".gantt");
+  renderDetalle(); renderRejilla();
+  const c2=caja&&(enGantt?document.querySelector("#detalle .gantt"):caja), n=c2&&c2.querySelector(sel);
+  if(n){ c2.scrollLeft+=n.getBoundingClientRect().left-x; n.focus({preventScroll:true}) }
+});
+
+/* Qué se pinta en la fila de alguien dentro de un proyecto, en una columna (semana o día).
+   bs = sus bloques en ese proyecto. v = la semana cerrada tiene varias cosas. */
+function estadoCol(sid,pid,c,bs){
+  const w=c.w, b=bs.find(z=>w>=z.w0&&w<=z.w1);
+  if(DIAS_SEM.has(sid+"|"+c.s.lunes)){
+    const v=c.f?null:semanaVaria(sid,c.s.lunes), e=c.f?estadoDia(sid,c.f):v&&v.main;
+    if(e&&(e.mano||v)){
+      const aqui=e.k==="p"&&e.pid===pid;
+      return {k:aqui?"aqui":e.k==="p"?"otro":e.k,e,mano:true,v:v&&v.varias?v:null,b:aqui&&b||null,key:"m"+w+claveEstado(e),
+        parte:aqui||!!v&&v.grupos.some(g=>g.e&&g.e.k==="p"&&g.e.pid===pid)};
+    }
+  }
+  if(b) return {k:"aqui",b,key:"b"+b.w0};
+  if(liberado(sid,pid,w)) return {k:"lib",key:"lib"};
+  const e=estadoBase(sid,c.s.lunes);
+  return !e||e.k==="libre"?null:{k:e.k==="p"?"otro":e.k,e,key:claveEstado(e)};
+}
+/* Quien solo aparece en un proyecto por días sueltos dentro del horizonte */
+const soloDias=pid=>[...new Set((S.plan.dias||[]).filter(x=>x.pid===pid&&x.f>=INICIO&&sup(x.sid)).map(x=>x.sid))];
+
+/* ---------- Ficha del día: qué hace alguien uno o varios días de una semana ---------- */
+function abrirDia(sid,f,pid,sinElegir){
+  const s=sup(sid); if(!s) return;
+  const lun=lunesISO(f), w=semanasEntre(INICIO,lun);
+  if(w>=HORIZONTE) return aviso("Esa semana queda más allá del plan.");
+  const fs=LETRA.map((_,d)=>sumarDias(lun,d)), elegidos=new Set(sinElegir?[]:[diaSem(f)]);
+  const base=estadoBase(sid,lun), v=semanaVaria(sid,lun);
+  const bs=w>=0?PLAN.bloques.filter(z=>z.sid===sid&&w>=z.w0&&w<=z.w1):[], b=bs.find(z=>z.pid===pid)||bs[0];
+  const num=isoWeek(new Date(lun+"T12:00")).num;
+  const act=sinElegir?null:estadoDia(sid,f);
+  const val=!act||!act.mano?"":act.k==="p"?"p:"+act.pid:act.k==="aus"?(MOTIVOS.includes(act.t)?"a:"+act.t:"a:*"):"libre";
+  const op=(x,t)=>`<option value="${esc(x)}"${x===val?" selected":""}>${esc(t)}</option>`;
+  abrir(s.nombre,`S${num} · ${fechaCorta(lun)} – ${fechaCorta(fs[6])}`,`<div class="form">
+    <div class="lbl">Días</div>
+    <div class="dsel" id="diSel">${fs.map((x,d)=>`<button type="button" data-d="${d}" aria-pressed="${elegidos.has(d)}" title="${fechaDia(x)}: ${esc(nombreEstado(estadoDia(sid,x)))}">
+      <small>${LETRA[d]}</small><b>${+x.slice(8)}</b><i style="background:${colorEstado(estadoDia(sid,x))}"></i></button>`).join("")}</div>
+    <p class="ahora">${v?`Ahora: <b>${esc(v.txt)}</b>`:`Toda la semana: <b>${esc(nombreEstado(base))}</b>`}</p>
+    <label><span>Qué hace esos días</span><select id="diQue">${op("",`Lo mismo que la semana (${nombreEstado(base)})`)}
+      <optgroup label="Está en un proyecto">${S.proyectos.map(p=>op("p:"+p.id,p.nombre)).join("")}</optgroup>
+      <optgroup label="No está">${MOTIVOS.map(m=>op("a:"+m,m)).join("")}${op("a:*","Otro motivo…")}${op("libre","Libre, sin nada")}</optgroup></select></label>
+    <label id="diMotL"${val==="a:*"?"":" hidden"}><span>Motivo</span><input type="text" id="diMot" value="${val==="a:*"?esc(act.t):""}" placeholder="Viaje, curso GWO…"></label>
+    <div class="m" style="font-size:11.5px;color:var(--ink-3);line-height:1.5">${w<0?"Es una semana pasada: queda apuntado en su historial."
+      :"El motor sigue planificando por semanas y no mueve estos días. Si marcas de lunes a viernes lo mismo, se guarda como semana entera y entonces sí lo tiene en cuenta."}</div></div>`,
+    `<button class="btn primary" id="diOk">Guardar</button>${b?`<button class="btn" id="diBloq">Ver el bloque completo</button>`:""}<button class="btn" onclick="window.__cerrar()">Cancelar</button>`);
+  $("dFoot").onclick=null;
+  $("diSel").onclick=e=>{ const t=e.target.closest("[data-d]"); if(!t) return;
+    const d=+t.dataset.d; if(!elegidos.delete(d)) elegidos.add(d); t.setAttribute("aria-pressed",elegidos.has(d)) };
+  $("diQue").onchange=()=>{ $("diMotL").hidden=$("diQue").value!=="a:*" };
+  if(b) $("diBloq").onclick=()=>abrirBloque(sid,b.pid,b.w0,w);
+  $("diOk").onclick=()=>{
+    const q=$("diQue").value, mot=$("diMot").value.trim();
+    if(!elegidos.size) return aviso("Elige al menos un día.");
+    if(q==="a:*"&&!mot) return aviso("Escribe el motivo.");
+    const nuevo=q===""?null:q==="libre"?{libre:true}:q.startsWith("p:")?{pid:q.slice(2)}:{aus:q==="a:*"?mot:q.slice(2)};
+    const clave=x=>x.pid?"p|"+x.pid:x.aus?"aus|"+x.aus:"libre|";
+    /* cómo queda la semana; un día igual que la semana no se apunta */
+    const queda=fs.map((x,d)=>{ const y=elegidos.has(d)?nuevo:DIAS.get(sid+"|"+x)||null; return y&&clave(y)!==claveEstado(base)?y:null });
+    const poner=ys=>{ S.plan.dias=(S.plan.dias||[]).filter(x=>!(x.sid===sid&&fs.includes(x.f)));
+      ys.forEach((y,d)=>{ if(y) S.plan.dias.push({...y,sid,f:fs[d]}) }) };
+    const lab=queda.slice(0,5), k=lab[0]&&clave(lab[0]);
+    if(w>=0&&k&&lab.every(y=>y&&clave(y)===k)){
+      /* de lunes a viernes lo mismo: es la semana entera, y va donde la ve el motor */
+      const y=lab[0], resto=queda.map((z,d)=>d>4&&z&&clave(z)!==k?z:null);
+      if(y.pid) return confirmarAlta(sid,y.pid,w,w,{antes:()=>poner(resto)});
+      poner(resto);
+      const m=mapaDisp(sid); m.aus[w]=y.aus||null; m.rep[w]=false; guardarMapa(sid,m);
+      /* lo dice la persona, así que esa semana sale de la obra aunque estuviera anclada */
+      bs.forEach(z=>{ S.plan.asignaciones=quitarSemanas(S.plan.asignaciones,x=>x.sid===sid&&x.pid===z.pid,w,w); if(!y.aus) marcarLiberadas(sid,z.pid,w,w) });
+      cerrar(); reevaluar(); guardar();
+      return aviso(`${s.nombre}: ${y.aus?y.aus.toLowerCase():"libre"} toda la S${num}. Pulsa «Actualizar plan» para recolocar.`);
+    }
+    poner(queda); cerrar(); reevaluar(); guardar();
+    aviso(`${s.nombre}, ${textoDias([...elegidos].sort())} de la S${num}: ${nuevo?nombreEstado(nuevo.pid?{k:"p",pid:nuevo.pid}:nuevo.aus?{k:"aus",t:nuevo.aus}:{k:"libre"}):"como el resto de la semana"}.`);
+  };
+}
+
 /* --- elegibilidad (restricciones duras) --- */
 function elegible(s,p,w,cov,equipo,W,sinLib){
   let bonus=0;
@@ -1849,13 +2191,18 @@ function cabecera(){
 }
 
 function renderRejilla(){
-  const R=$("rejilla"); R.style.setProperty("--nw",HORIZONTE);
-  if(!PLAN){R.innerHTML=cabecera();return}
-  let h=cabecera();
-  const {cov,equipo,occ,aus}=PLAN;
+  const R=$("rejilla"), cols=columnas(), nf=cols.some(c=>c.f)?3:2;
+  R.style.setProperty("--cols",`var(--lab-w) ${cols.map(c=>c.f?"32px":"var(--col-w)").join(" ")}`);
+  $("btnAgrupar").innerHTML=btnAgrupar();
+  let h=`<div class="row head porDias" style="grid-template-rows:repeat(${nf},auto)"><div class="cell lab" style="grid-row:1/span ${nf};grid-column:1"><span class="wd" style="font-size:10px;letter-spacing:.07em;text-transform:uppercase;font-weight:600">Mes y semana</span></div>${cabeceraCols(cols)}</div>`;
+  if(!PLAN){R.innerHTML=h;return}
+  const vacias=(cont)=>cols.map(c=>`<div class="cell${claseCol(c)}">${cont?cont(c):""}</div>`).join("");
+  const etiqueta=s=>`<div class="cell lab" data-edsup="${esc(s.id)}" title="Ver el perfil de ${esc(s.nombre)}"><span class="sn">${esc(s.nombre)}</span>
+        <span class="pill ${s.perfil.toLowerCase()}">${s.perfil}</span></div>`;
 
   S.proyectos.forEach(p=>{
-    const activo=p.bolsa||p.demanda.some(d=>d>0);
+    const deDias=soloDias(p.id);
+    const activo=p.bolsa||p.demanda.some(d=>d>0)||deDias.length;
     if(!activo)return;
     // fila proyecto
     h+=`<div class="row proj" style="--h:${p.hue}"><div class="cell lab"><span class="swatch"></span>
@@ -1863,44 +2210,33 @@ function renderRejilla(){
       <span class="ppais">${p.pais}</span>
       <span class="crit ${p.criticidad}">${p.bolsa?"bolsa":CRIT[p.criticidad]}</span>
       <span class="shift"><button class="alta" data-alta="${p.id}" title="Añadir un supervisor a ${esc(p.nombre)}">+</button><button data-shift="${p.id}" data-d="-1" title="Adelantar 1 semana">◀</button><button data-shift="${p.id}" data-d="1" title="Retrasar 1 semana">▶</button></span></div>`;
-    SEM.forEach(s=>{
-      const d=p.demanda[s.i];
-      h+=`<div class="cell"><span class="dem${d?"":" zero"}">${p.bolsa?"·":(d||"·")}</span></div>`;
-    });
-    h+=`</div>`;
+    h+=vacias(c=>{const d=p.demanda[c.w]; return `<span class="dem${d?"":" zero"}">${p.bolsa?"·":(d||"·")}</span>`})+`</div>`;
     // fila cobertura
-    if(!p.bolsa){
-      h+=`<div class="row cov"><div class="cell lab">Cobertura</div>`;
-      SEM.forEach(s=>{
-        const d=p.demanda[s.i],c=cov[p.id][s.i];
-        let cls="none",tx="";
-        const t=(PLAN.tolerados||[]).find(x=>x.pid===p.id&&x.w===s.i);
-        if(d>0){ cls=c>=d?"ok":(t&&c+t.n>=d?"tol":(c>0?"part":"gap")); tx=c+"/"+d; }
-        else if(c>0){cls="part";tx=c+"/0"}
-        h+=`<div class="cell"><div class="cv ${cls}" ${cls!=="ok"&&cls!=="none"?`data-why="${p.id}:${s.i}"`:""}>${tx}</div></div>`;
-      });
-      h+=`</div>`;
-    }
+    if(!p.bolsa) h+=`<div class="row cov"><div class="cell lab">Cobertura</div>${vacias(c=>celdaCov(p,c))}</div>`;
     // filas supervisor
     const enP=[...new Set(PLAN.bloques.filter(b=>b.pid===p.id).map(b=>b.sid))]
       .sort((a,b)=>{const x=PLAN.bloques.find(z=>z.pid===p.id&&z.sid===a),y=PLAN.bloques.find(z=>z.pid===p.id&&z.sid===b);return x.w0-y.w0});
-    enP.forEach(sid=>{
-      const s=sup(sid);
-      h+=`<div class="row sup" style="--h:${p.hue}" data-fila="${sid}|${p.id}"><div class="cell lab">
-        <span class="sn">${esc(s.nombre)}</span>
-        <span class="pill ${s.perfil.toLowerCase()}">${s.perfil}</span></div>`;
-      SEM.forEach(w=>{
-        const b=PLAN.bloques.find(z=>z.sid===sid&&z.pid===p.id&&w.i>=z.w0&&w.i<=z.w1);
-        if(b){
-          const cls=[(w.i===b.w0?"s":""),(w.i===b.w1?"e":""),(b.estado==="anclada"?"pinned":""),(b.conflicto?"conf":""),(b.relevo?"relevo":"")].filter(Boolean).join(" ");
-          const marca=w.i!==b.w0?"":b.conflicto?"!":b.origen==="excel"?"X":b.estado==="anclada"?"⚲":"";
-          const tit=b.conflicto||(b.origen==="excel"?"Fijado en la pestaña Asignaciones del Excel":b.relevo?"Relevo: cubre la ausencia de alguien del equipo del proyecto":"");
-          h+=`<div class="cell" data-sw="${w.i}"><div class="bar ${cls}" data-bloq="${sid}|${p.id}|${b.w0}"${tit?` title="${esc(tit)}"`:""}>${marca?`<span class="pinm">${marca}</span>`:""}</div></div>`;
-        } else if(liberado(sid,p.id,w.i)){
-          h+=`<div class="cell" data-sw="${w.i}" title="${esc(s.nombre)} · ${w.label}: liberado a mano de ${esc(p.nombre)}. Clic para deshacer"><div class="lib"></div></div>`;
-        } else if(occ[sid][w.i]==="DESC" && PLAN.bloques.some(z=>z.sid===sid&&z.pid===p.id&&w.i>z.w1&&w.i<=z.w1+descansoTras(z.pid))){
-          h+=`<div class="cell" data-sw="${w.i}"><div class="rest" title="Descanso tras la rotación"></div></div>`;
-        } else h+=`<div class="cell" data-sw="${w.i}" title="Añadir ${w.label} a ${esc(s.nombre)} en ${esc(p.nombre)}"></div>`;
+    enP.concat(deDias.filter(id=>!enP.includes(id))).forEach(sid=>{
+      const s=sup(sid), bs=PLAN.bloques.filter(b=>b.pid===p.id&&b.sid===sid), es=cols.map(c=>estadoCol(sid,p.id,c,bs));
+      h+=`<div class="row sup" style="--h:${p.hue}" data-fila="${sid}|${p.id}">${etiqueta(s)}`;
+      cols.forEach((c,i)=>{
+        const x=es[i], b=x&&x.b, cel=(t,int)=>`<div class="cell${claseCol(c)}" ${datosCol(c)} title="${esc(t)}">${int||""}</div>`;
+        const cuando=c.f?fechaDia(c.f):c.s.label;
+        if(x&&x.v){
+          h+=x.parte?cel(`${s.nombre} · ${cuando}, varias cosas: ${x.v.txt}`,`<div class="bar s e mix" style="background:${colorEstado(x.e)}">${tira(x.v)}</div>`):cel(`${cuando}: ${x.v.txt}`);
+        } else if(x&&x.k==="aqui"){
+          const cls=[(i&&es[i-1]&&!es[i-1].v&&es[i-1].key===x.key?"":"s"),(es[i+1]&&!es[i+1].v&&es[i+1].key===x.key?"":"e"),
+            b&&b.estado==="anclada"?"pinned":"",b&&b.conflicto?"conf":"",b&&b.relevo?"relevo":""].filter(Boolean).join(" ");
+          const marca=!b||c.w!==b.w0||c.d>0?"":b.conflicto?"!":b.origen==="excel"?"X":b.estado==="anclada"?"⚲":"";
+          const tit=b&&(b.conflicto||(b.origen==="excel"?"Fijado en la pestaña Asignaciones del Excel":b.relevo?"Relevo: cubre la ausencia de alguien del equipo del proyecto":""));
+          h+=cel(`${s.nombre} · ${cuando}${tit?" · "+tit:""}`,`<div class="bar ${cls}"${b?` data-bloq="${sid}|${p.id}|${b.w0}"`:""}>${marca?`<span class="pinm">${marca}</span>`:""}</div>`);
+        } else if(x&&x.mano){
+          h+=cel(`${s.nombre} · ${cuando}: ${nombreEstado(x.e)}`,x.k==="libre"?"":`<div class="bar s e otroDia" style="--c:${colorEstado(x.e)}"></div>`);
+        } else if(x&&x.k==="lib"){
+          h+=cel(`${s.nombre} · ${cuando}: liberado a mano de ${p.nombre}. Clic para deshacer`,`<div class="lib"></div>`);
+        } else if(x&&x.k==="desc"&&bs.some(z=>c.w>z.w1&&c.w<=z.w1+descansoTras(z.pid))){
+          h+=cel("Descanso tras la rotación",`<div class="rest"></div>`);
+        } else h+=cel(c.f?`${cuando}: cambiar este día`:`Añadir ${c.s.label} a ${s.nombre} en ${p.nombre}`);
       });
       h+=`</div>`;
     });
@@ -1909,18 +2245,13 @@ function renderRejilla(){
   // libres
   const libres=S.supervisores.filter(s=>s.activo&&!PLAN.bloques.some(b=>b.sid===s.id));
   h+=`<div class="row proj free" style="--h:0"><div class="cell lab" style="color:var(--ink-3)">
-     <span class="pname">Sin proyecto asignado</span><span class="crit normal">${libres.length}</span></div>`;
-  SEM.forEach(s=>h+=`<div class="cell"><span class="dem zero">·</span></div>`);
-  h+=`</div>`;
-  if(!libres.length) h+=`<div class="row"><div class="cell lab" style="color:var(--ink-3);font-size:11.5px">Todo el equipo tiene destino</div>${SEM.map(()=>'<div class="cell"></div>').join("")}</div>`;
+     <span class="pname">Sin proyecto asignado</span><span class="crit normal">${libres.length}</span></div>${vacias(()=>`<span class="dem zero">·</span>`)}</div>`;
+  if(!libres.length) h+=`<div class="row"><div class="cell lab" style="color:var(--ink-3);font-size:11.5px">Todo el equipo tiene destino</div>${vacias()}</div>`;
   libres.forEach(s=>{
-    h+=`<div class="row sup"><div class="cell lab"><span class="sn">${esc(s.nombre)}</span>
-      <span class="pill ${s.perfil.toLowerCase()}">${s.perfil}</span></div>`;
-    SEM.forEach(w=>{
-      if(aus[s.id][w.i]) h+=`<div class="cell"><div class="rest" title="${esc(aus[s.id][w.i])}"></div></div>`;
-      else h+=`<div class="cell"><div class="freebar"></div></div>`;
-    });
-    h+=`</div>`;
+    h+=`<div class="row sup">${etiqueta(s)}${vacias(c=>{ const v=c.f?null:semanaVaria(s.id,c.s.lunes), e=c.f?estadoDia(s.id,c.f):v?v.main:estadoBase(s.id,c.s.lunes);
+      return v&&v.varias?`<div class="bar s e mix" style="background:${colorEstado(e)}" title="${esc(v.txt)}">${tira(v)}</div>`
+        :e&&e.k==="aus"?`<div class="rest" title="${esc(e.t)}"></div>`
+        :e&&e.k==="p"?`<div class="bar s e" style="background:${colorEstado(e)}" title="${esc(nombreEstado(e))}"></div>`:`<div class="freebar"></div>` })}</div>`;
   });
   R.innerHTML=h;
 }
@@ -2140,6 +2471,7 @@ function renderDetalle(){
   else if(SUB==="supervisores") body=detSupervisores(p,m);
   else if(SUB==="rotacion") body=detRotacion(p,m);
   else body=detNecesidades(p,m);
+  const gx=D.querySelector(".gantt"), corrido=gx?gx.scrollLeft:0;
   D.innerHTML=`<div class="hero">${escena(p,"h",900,180)}
       <div class="ht"><span class="badge ${p.bolsa?"bolsa":p.criticidad}">${p.bolsa?"Bolsa":CRIT[p.criticidad][0].toUpperCase()+CRIT[p.criticidad].slice(1)}</span>
         <h2 title="${esc(p.nombre)}">${esc(p.nombre)}</h2>
@@ -2148,6 +2480,7 @@ function renderDetalle(){
       <button class="hx" id="detCerrar" title="Cerrar y ver todos los proyectos" aria-label="Cerrar">${ic("x")}</button></div>
     <nav class="subtabs">${subs.map(([k,t])=>`<button class="subtab${SUB===k?" on":""}" data-sub="${k}">${t}</button>`).join("")}</nav>
     <div class="dbody">${body}</div>`;
+  const g2=D.querySelector(".gantt"); if(g2) g2.scrollLeft=corrido;
 }
 
 function detResumen(p,m){
@@ -2161,7 +2494,7 @@ function detResumen(p,m){
       <div class="mk" title="Media de supervisores del grupo que no están en esta obra, en las semanas en que la obra pide gente"><span class="mic">${ic("users")}</span><div><div class="k">Libres de media</div><div class="v">${m.libres}</div><div class="n">cada semana</div></div></div>
     </div>
     ${avisoNovatos(p)}
-    <div class="sec-h"><h3>Plan semanal</h3><div class="r"><button class="btn sm" data-alta="${esc(p.id)}" title="Meter a mano a otro supervisor en este proyecto">${ic("plus")}Añadir supervisor</button><span class="pill-r">${MES[SEM[0].mes].toUpperCase()} ${SEM[0].ano} – ${MES[SEM[HORIZONTE-1].mes].toUpperCase()} ${SEM[HORIZONTE-1].ano} <span style="color:var(--ink-3)">(${HORIZONTE} semanas)</span></span></div></div>
+    <div class="sec-h"><h3>Plan semanal</h3><div class="r">${btnAgrupar()}<button class="btn sm" data-alta="${esc(p.id)}" title="Meter a mano a otro supervisor en este proyecto">${ic("plus")}Añadir supervisor</button><span class="pill-r">${MES[SEM[0].mes].toUpperCase()} ${SEM[0].ano} – ${MES[SEM[HORIZONTE-1].mes].toUpperCase()} ${SEM[HORIZONTE-1].ano} <span style="color:var(--ink-3)">(${HORIZONTE} semanas)</span></span></div></div>
     ${ganttProy(p,m)}
     <div class="gleg">
       <span><i class="sw" style="background:var(--ok-bar)"></i>Asignado</span>
@@ -2171,6 +2504,7 @@ function detResumen(p,m){
       <span><i class="sq" style="background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--warn) 55%,transparent) 0 1.5px,transparent 1.5px 4px)"></i>Ausencia</span>
       <span><i class="sq" style="background:var(--ok-bar);box-shadow:inset 0 0 0 2px var(--pin)"></i>Anclado</span>
       <span><i class="sq" style="border:1.5px dashed var(--bad);opacity:.75"></i>Liberado a mano</span>
+      <span title="El color de arriba es lo que más días ocupa; debajo, el de cada día"><i class="sq lg mixta"></i>Varias cosas esa semana</span>
       <button class="btn soft" data-sub="rotacion">Ver rotación completa del grupo ${ic("arrow")}</button>
     </div>`;
 }
@@ -2188,57 +2522,46 @@ function avisoNovatos(p){
 }
 
 function ganttProy(p,m){
-  /* también quien solo tiene semanas liberadas a mano aquí, para poder deshacerlo */
-  const ids=m.ids.concat([...new Set((S.plan.liberadas||[]).filter(x=>x.pid===p.id).map(x=>x.sid))].filter(id=>!m.ids.includes(id)&&sup(id)));
-  const meses=[]; SEM.forEach(s=>{ if(!meses.length||s.nuevoMes) meses.push({mes:s.mes,from:s.i,n:1}); else meses[meses.length-1].n++ });
-  const fondo=()=>SEM.map(s=>`<div class="gc${s.nuevoMes?" mes":""}" style="grid-column:${s.i+2}" data-sw="${s.i}" title="${s.label}: clic para añadir esta semana"></div>`).join("");
-  let h=`<div class="gr ghd" style="grid-template-rows:auto auto"><div class="gl" style="grid-row:1/3">Supervisor</div>
-    ${meses.map(x=>`<div class="gm-c" style="grid-row:1;grid-column:${x.from+2}/span ${x.n}">${x.n>1?MES[x.mes].toUpperCase():""}</div>`).join("")}
-    ${SEM.map(s=>`<div class="gc wn${s.nuevoMes?" mes":""}" style="grid-row:2;grid-column:${s.i+2}" title="${s.label} · ${s.fecha}">${s.num}</div>`).join("")}</div>`;
-  if(!p.bolsa){
-    h+=`<div class="gr gcov"><div class="gl">Hay / pide</div>${SEM.map(s=>{
-      const d=p.demanda[s.i],c=PLAN?PLAN.cov[p.id][s.i]:0;
-      let cls="none",tx="";
-      const t=PLAN&&(PLAN.tolerados||[]).find(x=>x.pid===p.id&&x.w===s.i);
-      if(d>0){ cls=c>=d?"ok":(t&&c+t.n>=d?"tol":(c>0?"part":"gap")); tx=c+"/"+d }
-      else if(c>0){cls="part";tx=c+"/0"}
-      const nov=soloNovatos(p.id,s.i);
-      return `<div class="gc${s.nuevoMes?" mes":""}" style="grid-column:${s.i+2}"><div class="cv ${cls}${nov?" nov":""}" ${cls!=="ok"&&cls!=="none"?`data-why="${p.id}:${s.i}"`:""} title="${s.label}: pide ${d}, hay ${c}${nov?` · nadie con ${anosVet()} de experiencia o más`:""}">${tx}</div></div>`}).join("")}</div>`;
-  }
+  /* también quien solo tiene aquí semanas liberadas a mano (para poder deshacerlo) o días sueltos */
+  const ids=m.ids.concat([...new Set((S.plan.liberadas||[]).filter(x=>x.pid===p.id).map(x=>x.sid).concat(soloDias(p.id)))].filter(id=>!m.ids.includes(id)&&sup(id)));
+  const cols=columnas(), nf=cols.some(c=>c.f)?3:2;
+  const fondo=cols.map((c,i)=>`<div class="gc${claseCol(c)}" style="grid-column:${i+2}" ${datosCol(c)} title="${c.f?`${fechaDia(c.f)}: clic para cambiar este día`:`${c.s.label}: clic para añadir esta semana`}"></div>`).join("");
+  let h=`<div class="gr ghd porDias" style="grid-template-rows:repeat(${nf},auto)"><div class="gl" style="grid-row:1/span ${nf}">Supervisor</div>${cabeceraCols(cols)}</div>`;
+  if(!p.bolsa) h+=`<div class="gr gcov"><div class="gl">Hay / pide</div>${cols.map((c,i)=>`<div class="gc${claseCol(c)}" style="grid-column:${i+2}">${celdaCov(p,c,true)}</div>`).join("")}</div>`;
   ids.forEach(sid=>{
     const s=sup(sid); if(!s) return;
-    let row=`<div class="gr gs" data-fila="${sid}|${p.id}"><div class="gl">${avatar(s)}<span class="gn" title="${esc(s.nombre)}">${esc(s.nombre)}</span><span class="pill ${s.perfil.toLowerCase()}">${s.perfil}</span></div>${fondo()}`;
-    PLAN.bloques.filter(b=>b.sid===sid&&b.pid===p.id).forEach(b=>{
-      const cls=[(b.estado==="anclada"?"pinned":""),(b.conflicto?"conf":""),(b.relevo?"relevo":"")].filter(Boolean).join(" ");
-      const marca=b.conflicto?"!":b.origen==="excel"?"X":b.estado==="anclada"?"⚲":"";
-      const tit=`${s.nombre} · S${SEM[b.w0].num}–S${SEM[b.w1].num}`+(b.conflicto?" · "+b.conflicto:b.origen==="excel"?" · fijado en el Excel":b.relevo?" · relevo":b.estado==="anclada"?" · anclado":"");
-      row+=`<div class="gb ${cls}" style="grid-column:${b.w0+2}/${b.w1+3}" data-bloq="${sid}|${p.id}|${b.w0}" data-w0="${b.w0}" data-w1="${b.w1}" title="${esc(tit)}">${marca}</div>`;
-    });
-    // fuera de este proyecto: liberado a mano, otro destino, descanso o ausencia, en tramos seguidos
-    const est=w=>{
-      if(PLAN.bloques.some(b=>b.sid===sid&&b.pid===p.id&&w>=b.w0&&w<=b.w1)) return null;
-      if(liberado(sid,p.id,w)) return "lib|Liberado a mano de este proyecto (clic para deshacer)";
-      const a=PLAN.aus[sid]&&PLAN.aus[sid][w]; if(a) return "aus|"+a;
-      const o=PLAN.occ[sid]&&PLAN.occ[sid][w];
-      if(o==="DESC") return "desc|Descanso de rotación";
-      if(o&&o.p) return "otro|"+((proy(o.p)||{}).nombre||o.p);
-      return null;
-    };
-    for(let w=0;w<HORIZONTE;){
-      const e=est(w); if(!e){w++;continue}
-      let f=w; while(f+1<HORIZONTE&&est(f+1)===e) f++;
-      const [k,t]=e.split("|");
-      row+=`<div class="gx ${k}" style="grid-column:${w+2}/${f+3}" data-w0="${w}" data-w1="${f}" title="${esc((k==="otro"?"En ":"")+t)} · S${SEM[w].num}–S${SEM[f].num}"></div>`;
-      w=f+1;
+    const bs=PLAN.bloques.filter(b=>b.sid===sid&&b.pid===p.id), es=cols.map(c=>estadoCol(sid,p.id,c,bs));
+    let row=`<div class="gr gs" data-fila="${sid}|${p.id}"><div class="gl" data-edsup="${esc(sid)}" title="Ver el perfil de ${esc(s.nombre)}">${avatar(s)}<span class="gn">${esc(s.nombre)}</span><span class="pill ${s.perfil.toLowerCase()}">${s.perfil}</span></div>${fondo}`;
+    /* columnas seguidas con lo mismo = una sola barra; una semana con varias cosas va siempre suelta */
+    const marcados=new Set();
+    for(let i=0;i<cols.length;){
+      const x=es[i]; if(!x){ i++; continue }
+      let f=i; if(!x.v) while(es[f+1]&&!es[f+1].v&&es[f+1].key===x.key) f++;
+      const a=cols[i], z=cols[f], b=x.b, col=`grid-column:${i+2}/${f+3}`;
+      const cuando=a.f||z.f?(a.f===z.f&&a.f?fechaDia(a.f):`${a.f?fechaDia(a.f):a.s.label} – ${z.f?fechaDia(z.f):z.s.label}`):tramoS(a.w,z.w);
+      if(x.v) row+=`<div class="gb mix" style="${col};background:${x.k==="aqui"?"var(--ok-bar)":colorEstado(x.e)}" title="${esc(`${s.nombre} · ${a.s.label}, varias cosas: ${x.v.txt}`)}">${tira(x.v)}</div>`;
+      else if(x.k==="aqui"){
+        const cls=b?[(b.estado==="anclada"?"pinned":""),(b.conflicto?"conf":""),(b.relevo?"relevo":"")].filter(Boolean).join(" "):"";
+        const marca=!b||marcados.has(b)?"":b.conflicto?"!":b.origen==="excel"?"X":b.estado==="anclada"?"⚲":"";
+        if(b) marcados.add(b);
+        const tit=`${s.nombre} · ${cuando}`+(!b?" · día suelto":b.conflicto?" · "+b.conflicto:b.origen==="excel"?" · fijado en el Excel":b.relevo?" · relevo":b.estado==="anclada"?" · anclado":"");
+        row+=`<div class="gb ${cls}" style="${col}"${b?` data-bloq="${sid}|${p.id}|${b.w0}"`:""} title="${esc(tit)}">${marca}</div>`;
+      }
+      else if(x.k!=="libre"){
+        const t=x.k==="lib"?"Liberado a mano de este proyecto (clic para deshacer)":(x.k==="otro"?"En ":"")+nombreEstado(x.e);
+        row+=`<div class="gx ${x.k}${x.mano?" mano":""}" style="${col}${x.mano?`;--c:${colorEstado(x.e)}`:""}" title="${esc(t+" · "+cuando)}"></div>`;
+      }
+      i=f+1;
     }
     h+=row+`</div>`;
   });
   if(!ids.length) h+=`<div class="gempty">Nadie asignado todavía. Pulsa <b>Actualizar plan</b> para que el motor proponga el equipo.</div>`;
-  // línea de hoy, dentro de la primera semana
-  const dia=((new Date().getDay()+6)%7+.5)/7*100;
-  h+=`<div class="gr gov" style="position:absolute;inset:0;pointer-events:none;border:0"><div style="grid-column:2;position:relative"><i class="hoy" style="left:${dia.toFixed(1)}%"></i></div></div>`;
-  h+=`<div class="gr hoyrow"><div style="grid-column:2;position:relative"><span style="left:${dia.toFixed(1)}%">Hoy</span></div></div>`;
-  return `<div class="gantt" style="--nw:${HORIZONTE}"><div class="gin" style="position:relative;min-width:calc(var(--glab) + var(--nw)*20px)">${h}</div></div>`;
+  // línea de hoy, dentro de la primera semana (o de su día, si está abierta)
+  const hoy=diaSem(hoyISO()), ab=!!cols[0].f, colHoy=2+(ab?hoy:0), pos=ab?50:(hoy+.5)/7*100;
+  h+=`<div class="gr gov" style="position:absolute;inset:0;pointer-events:none;border:0"><div style="grid-column:${colHoy};position:relative"><i class="hoy" style="left:${pos.toFixed(1)}%"></i></div></div>`;
+  h+=`<div class="gr hoyrow"><div style="grid-column:${colHoy};position:relative"><span style="left:${pos.toFixed(1)}%">Hoy</span></div></div>`;
+  const ancho=cols.reduce((a,c)=>a+(c.f?26:20),0);
+  return `<div class="gantt" style="--gcols:${cols.map(c=>`minmax(${c.f?26:20}px,1fr)`).join(" ")};--gmin:${ancho}px"><div class="gin" style="position:relative;min-width:calc(var(--glab) + ${ancho}px)">${h}</div></div>`;
 }
 
 function detSupervisores(p,m){
@@ -2253,7 +2576,7 @@ function detSupervisores(p,m){
       :bs.some(b=>b.origen==="excel")?'<span style="color:var(--pin);font-weight:600">Fijado en el Excel</span>'
       :bs.some(b=>b.estado==="anclada")?'<span style="color:var(--pin);font-weight:600">Anclado</span>'
       :bs.every(b=>b.relevo)?"Relevo":"Propuesto";
-    return `<tr class="cl" data-bloq="${sid}|${p.id}|${bs[0].w0}"><td><span class="who">${avatar(s)}<span><b>${esc(s.nombre)}</b>
+    return `<tr class="cl" data-bloq="${sid}|${p.id}|${bs[0].w0}"><td><span class="who" data-edsup="${esc(sid)}" title="Ver el perfil">${avatar(s)}<span><b>${esc(s.nombre)}</b>
         <div style="font-size:11px;color:var(--ink-3)">${esc(s.base)} · ${s.experiencia} años</div></span></span></td>
       <td><span class="pill ${s.perfil.toLowerCase()}">${PERFIL[s.perfil]}</span></td>
       <td class="n">${sem}</td>
@@ -2263,28 +2586,37 @@ function detSupervisores(p,m){
   }).join("");
   return `${alta}<div style="overflow-x:auto"><table class="dt"><thead><tr><th>Supervisor</th><th>Perfil</th><th class="n">Semanas aquí</th><th>Bloques</th><th>Estado</th><th>Otros destinos</th></tr></thead>
     <tbody>${filas}</tbody></table></div>
-    <div class="note" style="border-radius:10px;margin-top:12px;border:0">Clic en una fila para ver la asignación, anclarla, liberarla o cambiar sus semanas.</div>`;
+    <div class="note" style="border-radius:10px;margin-top:12px;border:0">Clic en el nombre para ver su perfil; en el resto de la fila, para ver la asignación, anclarla, liberarla o cambiar sus semanas.</div>`;
 }
 
 function detRotacion(p,m){
-  const filas=SEM.map(s=>{
-    const d=p.bolsa?0:p.demanda[s.i], c=PLAN?PLAN.cov[p.id][s.i]:0;
-    if(!d&&!c) return "";
-    const en=PLAN.bloques.filter(b=>b.pid===p.id&&s.i>=b.w0&&s.i<=b.w1);
-    const fuera=m.ids.filter(id=>!en.some(b=>b.sid===id)).map(id=>{
-      const a=PLAN.aus[id][s.i], o=PLAN.occ[id][s.i], nm=esc((sup(id)||{nombre:id}).nombre);
-      return a?`<span class="o" title="${esc(a)}">${nm} · ${esc(String(a).toLowerCase())}</span>`
-        :o==="DESC"?`<span title="Descanso de rotación">${nm} · descanso</span>`
-        :o&&o.p?`<span>${nm} · en ${esc((proy(o.p)||{}).nombre||o.p)}</span>`:`<span>${nm} · libre</span>`;
+  const ids=m.ids.concat(soloDias(p.id).filter(id=>!m.ids.includes(id)));
+  const quien=(id,extra,cls,tit)=>`<span data-edsup="${esc(id)}" class="${cls||""}" style="cursor:pointer" title="${esc(tit||"Ver el perfil")}">${esc((sup(id)||{nombre:id}).nombre)}${esc(extra||"")}</span>`;
+  /* una fila: la semana s entera o, con f, uno de sus días */
+  const fila=(s,f)=>{
+    const d=p.bolsa?0:p.demanda[s.i], en=[], fuera=[];
+    ids.forEach(id=>{
+      const v=f?null:semanaVaria(id,s.lunes), e=f?estadoDia(id,f):v?v.main:estadoBase(id,s.lunes);
+      const b=PLAN.bloques.find(b=>b.sid===id&&b.pid===p.id&&s.i>=b.w0&&s.i<=b.w1);
+      const g=v&&v.varias&&v.grupos.find(g=>g.e&&g.e.pid===p.id);
+      if(g||(e&&e.pid===p.id)||(b&&!(e&&e.mano)&&!v))
+        en.push(quien(id,(g?` · ${textoDias(g.dias.filter(d=>d<5||g.n<1))}`:"")+(b&&b.estado==="anclada"?" ⚲":"")+(b&&b.relevo?" · relevo":""),"",g?v.txt:""));
+      else fuera.push(quien(id,` · ${!e||e.k==="libre"?"libre":e.k==="p"?"en "+nombreEstado(e):nombreEstado(e).toLowerCase()}`,e&&e.k==="aus"?"o":""));
     });
-    const t=(PLAN.tolerados||[]).find(x=>x.pid===p.id&&x.w===s.i);
-    const cls=!d?"part":c>=d?"ok":(t&&c+t.n>=d?"tol":(c>0?"part":"gap"));
-    return `<div class="wrow"><div><b class="mono">${s.label}</b> <span style="color:var(--ink-3);font-size:11.5px">${s.fecha}</span></div>
-      <div>${p.bolsa?`<span class="mono">${c}</span>`:`<span class="cv ${cls}" ${cls!=="ok"?`data-why="${p.id}:${s.i}"`:""}>${c}/${d}</span>`}</div>
-      <div class="ppl">${en.map(b=>{const x=sup(b.sid); return `<span data-bloq="${b.sid}|${p.id}|${b.w0}" style="cursor:pointer" title="${b.relevo?"Relevo":""}">${esc(x?x.nombre:b.sid)}${b.estado==="anclada"?" ⚲":""}${b.relevo?" · relevo":""}</span>`}).join("")||'<span style="background:none;color:var(--ink-3)">nadie</span>'}</div>
-      <div class="ppl">${fuera.join("")}</div></div>`;
-  }).join("");
-  return filas?`<div class="wlist"><div class="wrow h"><div>Semana</div><div>${p.bolsa?"En bolsa":"Hay / pide"}</div><div>En obra</div><div>Resto del grupo</div></div>${filas}</div>`
+    return {d,en,html:cab=>`<div class="wrow${f?" dia":""}">${cab}
+      <div>${p.bolsa?`<span class="mono">${en.length}</span>`:celdaCov(p,f?{w:s.i,s,f}:{w:s.i,s})}</div>
+      <div class="ppl">${en.join("")||'<span style="background:none;color:var(--ink-3)">nadie</span>'}</div><div class="ppl">${fuera.join("")}</div></div>`};
+  };
+  let mk="", h="";
+  SEM.forEach(s=>{
+    const x=fila(s); if(!x.d&&!x.en.length) return;
+    if(s.mk!==mk){ mk=s.mk; const ab=SEM.filter(z=>z.mk===mk).every(z=>ABIERTAS.has(z.lunes));
+      h+=`<button class="wmes" data-tmes="${mk}" aria-expanded="${ab}" title="${ab?"Agrupar por semanas":"Ver todas sus semanas día a día"}">${MESL[s.mes]} ${mk.slice(0,4)}</button>` }
+    const ab=ABIERTAS.has(s.lunes);
+    h+=x.html(`<button class="wsem" data-tsem="${s.lunes}" aria-expanded="${ab}" title="${ab?"Agrupar la semana":"Ver la semana día a día"}"><b class="mono">${s.label}</b> <span>${s.fecha}</span></button>`);
+    if(ab) LETRA.forEach((_,d)=>{ const f=sumarDias(s.lunes,d); h+=fila(s,f).html(`<div class="wdia${d>4?" finde":""}">${fechaDia(f)}</div>`) });
+  });
+  return h?`<div class="sec-h" style="justify-content:flex-end">${btnAgrupar()}</div><div class="wlist"><div class="wrow h"><div>Semana</div><div>${p.bolsa?"En bolsa":"Hay / pide"}</div><div>En obra</div><div>Resto del grupo</div></div>${h}</div>`
     :`<div class="gempty">${esc(p.nombre)} no tiene necesidad ni gente asignada en el horizonte.</div>`;
 }
 
@@ -2491,6 +2823,12 @@ function renderAusencias(){
   const todas=S.restricciones.filter(r=>r.ambito==="supervisor"&&r.tipo==="no_disponible");
   const lista=todas.filter(r=>{const s=sup(r.ref); return casa((s?s.nombre:r.ref)+" "+(r.p.motivo||""),FILTRO_AUS)})
     .sort((a,b)=>a.p.desde-b.p.desde||((sup(a.ref)||{}).nombre||"").localeCompare((sup(b.ref)||{}).nombre||"","es"));
+  /* ausencias de días sueltos, de hoy en adelante, en tramos seguidos */
+  const sueltas=[];
+  (S.plan.dias||[]).filter(x=>x.aus&&x.f>=INICIO&&casa(((sup(x.sid)||{}).nombre||"")+" "+x.aus,FILTRO_AUS))
+    .sort((a,b)=>a.sid<b.sid?-1:a.sid>b.sid?1:a.f<b.f?-1:1).forEach(x=>{ const t=sueltas[sueltas.length-1];
+      if(t&&t.sid===x.sid&&t.aus===x.aus&&sumarDias(t.z,1)===x.f) t.z=x.f; else sueltas.push({sid:x.sid,aus:x.aus,a:x.f,z:x.f}) });
+  sueltas.sort((a,b)=>a.a<b.a?-1:1);
   const N=NUEVA_AUS;
   $("tblAus").innerHTML=`<datalist id="dlMotivos">${MOTIVOS.map(m=>`<option value="${esc(m)}">`).join("")}</datalist>
     <thead><tr><th style="width:24%">Supervisor</th><th style="width:15%">Desde (semana)</th><th style="width:15%">Hasta (semana)</th>
@@ -2507,10 +2845,13 @@ function renderAusencias(){
       <td><input type="text" data-f="motivo" list="dlMotivos" value="${esc(r.p.motivo||"")}"></td>
       <td><select data-f="rep"${r.p.reemplazable?' class="si"':""}>${opRep(r.p.reemplazable)}</select></td>
       <td><button class="x" data-delaus="${esc(r.id)}" title="Quitar esta ausencia">✕</button></td></tr>`).join("")
-    || `<tr><td colspan="6" class="empty">${todas.length?"Ninguna ausencia coincide con el filtro.":"Sin ausencias. Añade la primera en la fila de arriba."}</td></tr>`}
+    || (sueltas.length?"":`<tr><td colspan="6" class="empty">${todas.length?"Ninguna ausencia coincide con el filtro.":"Sin ausencias. Añade la primera en la fila de arriba."}</td></tr>`)}
+    ${sueltas.map(t=>`<tr><td style="padding-left:16px">${esc((sup(t.sid)||{nombre:t.sid}).nombre)}<div class="sub">Días sueltos</div></td><td style="padding-left:16px">${fechaDia(t.a)}</td><td style="padding-left:16px">${fechaDia(t.z)}</td>
+      <td style="padding-left:16px">${esc(t.aus)}</td><td><button class="btn sm" data-verdia="${esc(t.sid)}|${t.a}">Editar</button></td>
+      <td><button class="x" data-deldias="${esc(t.sid)}|${t.a}|${t.z}" title="Quitar estos días">✕</button></td></tr>`).join("")}
     </tbody>`;
   const nr=todas.filter(r=>r.p.reemplazable).length;
-  $("ausHint").textContent=`${todas.length} ausencia${todas.length===1?"":"s"}${todas.length?` · ${nr} reemplazable${nr===1?"":"s"}`:""}`;
+  $("ausHint").textContent=`${todas.length} ausencia${todas.length===1?"":"s"}${todas.length?` · ${nr} reemplazable${nr===1?"":"s"}`:""}${sueltas.length?` · ${sueltas.length} de días sueltos`:""}`;
 }
 function renderAsignaciones(){
   const todas=S.plan.asignaciones.map((a,i)=>({a,i})).filter(x=>x.a.estado==="anclada");
@@ -2539,6 +2880,11 @@ function renderAsignaciones(){
   $("asgHint").textContent=`${todas.length} asignaci${todas.length===1?"ón":"ones"}${nc?` · ${nc} en conflicto`:""}`;
 }
 $("ausFiltro").addEventListener("input",e=>{ FILTRO_AUS=e.target.value.trim(); renderAusencias() });
+/* cada parte se pliega por su lado y se recuerda en este navegador */
+["plAus","plAsg"].forEach(id=>{
+  try{ if(localStorage.getItem("cr."+id)==="0") $(id).open=false }catch(e){}
+  $(id).addEventListener("toggle",()=>{ try{ localStorage.setItem("cr."+id,$(id).open?"1":"0") }catch(e){} });
+});
 $("asgFiltro").addEventListener("input",e=>{ FILTRO_ASG=e.target.value.trim(); renderAsignaciones() });
 /* fila nueva: el borrador sobrevive a los repintados */
 function editarBorrador(e){
@@ -2564,6 +2910,10 @@ $("tblAus").addEventListener("change",e=>{
   reevaluar(); guardar();
 });
 $("tblAus").addEventListener("click",e=>{
+  const vd=e.target.closest("[data-verdia]"); if(vd){ const [sid,f]=vd.dataset.verdia.split("|"); return abrirDia(sid,f) }
+  const dd=e.target.closest("[data-deldias]");
+  if(dd){ const [sid,a,z]=dd.dataset.deldias.split("|");
+    S.plan.dias=S.plan.dias.filter(x=>!(x.sid===sid&&x.aus&&x.f>=a&&x.f<=z)); reevaluar(); guardar(); return aviso("Días sueltos quitados.") }
   const d=e.target.closest("[data-delaus]");
   if(d){
     const r=S.restricciones.find(x=>x.id===d.dataset.delaus); if(!r) return;
@@ -2666,12 +3016,16 @@ function abrirSup(sid){
       <select id="fjP">${S.proyectos.map(p=>`<option value="${esc(p.id)}">${esc(p.nombre)}</option>`).join("")}</select>
       <select id="fjA" title="Desde">${semOpts}</select><select id="fjZ" title="Hasta">${semOpts}</select>
       <button class="btn sm" id="fjOk">Fijar</button></div>
-    <div style="font-size:11px;color:var(--ink-3);margin-top:4px">Quedan ancladas: el motor no las mueve. También se ven y se editan en la pestaña Asignaciones; las ausencias, en la pestaña Ausencias.</div>`}
+    <div style="font-size:11px;color:var(--ink-3);margin-top:4px">Quedan ancladas: el motor no las mueve. Estas y las ausencias también se ven y se editan en la pestaña Ausencias y asignaciones.</div>`}
   </div>`;
   abrir(nuevo?"Nuevo supervisor":s.nombre, nuevo?"Alta en el equipo":(s.tipo==="externo"?"Externo":"Interno")+" · "+(s.activo?"activo":"inactivo"), body,
     `<button class="btn primary" id="eOk">${nuevo?"Añadir al equipo":"Guardar"}</button><button class="btn" onclick="window.__cerrar()">Cancelar</button>
      ${nuevo?"":`<button class="btn" id="eDel" style="margin-left:auto;color:var(--bad)">Eliminar</button>`}`);
   const B=$("dBody");
+  let tocado=false; B.oninput=()=>tocado=true;
+  if(!nuevo&&!FICHA){ $("dFull").hidden=false; $("dFull").onclick=()=>{
+    if(tocado&&!confirm("Hay cambios sin guardar en esta ficha y se perderán. ¿Seguir?")) return;
+    abrirPerfil(s.id) } }
   B.addEventListener("change",e=>{
     const i=e.target.dataset.pt; if(i===undefined) return;
     B.querySelector(`[data-pc="${i}"]`).innerHTML=valorPref(+i,{tipo:e.target.value,valor:""});
@@ -2697,6 +3051,7 @@ function abrirSup(sid){
       S.restricciones=S.restricciones.filter(r=>!(r.ambito==="supervisor"&&r.ref===s.id))
         .map(r=>r.p&&r.p.sups?{...r,p:{...r.p,sups:r.p.sups.filter(x=>x!==s.id)}}:r);
       S.plan.asignaciones=S.plan.asignaciones.filter(b=>b.sid!==s.id);
+      S.plan.dias=(S.plan.dias||[]).filter(x=>x.sid!==s.id);
       cerrar(); reevaluar(); guardar(); aviso(`${s.nombre} eliminado. Pulsa «Actualizar plan» para cubrir sus semanas.`);
     };
   }
@@ -2742,6 +3097,161 @@ document.addEventListener("click",e=>{
   abrirSup(t.dataset.edsup);
 });
 
+/* ================================================================
+   FICHA COMPLETO DEL SUPERVISOR
+   A pantalla completa: cualidades, características técnicas (se editan ahí mismo) y qué ha
+   hecho día a día, de tres en tres meses. Lo pasado sale del historial; lo de ahora en
+   adelante, del plan.
+   ================================================================ */
+let FICHA=null;                 // {sid, mes}: mes = último de los tres, como año*12+mes
+const mesDe=f=>+f.slice(0,4)*12+(+f.slice(5,7)-1);
+function abrirPerfil(sid){
+  if(!sup(sid)) return;
+  FICHA={sid,mes:mesDe(hoyISO())};
+  cerrar(); renderPerfil();
+  $("perfil").scrollTop=0; $("pfVolver").focus();
+}
+function cerrarPerfil(){ FICHA=null; $("perfil").hidden=true; $("perfil").innerHTML=""; document.body.classList.remove("conPerfil") }
+
+/* Características técnicas: las de siempre (s.tecnologias, 0–3; las usa el motor) y las que se
+   añadan desde la app. Estas se definen una vez para todos en S.config.caract = {id:{nombre,tipo,orden}}
+   y cada supervisor guarda su valor en s.caract[id]. */
+const TIPO_CAR={nivel:"Nivel de 0 a 3",sino:"Sí / No",numero:"Número",texto:"Texto",fecha:"Fecha (p. ej. caducidad)"};
+const caracteristicas=()=>Object.entries((S.config&&S.config.caract)||{}).map(([id,c])=>({id,...c})).sort((a,b)=>(a.orden||0)-(b.orden||0)||a.nombre.localeCompare(b.nombre,"es"));
+const segmentos=(car,ops,val,nombre)=>`<span class="seg" role="group" aria-label="${esc(nombre)}">${ops.map(([v,t])=>
+  `<button type="button" data-car="${esc(car)}" data-v="${v}" aria-pressed="${String(val)===String(v)}">${t}</button>`).join("")}</span>`;
+function tecnicasHTML(s){
+  const cero=n=>Array.from({length:n+1},(_,i)=>[i,i]);
+  const fijas=Object.keys(NIVEL).map(t=>`<div class="ct"><span>${esc(NIVEL[t])}</span>${segmentos("tec:"+t,cero(MAXNIVEL(t)),s.tecnologias[t]||0,NIVEL[t])}</div>`);
+  const mias=caracteristicas().map(c=>{
+    const v=(s.caract||{})[c.id], k="car:"+c.id;
+    const campo=c.tipo==="nivel"?segmentos(k,cero(3),v||0,c.nombre):c.tipo==="sino"?segmentos(k,[["si","Sí"],["no","No"]],v||"",c.nombre)
+      :`<input type="${c.tipo==="numero"?"number":c.tipo==="fecha"?"date":"text"}" ${c.tipo==="numero"?'step="any"':""} data-cari="${esc(k)}" value="${esc(v==null?"":v)}" aria-label="${esc(c.nombre)}">`;
+    return `<div class="ct"><span>${esc(c.nombre)} <button class="lapiz" data-carmod="${esc(c.id)}" title="Cambiar el nombre o quitar «${esc(c.nombre)}»" aria-label="Cambiar o quitar ${esc(c.nombre)}">✎</button></span>${campo}</div>`;
+  });
+  return fijas.concat(mias).join("");
+}
+function abrirCaract(id){
+  const c=id?((S.config.caract||{})[id]):{nombre:"",tipo:"nivel"}; if(!c) return;
+  abrir(id?"Cambiar característica":"Nueva característica","Aparece en el perfil de todos los supervisores",`<div class="form">
+    <label><span>Nombre</span><input type="text" id="caNom" value="${esc(c.nombre)}" placeholder="Trabajos en altura, GWO, Delta4000…"></label>
+    <label><span>Cómo se rellena</span><select id="caTipo"${id?" disabled":""}>${Object.entries(TIPO_CAR).map(([k,v])=>`<option value="${k}"${c.tipo===k?" selected":""}>${v}</option>`).join("")}</select></label></div>`,
+    `<button class="btn primary" id="caOk">${id?"Guardar":"Añadir"}</button><button class="btn" onclick="window.__cerrar()">Cancelar</button>
+     ${id?'<button class="btn" id="caDel" style="margin-left:auto;color:var(--bad)">Quitar</button>':""}`);
+  $("dFoot").onclick=null; $("caNom").focus();
+  $("caOk").onclick=()=>{
+    const nombre=$("caNom").value.trim(); if(!nombre) return aviso("Falta el nombre.");
+    if(caracteristicas().some(x=>x.id!==id&&nrm(x.nombre)===nrm(nombre))||Object.values(NIVEL).some(x=>nrm(x)===nrm(nombre))) return aviso("Ya hay una característica con ese nombre.");
+    const k=id||"c"+Date.now().toString(36);
+    S.config.caract={...(S.config.caract||{}),[k]:{...c,nombre,tipo:c.tipo&&id?c.tipo:$("caTipo").value,orden:id?c.orden||0:Date.now()}};
+    cerrar(); render(); guardar(); aviso(id?"Característica cambiada.":`«${nombre}» añadida para todo el equipo.`);
+  };
+  if(id) $("caDel").onclick=()=>{
+    const n=S.supervisores.filter(s=>s.caract&&s.caract[id]!=null&&s.caract[id]!=="").length;
+    if(!confirm(`¿Quitar «${c.nombre}» de todos los supervisores?${n?`\n\nSe borra también lo que hay apuntado en ${n} de ellos.`:""}`)) return;
+    S.config.caract={...S.config.caract}; delete S.config.caract[id];
+    S.supervisores.forEach(s=>{ if(s.caract&&id in s.caract){ s.caract={...s.caract}; delete s.caract[id] } });
+    cerrar(); render(); guardar(); aviso(`«${c.nombre}» quitada.`);
+  };
+}
+function ponerCaract(k,v){
+  const s=FICHA&&sup(FICHA.sid); if(!s) return;
+  const [t,id]=k.split(":");
+  if(t==="tec"){ s.tecnologias={...s.tecnologias,[id]:+v}; reevaluar() }
+  else{
+    const c=(S.config.caract||{})[id]; if(!c) return;
+    s.caract={...(s.caract||{})};
+    if(v===""||(c.tipo==="sino"&&s.caract[id]===v)) delete s.caract[id];      // volver a pulsar Sí o No lo deja sin rellenar
+    else s.caract[id]=c.tipo==="nivel"||c.tipo==="numero"?+v:v;
+    renderPerfil();
+  }
+  guardar();
+}
+
+/* Un mes en forma de calendario */
+function mesHTML(sid,m,cuenta){
+  const a=Math.floor(m/12), n=m%12, uno=`${a}-${String(n+1).padStart(2,"0")}-01`, hoy=hoyISO();
+  let f=lunesISO(uno), filas="";
+  while(mesDe(f)<=m){
+    let tds="";
+    for(let d=0;d<7;d++){
+      const x=sumarDias(f,d);
+      if(mesDe(x)!==m){ tds+="<td></td>"; continue }
+      const e=estadoDia(sid,x), nom=nombreEstado(e), fuera=semanasEntre(INICIO,f)>=HORIZONTE;
+      const cls=!e?"sr":e.k==="p"?"p":e.k==="aus"&&!e.ext?"a":"l";
+      if(e&&cls!=="l"&&d<5){ const k=claveEstado(e), g=cuenta.get(k)||{e,h:0,p:0}; x<=hoy?g.h++:g.p++; cuenta.set(k,g) }
+      tds+=`<td><button class="${cls}${x>hoy?" fut":""}${x===hoy?" esHoy":""}${d>4?" finde":""}" style="--c:${colorEstado(e)}" ${fuera?"disabled":`data-pdia="${x}"`}
+        title="${fechaDia(x)}: ${esc(fuera?"más allá del plan":nom)}${e&&e.mano?" (día suelto)":""}"><b>${+x.slice(8)}</b><small>${cls==="p"||cls==="a"?esc(nom.slice(0,4)):""}</small></button></td>`;
+    }
+    filas+=`<tr><th scope="row">S${isoWeek(new Date(f+"T12:00")).num}</th>${tds}</tr>`;
+    f=sumarDias(f,7);
+  }
+  return `<table class="mcal"><caption>${MESL[n]} ${a}</caption><thead><tr><th></th>${LETRA.map(l=>`<th scope="col">${l}</th>`).join("")}</tr></thead><tbody>${filas}</tbody></table>`;
+}
+function renderPerfil(){
+  const P=$("perfil"); if(!FICHA) return;
+  const s=sup(FICHA.sid); if(!s) return cerrarPerfil();
+  /* la casilla en la que se está escribiendo sobrevive al repintado */
+  const act=document.activeElement, foco=P.contains(act)&&(act.dataset.cari?`[data-cari="${act.dataset.cari}"]`:act.dataset.car?`[data-car="${act.dataset.car}"][data-v="${act.dataset.v}"]`:act.id?"#"+act.id:null);
+  const vet=restSup(s.id).filter(r=>r.tipo==="veto_pais").flatMap(r=>r.p.paises), tp=tope(s.id), ext=s.tipo==="externo";
+  const aus=restSup(s.id).filter(r=>r.tipo==="no_disponible").sort((a,b)=>a.p.desde-b.p.desde);
+  const fijas=S.plan.asignaciones.filter(b=>b.sid===s.id&&b.estado==="anclada").sort((a,b)=>a.w0-b.w0);
+  const bs=PLAN?PLAN.bloques.filter(b=>b.sid===s.id).sort((a,b)=>a.w0-b.w0):[];
+  const ene=["Nunca la ha visto","La ha visto, no podría liderarla","Podría liderarla"][s.tecnologias.energ||0];
+  const dato=(k,v)=>`<div><dt>${k}</dt><dd>${v||"—"}</dd></div>`;
+  const cuenta=new Map(), meses=[2,1,0].map(k=>mesHTML(s.id,FICHA.mes-k,cuenta)).join("");
+  const leyenda=[...cuenta.values()].sort((a,b)=>b.h+b.p-a.h-a.p).map(g=>`<span><i style="background:${colorEstado(g.e)}"></i><b>${esc(nombreEstado(g.e))}</b>
+    ${g.h?`${g.h} día${g.h===1?"":"s"}`:""}${g.p?`${g.h?" + ":""}${g.p} previsto${g.p===1?"":"s"}`:""}</span>`).join("");
+  const maxMes=mesDe(sumarDias(INICIO,HORIZONTE*7-1)), minMes=Math.min(mesDe(REGISTRO),mesDe(hoyISO())-24)+2;
+  P.innerHTML=`<div class="pf">
+    <div class="pf-cab card"><button class="btn" id="pfVolver">← Volver</button>${avatar(s)}
+      <div class="pf-nom"><h1 id="pfNom">${esc(s.nombre)}</h1><p>${esc([s.base==="—"?"":s.base,PAIS[s.pais]||s.pais].filter(Boolean).join(", "))}
+        <span class="pill ${s.perfil.toLowerCase()}">${PERFIL[s.perfil]}</span>${ext?'<span class="tag ext">externo</span>':""}${s.activo?"":'<span class="tag off">inactivo</span>'}</p></div>
+      <button class="btn primary" id="pfEditar">Editar datos</button></div>
+    <div class="pf-dos">
+      <section class="card"><h2>Cualidades</h2><dl class="pf-dl">
+        ${dato("Tipo",ext?"Externo (solo si hace falta)":"Interno (de la casa)")}
+        ${dato("Experiencia",`${String(s.experiencia).replace(".",",")} años${VET()&&!veterano(s)?' · <b style="color:var(--warn)">novato</b>':""}`)}
+        ${dato("Desempeño",`${s.desempeno} de 5`)}
+        ${dato("Energización",ene)}
+        ${dato("Idiomas",s.idiomas.map(i=>IDIOMA[i]||i).join(", "))}
+        ${dato("Países vetados",esc(vet.map(p=>PAIS[p]||p).join(", "))||"Ninguno")}
+        ${dato("Preferencias",prefsHTML(s))}
+        ${tp?dato("Tope de semanas fuera",tp.p.semanas):""}
+        ${ext?dato("Disponible",textoTramos(semanasDisp(s.id))||"Sin semanas marcadas"):""}
+        ${dato("Próximos destinos",esc(bs.map(b=>`${proy(b.pid).nombre} ${tramoS(b.w0,b.w1)}`).join(" · "))||"Sin destino")}
+        ${dato("Asignaciones fijas",esc(fijas.map(b=>`${(proy(b.pid)||{nombre:b.pid}).nombre} ${tramoS(b.w0,Math.min(b.w1,HORIZONTE-1))}`).join(" · "))||"Ninguna")}
+        ${dato("Próximas ausencias",esc(aus.map(r=>`${r.p.motivo||"Ausencia"} ${tramoS(r.p.desde,r.p.hasta)}`).join(" · "))||"Ninguna")}
+      </dl></section>
+      <section class="card"><div class="pf-h"><h2>Características técnicas</h2><button class="btn sm" id="pfCar">${ic("plus")}Añadir característica</button></div>
+        <div class="pf-ct">${tecnicasHTML(s)}</div><p class="pf-n">Se guardan al pulsarlas. 0 = no la conoce.</p></section>
+    </div>
+    <section class="card"><div class="pf-h"><h2>Qué ha hecho, día a día</h2><div class="pf-nav">
+        <button class="btn" id="pfAntes" aria-label="Un mes antes" title="Un mes antes"${FICHA.mes<=minMes?" disabled":""}>←</button>
+        <button class="btn" id="pfHoy"${FICHA.mes===mesDe(hoyISO())?" disabled":""}>Hoy</button>
+        <button class="btn" id="pfDespues" aria-label="Un mes después" title="Un mes después"${FICHA.mes>=maxMes?" disabled":""}>→</button></div></div>
+      <div class="pf-cal">${meses}</div>
+      <div class="pf-ley">${leyenda||"<span>Sin destinos ni ausencias en estos tres meses.</span>"}</div>
+      <p class="pf-n">Días de lunes a viernes. Más claro: previsto, puede cambiar. Con guion: no hay nada registrado de esa fecha${REGISTRO<=INICIO?` (el historial empieza el ${fechaCorta(REGISTRO)} de ${REGISTRO.slice(0,4)})`:""}. Pulsa un día para cambiarlo o apuntarlo.</p></section>
+  </div>`;
+  P.hidden=false; document.body.classList.add("conPerfil");
+  if(foco){ const n=P.querySelector(foco); if(n) n.focus({preventScroll:true}) }
+}
+$("perfil").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b||!FICHA) return;
+  if(b.id==="pfVolver") cerrarPerfil();
+  else if(b.id==="pfEditar") abrirSup(FICHA.sid);
+  else if(b.id==="pfCar") abrirCaract();
+  else if(b.id==="pfAntes"){ FICHA.mes--; renderPerfil() }
+  else if(b.id==="pfDespues"){ FICHA.mes++; renderPerfil() }
+  else if(b.id==="pfHoy"){ FICHA.mes=mesDe(hoyISO()); renderPerfil() }
+  else if(b.dataset.carmod) abrirCaract(b.dataset.carmod);
+  else if(b.dataset.car) ponerCaract(b.dataset.car,b.dataset.v);
+  else if(b.dataset.pdia) abrirDia(FICHA.sid,b.dataset.pdia);
+});
+$("perfil").addEventListener("change",e=>{ const k=e.target.dataset.cari, v=e.target.value.trim();
+  if(k) setTimeout(()=>ponerCaract(k,v),0) });      // después de que el foco pase a la casilla siguiente
+
 /* ---------- Ficha de proyecto ---------- */
 function abrirProy(pid){
   const nuevo=!pid, p=nuevo?{id:"",nombre:"",pais:"ES",emplazamiento:"",tecnologia:"eolica",modelo:"",bienestar:"",criticidad:"normal"}:proy(pid);
@@ -2766,6 +3276,9 @@ function abrirProy(pid){
     S.proyectos=S.proyectos.filter(x=>x.id!==p.id);
     S.restricciones=S.restricciones.filter(r=>!(r.ambito==="proyecto"&&r.ref===p.id));
     S.plan.asignaciones=S.plan.asignaciones.filter(b=>b.pid!==p.id);
+    /* lo ya hecho en él se queda en el historial de cada uno, con su nombre */
+    S.plan.dias=(S.plan.dias||[]).filter(x=>x.pid!==p.id||x.f<INICIO).map(x=>x.pid===p.id?{...x,nombre:p.nombre}:x);
+    S.historial=(S.historial||[]).map(x=>x.pid===p.id?{...x,nombre:p.nombre}:x);
     S.supervisores.forEach(s=>{ s.prefs=prefsDe(s).filter(f=>!(f.tipo==="proyecto"&&f.valor===p.id)) });
     if(SEL===p.id){ SEL=null; recordar() }
     cerrar(); reevaluar(); guardar(); aviso(`${p.nombre} eliminado. Pulsa «Actualizar plan» para recolocar a su equipo.`);
@@ -2974,11 +3487,12 @@ document.addEventListener("click",e=>{
 });
 
 function render(){
+  indexarDias();
   $("rango").textContent=`${SEM[0].label} · ${SEM[0].fecha.toUpperCase()} – ${SEM[HORIZONTE-1].label} · ${SEM[HORIZONTE-1].fecha.toUpperCase()}`;
   /* el foco de una casilla de necesidad sobrevive al repintado */
   const f=document.activeElement, dem=f&&f.dataset&&f.dataset.dem, zona=dem&&f.closest("#detalle,#rejillaDem");
   if(!nombreExcel) pintarFuente(null);
-  renderConflictos(); renderGrupos(); renderDetalle(); renderRejilla(); renderDemanda(); renderSupervisores(); renderAusencias(); renderAsignaciones(); renderArbol(); renderReglas(); renderChart();
+  renderConflictos(); renderGrupos(); renderDetalle(); renderRejilla(); renderDemanda(); renderSupervisores(); renderAusencias(); renderAsignaciones(); renderArbol(); renderReglas(); renderChart(); renderPerfil();
   if(zona){ const e=$(zona.id).querySelector(`[data-dem="${dem}"]`); if(e){ e.focus(); e.select&&e.select() } }
 }
 /* Recalcula huecos y conflictos del plan guardado sin mover a nadie. */
@@ -3015,7 +3529,7 @@ function pantallaCompleta(on){
 $("btnGrande").onclick=()=>pantallaCompleta(!$("vistaGeneral").classList.contains("grande"));
 document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement) pantallaCompleta(false) });
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape" && !$("drawer").classList.contains("on") && !$("modal").classList.contains("on")) pantallaCompleta(false) },
+  if(e.key==="Escape" && !$("drawer").classList.contains("on") && !$("modal").classList.contains("on")){ if(FICHA) cerrarPerfil(); else pantallaCompleta(false) } },
   true);   // antes que el Esc que cierra la ficha: con una ficha abierta, Esc solo cierra la ficha
 $("btnOrigenExcel").onclick=()=>$("btnExcel").click();
 $("btnMas").onclick=e=>{ e.stopPropagation(); const on=$("menuMas").classList.toggle("on"); $("btnMas").setAttribute("aria-expanded",on) };
@@ -3040,6 +3554,7 @@ new ResizeObserver(([e])=>document.documentElement.style.setProperty("--topbar-h
 
 /* Actualizar plan: calcula una propuesta y la enseña. No se guarda nada hasta «Aplicar». */
 function aplicarPlan(nuevo){
+  V_FORZAR=true;      // cambio grande: se guarda antes el plan que había
   PLAN=nuevo;
   S.plan.asignaciones=asignacionesDe(PLAN);
   S.plan.generado=PLAN.generado;
@@ -3064,13 +3579,14 @@ $("btnReset").onclick=()=>{ if(!confirm("Se regeneran los datos de ejemplo y se 
 
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-shift],[data-why],[data-bloq],[data-new],[data-sev],[data-del],[data-forzar],[data-alta],[data-fila]");
-  if(!t)return;
+  if(!t||e.target.closest("[data-edsup]"))return;      // en el nombre se abre su perfil
   if(t.dataset.alta!==undefined){ abrirAlta(t.dataset.alta); return }
   if(t.dataset.fila){
     /* casilla de una fila de supervisor sin bloque aquí: añadir esa semana o deshacer la liberación */
-    const w=semanaDelClic(e); if(w===null) return;
+    const c=casillaDelClic(e); if(!c) return;
     const [sid,pid]=t.dataset.fila.split("|");
-    abrirAlta(pid,sid,w,w);
+    if(porDia(sid,pid,c)) return;
+    abrirAlta(pid,sid,c.w,c.w);
     return;
   }
   if(t.dataset.shift!==undefined){
@@ -3081,7 +3597,7 @@ document.addEventListener("click",e=>{
     aviso(`${p.nombre} ${d>0?"retrasado":"adelantado"} 1 semana. Pulsa «Actualizar plan» para reubicar al equipo.`);
   }
   else if(t.dataset.why){ const [pid,w]=t.dataset.why.split(":"); abrirPorQue(pid,+w); }
-  else if(t.dataset.bloq){ const [sid,pid,w0]=t.dataset.bloq.split("|"); abrirBloque(sid,pid,+w0,semanaDelClic(e)); }
+  else if(t.dataset.bloq){ const [sid,pid,w0]=t.dataset.bloq.split("|"), c=casillaDelClic(e); if(!porDia(sid,pid,c)) abrirBloque(sid,pid,+w0,c&&c.w); }
   else if(t.dataset.new){ const [amb,tipo]=t.dataset.new.split(":"); abrirNueva(amb,tipo); }
   else if(t.dataset.sev){ const r=S.restricciones.find(x=>x.id===t.dataset.sev); r.sev=r.sev==="dura"?"blanda":"dura"; reevaluar(); guardar(); }
   else if(t.dataset.del){ S.restricciones=S.restricciones.filter(x=>x.id!==t.dataset.del); reevaluar(); guardar(); }
@@ -3139,6 +3655,7 @@ function forzar(sid,pid,w){
 
 /* --- drawer --- */
 function abrir(tit,sub,body,foot){
+  $("dFull").hidden=true; $("dBody").oninput=null;
   $("dTit").textContent=tit; $("dSub").textContent=sub||"";
   $("dBody").innerHTML=body; $("dFoot").innerHTML=foot||"";
   $("drawer").classList.add("on"); $("scrim").classList.add("on"); $("drawer").setAttribute("aria-hidden","false");
@@ -3160,9 +3677,9 @@ function abrirPorQue(pid,w){
       <b>${tl.n===1?"Uno menos":tl.n+" menos"}, sin sustituto.</b> Esta semana no están en ${esc(p.nombre)}:
       ${tl.quien.map(id=>{const nm=esc((sup(id)||{nombre:id}).nombre), a=PLAN.aus[id]&&PLAN.aus[id][w];
         return a?`${nm} (${esc(a).toLowerCase()})`:`${nm} (descanso de rotación)`}).join(", ")}.
-      Su ausencia no está marcada como reemplazable (pestaña Ausencias), así que no se manda a nadie a cubrirla: la obra se queda con
+      Su ausencia no está marcada como reemplazable (pestaña Ausencias y asignaciones), así que no se manda a nadie a cubrirla: la obra se queda con
       ${tl.n===1?"un supervisor":tl.n+" supervisores"} menos hasta que vuelven. Si quieres que entre alguien, marca la ausencia como
-      reemplazable o fija a esa persona en la pestaña Asignaciones.</div>`:"";
+      reemplazable o fija a esa persona en la misma pestaña.</div>`:"";
   const body=`${tolTxt}
     <div style="margin-bottom:12px;font-size:12.5px">Pide <b>${d}</b> supervisores, hay <b>${c}</b> asignados.
     ${req.length?`<div class="m" style="color:var(--ink-3);margin-top:6px">Requisitos: ${req.map(r=>esc(textoRestriccion(r))+` <span class="sev ${r.sev}" style="cursor:default">${r.sev}</span>`).join(" · ")}</div>`:""}</div>
@@ -3174,7 +3691,7 @@ function abrirPorQue(pid,w){
         ${m.forzable&&c<d?`<button class="btn sm" data-forzar="${m.sid}|${pid}|${w}">Asignar igualmente</button>`:""}</div>
       <div class="rz">${esc(m.rz)}</div></div>`).join("")}`;
   abrir(`${p.nombre} · S${SEM[w].num}`, `${p.emplazamiento} — ${PAIS[p.pais]||p.pais}`, body,
-    `<button class="btn" onclick="document.querySelectorAll('.tab')[3].click();window.__cerrar()">Ver restricciones</button>`);
+    `<button class="btn" onclick="irA('restricciones');window.__cerrar()">Ver restricciones</button>`);
 }
 window.__cerrar=cerrar;
 
@@ -3198,7 +3715,7 @@ function abrirBloque(sid,pid,w0,wc){
       <br>· <b>Que siga en ${esc(nomOtros)}</b>: quita este bloque de ${esc(p.nombre)}.
       <br>· <b>Que vaya a ${esc(p.nombre)}</b>: lo saca de ${esc(nomOtros)} en ${otros.map(z=>tramo({w0:Math.max(z.w0,b.w0),w1:Math.min(z.w1,b.w1)})).join(", ")}
         y ese hueco lo cubre otro al pulsar <b>Actualizar plan</b>.`
-      :`Decide tú: corrige lo que choca (por ejemplo, la ausencia en Restricciones), ${b.estado==="anclada"?"desáncalo para que el motor lo recoloque, ":""}o libéralo.`}</div>`:""}
+      :`Decide tú: corrige lo que choca (por ejemplo, la ausencia), ${b.estado==="anclada"?"desáncalo para que el motor lo recoloque, ":""}o libéralo.`}</div>`:""}
     <div style="display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:12.5px">
       <span style="color:var(--ink-3)">Destino</span><span><b>${esc(p.nombre)}</b> — ${esc(p.emplazamiento)}, ${PAIS[p.pais]||p.pais}</span>
       <span style="color:var(--ink-3)">Semanas</span><span class="mono">S${SEM[b.w0].num} → S${SEM[b.w1].num} (${b.w1-b.w0+1} semanas)</span>
@@ -3292,14 +3809,19 @@ function abrirBloque(sid,pid,w0,wc){
    contexto delante y nada queda a medias. Aceptar = el cambio manda (sale de su otro destino
    esas semanas); Descartar = todo sigue como estaba. */
 
-/* Semana pulsada: en una barra o tramo del diagrama, según dónde cae el clic; en una casilla, la suya */
-function semanaDelClic(e){
-  const g=e.target.closest(".gb,.gx");
-  if(g&&g.dataset.w0!=null){
-    const w0=+g.dataset.w0, w1=+g.dataset.w1, r=g.getBoundingClientRect();
-    return Math.max(w0,Math.min(w1,w0+Math.floor((e.clientX-r.left)/Math.max(1,r.width)*(w1-w0+1))));
-  }
-  const c=e.target.closest("[data-sw]"); return c?+c.dataset.sw:null;
+/* Casilla pulsada: las barras van encima de las casillas, así que se busca la que hay debajo del clic */
+function casillaDelClic(e){
+  if(e.target.closest(".gl,.lab")) return null;
+  const c=e.target.closest("[data-sw]")||(e.target.closest(".gb,.gx")&&document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.dataset&&x.dataset.sw!==undefined));
+  return c?{w:+c.dataset.sw,f:c.dataset.f}:null;
+}
+/* En una semana abierta se cambia el día; en una cerrada con varias cosas, se enseñan sus días */
+function porDia(sid,pid,c){
+  if(!c) return false;
+  if(c.f) abrirDia(sid,c.f,pid);
+  else if(semanaVaria(sid,SEM[c.w].lunes)) abrirDia(sid,SEM[c.w].lunes,pid,true);
+  else return false;
+  return true;
 }
 const tramoS=(a,z)=>`S${SEM[a].num}${z>a?"–S"+SEM[z].num:""}`;
 
@@ -3364,7 +3886,7 @@ function confirmarAlta(sid,pid,n0,n1,opt){
   const cons=c=>c.tipo==="otro"?(esBolsa(c)?`Si aceptas, sale de ${esc(c.txt)} en ${tramoS(c.w0,c.w1)} (la bolsa no pide gente: no deja ningún hueco).`
       :`Si aceptas, sale de ${esc(c.txt)} en ${tramoS(c.w0,c.w1)} y allí queda un hueco que cubre otro al pulsar «Actualizar plan».`)
     :c.tipo==="regla"?"Si aceptas, va igualmente: es una asignación hecha a mano."
-    :"Si aceptas, el bloque queda en rojo como conflicto hasta que cambies la ausencia (pestaña Ausencias).";
+    :"Si aceptas, el bloque queda en rojo como conflicto hasta que cambies la ausencia (pestaña Ausencias y asignaciones).";
   abrir("Conflicto: ¿aplicar el cambio?", `${s.nombre} en ${p.nombre} · ${tramoS(n0,n1)}`,
     `<div class="alerta"><b>Este cambio choca con lo que ya hay.</b> No se ha tocado nada todavía: acepta el cambio o descártalo.</div>
      ${ch.map(c=>`<div class="why forzable"><div class="who"><span>${textoChoque(c)}</span></div><div class="rz">${cons(c)}</div></div>`).join("")}`,
@@ -3412,7 +3934,7 @@ function abrirAlta(pid,sid,w0,w1){
       <label>${lab("Hasta")}<select id="alH">${opt(w1)}</select></label></div>
     <div id="alEst" style="font-size:12.5px;margin:2px 0 12px"></div>
     <div class="m" style="font-size:11.5px;color:var(--ink-3);line-height:1.5">Queda anclado: el motor no lo mueve al actualizar.
-      ${fijo?"":"Sale como una línea más en el proyecto y en la pestaña Asignaciones. "}Si esas semanas tiene otro destino o una ausencia,
+      ${fijo?"":"Sale como una línea más en el proyecto y en Ausencias y asignaciones. "}Si esas semanas tiene otro destino o una ausencia,
       te avisa antes de aplicar nada.</div>`;
   abrir(fijo?s.nombre:`Añadir supervisor a ${p.nombre}`, fijo?`Semanas en ${p.nombre}`:`${p.emplazamiento||""}${p.pais?" — "+(PAIS[p.pais]||p.pais):""}`, body,
     `<button class="btn primary" id="alOk">${lib?"Volver a ponerlo":"Asignar a "+esc(p.nombre)}</button>
@@ -3661,6 +4183,8 @@ const hoyISO=()=>fechaISO(new Date());
 /* Qué hace cada supervisor cada semana, según el plan que se ve */
 function celdaSemana(s,w){
   if(!s.activo) return {t:"Inactivo"};
+  const v=semanaVaria(s.id,SEM[w].lunes);
+  if(v) return {t:v.txt,p:v.main&&v.main.pid};
   const o=PLAN.occ[s.id]?PLAN.occ[s.id][w]:null, a=PLAN.aus[s.id]?PLAN.aus[s.id][w]:null;
   if(o&&o.p){ const p=proy(o.p), b=PLAN.bloques.find(z=>z.sid===s.id&&z.pid===o.p&&w>=z.w0&&w<=z.w1);
     return {t:p?p.nombre:o.p, pais:p?(PAIS[p.pais]||p.pais):"", anclada:b&&b.estado==="anclada", conf:b&&b.conflicto, p:o.p} }
@@ -4353,6 +4877,7 @@ const DOCS=[["estado/supervisores","supervisores"],["estado/proyectos","proyecto
             ["estado/historial","historial"]];
 let tGuardar=null;
 function guardar(){
+  apuntarVersion();
   if(EQUIPO) return guardarEquipo();
   if(LOCAL) return guardarLocal();
   if(!db)return;
@@ -4406,6 +4931,57 @@ function guardarLocal(){
   clearTimeout(tGuardar);
   tGuardar=setTimeout(volcar,700);
 }
+/* ================================================================
+   PLANES ANTERIORES (copia suelta y página de claude.ai; el tablero compartido tiene los suyos
+   en la nube, con las mismas reglas: nube/fuente/equipo.js)
+   Se guardan en este navegador: el plan que había antes de un cambio, si el último guardado
+   tiene más de 15 minutos o si el cambio es grande. Duran 7 días; se conserva además el que
+   estaba vigente hace justo una semana, para poder volver a cualquier momento de esos 7 días.
+   ================================================================ */
+const VERS_DIAS=7, VERS_CADA=15*60000;
+const limiteVersiones=()=>Date.now()-VERS_DIAS*864e5;
+/* vs, de la más nueva a la más vieja */
+const dentroDePlazo=vs=>{ const l=limiteVersiones(), i=vs.findIndex(v=>v.cuando<l); return i<0?vs:vs.slice(0,i+1) };
+let V_ULT=null, V_HORA=0, V_FORZAR=false, V_COLA=Promise.resolve();
+function apuntarVersion(forzar){
+  if(EQUIPO) return;
+  const json=JSON.stringify({_meta:{app:"Cuadro de Rotaciones"},supervisores:{items:S.supervisores},proyectos:{items:S.proyectos},
+    restricciones:{items:S.restricciones},plan:S.plan,config:S.config,historial:{items:S.historial||[]}});
+  const antes=V_ULT, ya=forzar||V_FORZAR; V_FORZAR=false;
+  if(antes&&antes.json===json) return;
+  V_ULT={json,cuando:Date.now(),quien:QUIEN||"",archivo:planHandle?planHandle.name:"",ejemplo:esEjemplo()};
+  if(!antes||antes.ejemplo||!(ya||Date.now()-V_HORA>VERS_CADA)) return;
+  V_HORA=Date.now(); const {ejemplo,...v}=antes;
+  V_COLA=V_COLA.then(async()=>{ const vs=await idbGet("versiones")||[];
+    if(vs[0]&&vs[0].json===v.json) return;
+    await idbSet("versiones",dentroDePlazo([{...v,id:Date.now()+"-"+Math.random().toString(36).slice(2,7)},...vs].sort((a,b)=>b.cuando-a.cuando))) }).catch(()=>{});
+}
+const fechaVers=ms=>new Date(ms).toLocaleString("es-ES",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+if(EQUIPO) $("btnPlanes").remove();
+else $("btnPlanes").onclick=async()=>{
+  abrir("Planes anteriores",`Los de los últimos ${VERS_DIAS} días, en este navegador`,"<p>Cargando…</p>",`<button class="btn" onclick="window.__cerrar()">Cerrar</button>`);
+  $("dFoot").onclick=null;
+  await V_COLA;
+  const vs=dentroDePlazo(await idbGet("versiones")||[]);
+  $("dBody").innerHTML=(vs.length?vs.map(v=>`<div class="ultimo version"><div><b>${fechaVers(v.cuando)}</b><br>${esc([v.quien,v.archivo].filter(Boolean).join(" · ")||"Este navegador")}</div>
+      <button class="btn sm" data-pbajar="${v.id}">Descargar</button><button class="btn sm" data-pver="${v.id}">Recuperar…</button></div>`).join("")
+    :"<p>Todavía no hay ninguno: el primero se guarda con el próximo cambio.</p>")+
+    `<p class="pf-n">Se guardan solos, como mucho cada 15 minutos, y siempre antes de un cambio grande (Actualizar plan, restaurar una copia…). A la semana se borran.</p>`;
+};
+$("dBody").addEventListener("click",async e=>{
+  const t=e.target.closest("[data-pver],[data-pbajar]"); if(!t) return;
+  const v=(await idbGet("versiones")||[]).find(x=>x.id===(t.dataset.pver||t.dataset.pbajar)); if(!v) return aviso("Ese plan ya no está.");
+  if(t.dataset.pbajar) return descargar("plan-"+fechaISO(new Date(v.cuando))+".json",v.json,"application/json");
+  const x=leerCopia(v.json), por=p=>{const o={}; p.asignaciones.forEach(b=>(o[b.sid]=o[b.sid]||[]).push([b.pid,b.w0,b.w1].join())); return o};
+  const A=por(S.plan), B=por(x.plan), n=x.config.inicio===S.config.inicio?[...new Set([...Object.keys(A),...Object.keys(B)])].filter(k=>(A[k]||[]).sort().join()!==(B[k]||[]).sort().join()).length:null;
+  abrir("Recuperar este plan",fechaVers(v.cuando),`<p>Todo vuelve a como estaba entonces: equipo, proyectos, reglas y plan${n===null?"":n?`. Cambian los destinos de <b>${n} supervisor${n===1?"":"es"}</b>`:". Los destinos son los mismos"}.</p>
+    <p>El plan de ahora se guarda antes, así que se puede deshacer.</p>`,`<button class="btn primary" id="pvOk">Recuperar</button><button class="btn" id="pvNo">Volver a la lista</button>`);
+  $("dFoot").onclick=null;
+  $("pvNo").onclick=()=>$("btnPlanes").click();
+  $("pvOk").onclick=()=>{ const base=x._base; delete x._base; delete x._fecha; delete x._quien;
+    S=x; PLAN_PREVIO=null; if(SEL&&!proy(SEL)) SEL=null; cerrar(); abrirEstado(base); guardar(); aviso("Plan recuperado: "+fechaVers(v.cuando)+".") };
+});
+
 /* Copia del navegador y, si se puede, archivo */
 function volcar(){
   clearTimeout(tGuardar); tGuardar=null;
@@ -4692,6 +5268,7 @@ const lunesGenerado=pl=>pl&&pl.generado?fechaISO(lunesDe(new Date(pl.generado)))
    sin replanificar. Devuelve true si hubo que cambiar algo y conviene guardarlo. */
 function abrirEstado(fallback){
   const r=ponerAlDia(fallback);
+  apuntarVersion(true);
   PLAN=planificar({evaluar:true});
   render();
   $("demoBanner").style.display=esEjemplo()?"":"none";
