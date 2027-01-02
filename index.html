@@ -279,6 +279,14 @@ td.n,th.n{text-align:right;font-family:"IBM Plex Mono",monospace;font-variant-nu
 .pill.ele{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
 .pill.mec{background:var(--warn-soft);border-color:transparent;color:var(--warn)}
 .pill.mix{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.pill.extra{background:transparent;border:1px dashed currentColor}
+.nv{display:inline-block;min-width:22px;padding:1px 5px;border-radius:5px;text-align:center;font:600 12px "IBM Plex Mono",monospace;background:var(--line-2);color:var(--ink-2)}
+.nv.ok{background:var(--ok-soft);color:var(--ok)}.nv.sv{background:transparent;color:var(--ink-3);font-weight:400}
+#tblSup .c{text-align:center;padding-left:4px;padding-right:4px}#tblSup td{white-space:nowrap}#tblSup td:first-child,#tblSup th:first-child{position:sticky;left:0;background:var(--paper);z-index:1}#tblSup th:first-child{z-index:3;background:var(--panel)}
+#tblSup td.ancho{white-space:normal;min-width:190px}
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:5px 14px;font-size:12px}
+.cars>span{display:flex;justify-content:space-between;align-items:center;gap:6px}.cars .pide{font-weight:700}
+.bien{font-size:12px;color:var(--ink-2);line-height:1.55;border:1px solid var(--line-2);border-radius:6px;padding:8px 11px;margin:4px 0 12px}
 input[type=number],input[type=text],select{
   font:inherit;font-size:12.5px;padding:4px 7px;border:1px solid var(--line);border-radius:4px;
   background:var(--paper);color:var(--ink);width:100%;max-width:100%}
@@ -831,7 +839,7 @@ body.conPerfil{overflow:hidden}
         <div class="panel-head"><h2>Reglas del equipo</h2>
           <span class="hint">Cada proyecto tiene su equipo: cada uno sigue en su obra mientras haga falta</span></div>
         <div class="reglas-relevo">
-          <label><span>Experiencia: nadie se queda solo en una obra (ni con otro novato) si tiene menos de</span>
+          <label><span>Antigüedad: nadie se queda solo en una obra (ni con otro novato) si lleva menos de</span>
             <span><input id="cfgVet" type="number" min="0" max="10" step="0.5" style="width:60px"> años <em style="color:var(--ink-3);font-style:normal">(0 = sin regla)</em></span></label>
           <label><span>Fuera de Europa (Canadá, Latam…), nadie va por menos de</span>
             <span><input id="cfgLejos" type="number" min="0" max="26" style="width:60px"> semanas seguidas <em style="color:var(--ink-3);font-style:normal">(0 = sin regla)</em></span></label>
@@ -839,7 +847,10 @@ body.conPerfil{overflow:hidden}
             <span id="cfgRotCiclo"><input id="cfgOn" type="number" min="1" max="26" style="width:60px"> semanas fuera +
               <input id="cfgOff" type="number" min="0" max="8" style="width:60px"> en casa</span></label>
         </div>
-        <div class="note"><b>Experiencia:</b> en una obra sin nadie con esos años, el motor pone primero a alguien que los tenga, y a los
+        <div class="note"><b>Características:</b> el motor busca que en cada obra haya alguien con 3 o más en Técnico, Ordenador, Eléctrico y Mecánico; un líder si son
+          5 turbinas o más; y TC o N175 solo si el proyecto es de torre de hormigón o lleva esa turbina (se marca en <b>Editar proyecto</b>). No obliga: lo que obligue, en <b>Restricciones</b>.
+          Los <b>Experienced</b> son un recurso extra: no cuentan salvo que no quede nadie más, ni externos.<br>
+          <b>Antigüedad:</b> en una obra sin nadie con esos años, el motor pone primero a alguien que los tenga, y a los
           novatos los manda donde ya hay uno. Si no queda nadie con experiencia libre, pone al novato igualmente y lo avisa en ámbar
           (en el proyecto y en la propuesta de cambios).<br>
           <b>Fuera de Europa:</b> a quien no puede quedarse esas semanas seguidas no se le manda (por ejemplo, una semana en Canadá
@@ -861,9 +872,12 @@ body.conPerfil{overflow:hidden}
     <section class="view" id="v-supervisores">
       <div class="panel">
         <div class="panel-head"><h2>Equipo</h2><span class="hint" id="supHint"></span>
+          <button class="btn sm" id="btnSBA" title="Cargar o actualizar las características desde la tabla SBA (.xlsx)">Cargar tabla SBA…</button>
           <button class="btn sm primary" id="btnNuevoSup">＋ Nuevo supervisor</button></div>
         <div style="overflow:auto;max-height:calc(100vh - 250px)"><table id="tblSup"></table></div>
-        <div class="note">Clic en una fila para ver y editar a esa persona. Desde ahí, <b>Perfil completo</b> enseña sus características técnicas y qué ha hecho día a día.</div>
+        <div class="note">Clic en una fila para ver y editar a esa persona. Desde ahí, <b>Perfil completo</b> enseña sus características y qué ha hecho día a día.<br>
+          <b>Niveles:</b> 1 = cero experiencia; en verde, autónomo (3 o más); «–» = sin valorar. Deja el ratón sobre un encabezado para ver qué significa y cuándo cuenta.<br>
+          <b>Experienced:</b> recurso extra en el parque. No cuenta como supervisor, salvo que no quede nadie más para cubrir una plaza (se avisa en ámbar). «*» = sin fecha de incorporación.</div>
       </div>
       <div class="panel" style="margin-top:14px">
         <div class="panel-head"><h2>Disponibilidad por semana</h2>
@@ -940,6 +954,7 @@ body.conPerfil{overflow:hidden}
   <footer id="mFoot"><button class="btn" id="mClose">Cerrar</button></footer>
 </div>
 <input type="file" id="fileExcel" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+<input type="file" id="fileSBA" accept=".xlsx" hidden>
 <input type="file" id="fileCopia" accept=".json,application/json" hidden>
 
 <script>window.CR_EQUIPO=true</script>
@@ -1088,14 +1103,43 @@ function prefsDeTexto(lista,proyectos){
   return out;
 }
 const TEC = {eolica:"Eólica onshore",offshore:"Eólica offshore",solar:"Solar FV",subestacion:"Subestación AT",bess:"Baterías BESS",h2:"Hidrógeno"};
-/* Competencias que no son la tecnología de un proyecto. Energización va de 0 a 2:
-   0 = nunca la ha visto · 1 = la ha visto, no podría liderarla · 2 = podría liderarla */
-const COMP = {energ:"Energización"};
-const MAXNIVEL = k=>k==="energ"?2:3;
-const barras = (s,t)=>[0,1,2].slice(0,MAXNIVEL(t)).map(i=>`<i class="${i<(s.tecnologias[t]||0)?"f":""}"></i>`).join("");
-const NIVEL = {...TEC, ...COMP};
+/* Características de cada supervisor: las de la tabla SBA. Los niveles empiezan en 1 (cero experiencia)
+   y se guardan en s.tecnologias[k]; sin valorar = no está. auto: desde 3 es autónomo. Los Sí/No se
+   guardan como true/false en s[k]. «col»: nombre de la columna en la tabla SBA. TEC es solo del proyecto. */
+const CAR = [
+  {k:"tecnico",n:"Técnico",ab:"Téc",max:5,auto:1,col:"Technical",d:"Conocimientos de la turbina y su montaje. Pesa más en proyectos con complejidad técnica"},
+  {k:"ordenador",n:"Ordenador",ab:"Ord",max:5,auto:1,col:"Procedural",d:"Procesos, sobre todo informáticos: reportes, hitos, no conformidades…"},
+  {k:"comunicacion",n:"Comunicación",ab:"Com",max:5,col:"Communication",d:"Solo cuenta si el proyecto la pide (Restricciones)"},
+  {k:"tc",n:"TC",ab:"TC",max:4,col:"TC",d:"Torre de hormigón. Solo cuenta en proyectos con torre de hormigón"},
+  {k:"n175",n:"N175",ab:"N175",max:4,col:"N175",d:"Solo cuenta en proyectos con la turbina N175"},
+  {k:"energ",n:"Energización",ab:"Ene",max:4,auto:1,col:"Energization",d:"Para energizar van dos y uno de ellos tiene que tener al menos un 3"},
+  {k:"buddy",n:"Buddy",ab:"Bud",sino:1,col:"Buddy Cap",d:"Puede enseñar a supervisores nuevos. Solo informativo"},
+  {k:"lider",n:"Líder",ab:"Líd",sino:1,col:"Leader Cap",d:"Estaría bien tener uno en parques de 5 turbinas o más"},
+  {k:"electrico",n:"Eléctrico",ab:"Elé",max:5,auto:1,col:"Electrical",d:"Estaría bien tener en cada obra a alguien con al menos un 3"},
+  {k:"mecanico",n:"Mecánico",ab:"Mec",max:5,auto:1,col:"Mechanical",d:"Estaría bien tener en cada obra a alguien con al menos un 3"}];
+const NIVEL = Object.fromEntries(CAR.filter(c=>!c.sino).map(c=>[c.k,c.n]));
+const MAXNIVEL = k=>CAR.find(c=>c.k===k).max;
+const nivelDe = (s,k)=>(s.tecnologias||{})[k]||0;      // 0 = sin valorar
+const valorCar = (s,c)=>c.sino?(s[c.k]===true?"Sí":s[c.k]===false?"No":"–"):String(nivelDe(s,c.k)||"–");
+const chipCar = (s,c)=>{ const v=valorCar(s,c), x=c.sino?s[c.k]===true:!!c.auto&&nivelDe(s,c.k)>=3;
+  return `<span class="nv${x?" ok":""}${v==="–"?" sv":""}" title="${esc(c.n)}: ${v==="–"?"sin valorar":c.sino?v:v+" de "+c.max+(c.auto?(x?" · autónomo":" · todavía no es autónomo"):"")}">${v}</span>` };
+/* Antigüedad: sale de la fecha de incorporación (s.alta). Sin fecha, los años apuntados a mano. */
+const mesesEnCasa = s=>{ if(!s.alta) return null; const a=s.alta.split("-").map(Number), h=new Date();
+  return Math.max(0,(h.getFullYear()-a[0])*12+h.getMonth()+1-a[1]-(h.getDate()<a[2]?1:0)) };
+const anosDe = s=>{ const m=mesesEnCasa(s); return m==null?(+s.experiencia||0):m/12 };
+function antigTxt(s){
+  const m=mesesEnCasa(s); if(m==null) return `${String(+s.experiencia||0).replace(".",",")} años`;
+  const a=Math.floor(m/12), r=m%12, t=[];
+  if(a) t.push(`${a} año${a===1?"":"s"}`);
+  if(r||!a) t.push(`${r} mes${r===1?"":"es"}`);
+  return t.join(" y ");
+}
 const IDIOMA = {es:"Español",en:"Inglés",fr:"Francés",de:"Alemán",pt:"Portugués"};
-const PERFIL = {ELE:"Eléctrico",MEC:"Mecánico",MIX:"Mixto"};
+const PERFIL = {ELE:"ESV (eléctrico)",MEC:"MSV (mecánico)",MIX:"Mixto"};
+/* «Experienced»: no cuenta como supervisor, es un recurso extra en el parque salvo extrema necesidad */
+const esExtra = s=>!!s&&!!s.experienced;
+const perfilTxt = s=>(esExtra(s)?"Experienced ":"")+({ELE:"ESV",MEC:"MSV"}[s.perfil]||"Mixto");
+const pillPerfil = s=>`<span class="pill ${s.perfil.toLowerCase()}${esExtra(s)?" extra":""}" title="${esc((esExtra(s)?"Experienced: recurso extra, no cuenta como supervisor salvo extrema necesidad · ":"")+PERFIL[s.perfil])}">${perfilTxt(s).replace("Experienced","Exp.")}</span>`;
 const CRIT = {critico:"crítico",normal:"normal",flexible:"flexible"};
 
 /* ---------- Semanas ISO ---------- */
@@ -1211,6 +1255,14 @@ function normalizar(x){
   x.plan.liberadas=x.plan.liberadas||[];
   x.plan.dias=x.plan.dias||[];
   x.config=Object.assign({congelar:2,equidad:true,respetarDescanso:true,veterano:1,estanciaLejos:4},x.config||{});
+  /* desde la v12: características de la tabla SBA. Energización pasa de 0–2 a 1–4 (podía liderarla = 3) y
+     los niveles por tecnología (eólica, solar…) desaparecen, también de las reglas */
+  if(!(x.config.escala>=2)){
+    x.supervisores.forEach(s=>{ const e=+(s.tecnologias||{}).energ||0; s.tecnologias=e?{energ:Math.min(4,e+1)}:{} });
+    x.restricciones=x.restricciones.filter(r=>r.tipo!=="tec_min"||NIVEL[r.p.tec])
+      .map(r=>r.tipo==="tec_min"?{...r,p:{...r.p,nivel:Math.min(4,(+r.p.nivel||1)+1)}}:r);
+    x.config.escala=2;
+  }
   /* desde la v10: preferencias 1º/2º/3º e internos/externos */
   x.supervisores.forEach(s=>{
     if(!s.prefs){ s.prefs=prefsDeTexto(s.preferencias,x.proyectos) }
@@ -1254,12 +1306,11 @@ function datosEjemplo(){
     const b=pick(BASES); const ciclo=pick(CICLOS);   // el ciclo ya no se usa (rotación común); se sigue sacando para no cambiar el ejemplo
     const perfil=r()<.42?"ELE":(r()<.62?"MEC":"MIX");
     const tecnologias={};
-    Object.keys(TEC).forEach(t=>{tecnologias[t]=Math.floor(r()*3.4)});
-    // cada uno domina al menos una tecnología
-    tecnologias[pick(Object.keys(TEC))]=3;
+    Object.keys(NIVEL).forEach(t=>{tecnologias[t]=Math.min(MAXNIVEL(t),1+Math.floor(r()*MAXNIVEL(t)))});
+    tecnologias[perfil==="MEC"?"mecanico":"electrico"]=4;
     const idiomas=["es"]; if(r()<.72)idiomas.push("en"); if(r()<.18)idiomas.push("fr"); if(r()<.12)idiomas.push("de");
     return {id:"S"+String(k+1).padStart(2,"0"),nombre,base:b[0],pais:b[1],perfil,tecnologias,idiomas,
-      experiencia:2+Math.floor(r()*19),desempeno:2+Math.floor(r()*3.2),rotacion:ciclo,activo:true,
+      alta:sumarSemanas(INICIO,-52*(2+Math.floor(r()*19))),buddy:r()<.5,lider:r()<.4,experienced:k===1||k===19,rotacion:ciclo,activo:true,
       inicio:{estado:"casa",semanas:null},tipo:"interno",prefs:[]};
   });
   const P=(id,nombre,pais,emp,tec,crit,ini,fin,pico,hue)=>{
@@ -1292,14 +1343,14 @@ function datosEjemplo(){
     criticidad:"flexible",demanda:new Array(HORIZONTE).fill(0),hue:20,bolsa:true});
 
   const restricciones=[
-    {id:"R1",ambito:"proyecto",ref:"P01",tipo:"tec_min",sev:"dura",p:{tec:"eolica",nivel:2,cuantos:1}},
-    {id:"R2",ambito:"proyecto",ref:"P03",tipo:"tec_min",sev:"dura",p:{tec:"h2",nivel:3,cuantos:1}},
+    {id:"R1",ambito:"proyecto",ref:"P01",tipo:"tec_min",sev:"dura",p:{tec:"tecnico",nivel:3,cuantos:1}},
+    {id:"R2",ambito:"proyecto",ref:"P03",tipo:"tec_min",sev:"dura",p:{tec:"energ",nivel:3,cuantos:1}},
     {id:"R3",ambito:"proyecto",ref:"P03",tipo:"idioma",sev:"blanda",p:{idioma:"en",cuantos:2}},
-    {id:"R4",ambito:"proyecto",ref:"P08",tipo:"tec_min",sev:"dura",p:{tec:"offshore",nivel:2,cuantos:2}},
+    {id:"R4",ambito:"proyecto",ref:"P08",tipo:"tec_min",sev:"dura",p:{tec:"electrico",nivel:3,cuantos:2}},
     {id:"R5",ambito:"proyecto",ref:"P08",tipo:"perfil",sev:"blanda",p:{perfil:"ELE",cuantos:1}},
     {id:"R6",ambito:"proyecto",ref:"P02",tipo:"perfil",sev:"dura",p:{perfil:"ELE",cuantos:1}},
     {id:"R7",ambito:"proyecto",ref:"P01",tipo:"experiencia",sev:"blanda",p:{anos:6}},
-    {id:"R8",ambito:"proyecto",ref:"P04",tipo:"tec_min",sev:"blanda",p:{tec:"offshore",nivel:2,cuantos:1}},
+    {id:"R8",ambito:"proyecto",ref:"P04",tipo:"tec_min",sev:"blanda",p:{tec:"mecanico",nivel:3,cuantos:1}},
     {id:"R9",ambito:"proyecto",ref:"EUR",tipo:"estancia_min",sev:"dura",p:{semanas:4}},
   ];
   // vetos de país y ausencias de ejemplo
@@ -1315,7 +1366,7 @@ function datosEjemplo(){
 
   return {supervisores,proyectos,restricciones,
     plan:{asignaciones:[],generado:null},
-    config:{congelar:2, equidad:true, respetarDescanso:true, veterano:1, estanciaLejos:4, rotacion:{on:10,off:2,activa:false}, inicio:INICIO, ejemplo:true},
+    config:{escala:2, congelar:2, equidad:true, respetarDescanso:true, veterano:1, estanciaLejos:4, rotacion:{on:10,off:2,activa:false}, inicio:INICIO, ejemplo:true},
     historial:[]};
 }
 
@@ -1341,7 +1392,16 @@ const rotacionDe=pid=>conRotacion(proy(pid));
 /* Veterano = experiencia de config.veterano años o más (0 = regla apagada). Ninguna
    obra se queda solo con gente por debajo de eso si hay alguien con más libre. */
 const VET=()=>(S&&S.config&&+S.config.veterano)||0;
-const veterano=s=>!!s&&s.experiencia>=VET();
+const veterano=s=>!!s&&anosDe(s)>=VET();
+/* Lo que estaría bien tener en una obra (no obliga): con que lo cumpla uno del equipo basta. Técnico y
+   Ordenador pesan mucho más: sin nadie con un 3, la obra no tiene a nadie autónomo. */
+const esN175=p=>/n\s*175/i.test(p.modelo||"");
+function deseosDe(p){
+  const n=(k,pts)=>({k,pts,txt:`${NIVEL[k]} 3 o más`,ok:s=>nivelDe(s,k)>=3});
+  return [n("tecnico",p.complejo?90:70),n("ordenador",40),n("electrico",12),n("mecanico",12),
+    ...(p.hormigon?[n("tc",30)]:[]),...(esN175(p)?[n("n175",30)]:[]),
+    ...((+p.turbinas||0)>=5?[{k:"lider",pts:12,txt:"capacidad de líder",ok:s=>s.lider===true}]:[])];
+}
 const anosVet=()=>`${String(VET()).replace(".",",")} año${VET()===1?"":"s"}`;
 /* Fuera de Europa nadie va por menos de config.estanciaLejos semanas seguidas (0 = sin regla):
    un vuelo a Canadá para una semana y vuelta a España no es posible por logística. Si a la obra le
@@ -1411,18 +1471,34 @@ function planificar(opt){
   });
   const cov={}; S.proyectos.forEach(p=>cov[p.id]=new Array(W).fill(0));
   const equipo={}; S.proyectos.forEach(p=>equipo[p.id]=Array.from({length:W},()=>[]));
+  /* Los Experienced que están en una obra van aparte: no cuentan para lo que pide. Solo si no queda
+     nadie más para una plaza pasan a contar esa semana, y se anota en apoyos. */
+  const extras={}; S.proyectos.forEach(p=>extras[p.id]=Array.from({length:W},()=>[]));
+  const apoyos=[], normales=sups.filter(s=>!esExtra(s)), expertos=sups.filter(esExtra);
+  function estar(sid,pid,w){
+    if(esExtra(sup(sid)) && !(bolsa&&pid===bolsa.id)) extras[pid][w].push(sid);
+    else { cov[pid][w]++; equipo[pid][w].push(sid) }
+  }
+  function contar(sid,pid,w){
+    extras[pid][w]=extras[pid][w].filter(x=>x!==sid);
+    cov[pid][w]++; equipo[pid][w].push(sid); apoyos.push({sid,pid,w});
+  }
+  const hayVeterano=(pid,w)=>equipo[pid][w].concat(extras[pid][w]).some(id=>veterano(sup(id)));
   const bloques=[]; const huecos=[]; const tolerados=[]; const desvios=[]; const retenidos=[]; const inactivos=[];
   const porSup={}; sups.forEach(s=>porSup[s.id]=[]);   // bloques de cada uno, para saber de qué equipo es
 
-  function libre(sid,w){return w>=0&&w<W&&occ[sid][w]===null&&!aus[sid][w]}
+  /* con sinBolsa, quien está en EUROPA sin anclar ni congelar cuenta como libre: el motor lo sacaría */
+  let sinBolsa=false;
+  function libre(sid,w){ if(w<0||w>=W||aus[sid][w]) return false;
+    const o=occ[sid][w]; return o===null||(sinBolsa&&!!bolsa&&o.p===bolsa.id&&!o.fijo) }
   /* Equipo de un proyecto = quienes hicieron en él su última rotación. Al acabar el
      descanso vuelven a ese proyecto antes que nadie: así cada uno encadena rotaciones
      enteras en la misma obra en lugar de saltar de una a otra. */
   function ultimo(sid,w){let u=null; for(const b of porSup[sid]||[]) if(!b.relevo&&b.w1<w&&(!u||b.w1>u.w1)) u=b; return u}
   function deEquipo(sid,pid,w){const u=ultimo(sid,w); return !!u&&u.pid===pid}
-  const vuelven=(p,w)=>sups.reduce((n,s)=>n+(libre(s.id,w)&&deEquipo(s.id,p.id,w)?1:0),0);
+  const vuelven=(p,w)=>normales.reduce((n,s)=>n+(libre(s.id,w)&&deEquipo(s.id,p.id,w)?1:0),0);
   /* Del equipo de p, quienes no están en obra en w porque descansan o tienen una ausencia */
-  const fueraDeObra=(p,w)=>sups.filter(s=>{const o=occ[s.id][w];
+  const fueraDeObra=(p,w)=>normales.filter(s=>{const o=occ[s.id][w];
     return !(o&&o.p) && (o==="DESC"||aus[s.id][w]) && deEquipo(s.id,p.id,w)});
   /* De esos, a quién se sustituye: solo a quien tiene una ausencia marcada «reemplazable»
      (pestaña Ausencias). Un descanso de rotación o una ausencia no reemplazable, no. */
@@ -1446,7 +1522,7 @@ function planificar(opt){
     return Math.max(0, run - descansoAntesDe(occ,aus,sid,w+run,W));
   }
   function colocar(sid,pid,w0,w1,estado,extra){
-    for(let w=w0;w<=w1;w++){occ[sid][w]={p:pid};cov[pid][w]++;equipo[pid][w].push(sid);}
+    for(let w=w0;w<=w1;w++){occ[sid][w]={p:pid};estar(sid,pid,w);}
     const off=descansoTras(pid);
     if(S.config.respetarDescanso) for(let w=w1+1;w<=w1+off&&w<W;w++) if(occ[sid][w]===null) occ[sid][w]="DESC";
     const nb=Object.assign({sid,pid,w0,w1,estado:estado||"propuesta"},extra);
@@ -1463,7 +1539,7 @@ function planificar(opt){
       if(o&&o.p){ const q=proy(o.p); choques.push({w,rz:"ya está en "+(q?q.nombre:o.p)}); continue }
       if(aus[sid][w]) choques.push({w,rz:aus[sid][w]});
       else if(o==="DESC") choques.push({w,rz:"descanso de rotación"});
-      occ[sid][w]={p:pid}; cov[pid][w]++; equipo[pid][w].push(sid);
+      occ[sid][w]={p:pid,fijo:fijo(b)}; estar(sid,pid,w);
     }
     const off=descansoTras(pid);
     if(S.config.respetarDescanso) for(let w=w1+1;w<=w1+off&&w<W;w++) if(occ[sid][w]===null) occ[sid][w]="DESC";
@@ -1491,7 +1567,7 @@ function planificar(opt){
   /* Conservar un bloque del plan anterior (paso A) */
   /* ¿Falta en w, con ausencia reemplazable, alguien que en el plan anterior estaba en la obra pid? */
   const equipoPrevio={};
-  (S.plan.asignaciones||[]).forEach(b=>{ if(!b.relevo) (equipoPrevio[b.pid]=equipoPrevio[b.pid]||new Set()).add(b.sid) });
+  (S.plan.asignaciones||[]).forEach(b=>{ if(!b.relevo&&!esExtra(sup(b.sid))) (equipoPrevio[b.pid]=equipoPrevio[b.pid]||new Set()).add(b.sid) });
   const repEnObra=(pid,w,menos)=>[...(equipoPrevio[pid]||[])].some(id=>id!==menos&&aus[id]&&aus[id][w]&&rep[id][w]);
   function conservar(b){
     const p=proy(b.pid), s=sup(b.sid);
@@ -1503,10 +1579,12 @@ function planificar(opt){
     }
     if(evaluar || anclada){ colocarFijo(b); return }
     if(p.bolsa || desdeCero) return;   // la bolsa se recoloca al final, nunca bloquea a un proyecto real
+    const extra=esExtra(s);
+    if(extra && b.apoyo) return;       // cubría una plaza por extrema necesidad: se vuelve a mirar si sigue haciendo falta
     let w0=b.w0,w1=Math.min(b.w1,W-1);
     // recortar a las semanas donde el proyecto sigue teniendo necesidad sin cubrir
     // (un relevo, además, solo mientras alguien del equipo tiene una ausencia reemplazable)
-    const hace=w=>p.demanda[w]>cov[p.id][w] && (!b.relevo||repEnObra(p.id,w,b.sid));
+    const hace=w=>extra?p.demanda[w]>0:p.demanda[w]>cov[p.id][w] && (!b.relevo||repEnObra(p.id,w,b.sid));
     while(w0<=w1 && !hace(w0)) w0++;
     while(w1>=w0 && !hace(w1)) w1--;
     if(w1<w0) return;                 // el proyecto ya no necesita este bloque → se libera
@@ -1515,7 +1593,7 @@ function planificar(opt){
        bloque entero se recalcula. A un novato tampoco se le conservan las semanas en que
        no quedaría nadie con experiencia en la obra: el paso B busca antes a alguien que
        la tenga y, si no lo hay, vuelve él. */
-    const vale=w=>libre(b.sid,w)&&!liberado(b.sid,p.id,w)&&(!VET()||veterano(s)||equipo[p.id][w].some(id=>veterano(sup(id))));
+    const vale=w=>libre(b.sid,w)&&!liberado(b.sid,p.id,w)&&(extra||!VET()||veterano(s)||hayVeterano(p.id,w));
     const tramos=[];
     for(let w=w0;w<=w1;w++){ if(!vale(w)) continue;
       const t=tramos[tramos.length-1]; if(t&&t[1]===w-1) t[1]=w; else tramos.push([w,w]) }
@@ -1523,7 +1601,7 @@ function planificar(opt){
     if(conRotacion(p) && w1-w0+1>rot.on) return;          // más largo que la rotación (plan de antes del 10+2)
     let quedan=0;
     tramos.forEach(([a,z])=>{
-      const ev=elegible(s,p,a,cov,equipo,W);
+      const ev=elegible(s,p,a,cov,equipo,W,false,extra);
       if(!ev.ok) return;
       const em=estanciaMin(p,a,W);
       if(em && em.lejos && z-a+1<em.semanas) return;   // una semana en Canadá y vuelta a España, no
@@ -1539,10 +1617,11 @@ function planificar(opt){
   const proyectos=S.proyectos.filter(p=>!p.bolsa)
     .sort((a,b)=>orden[a.criticidad]-orden[b.criticidad]||a.demanda.findIndex(x=>x>0)-b.demanda.findIndex(x=>x>0));
 
-  /* Candidatos libres y elegibles para p en w; con soloEquipo, solo los que vuelven a p */
-  function candidatos(p,w,soloEquipo){
+  /* Candidatos libres y elegibles para p en w; con soloEquipo, solo los que vuelven a p; con
+     necesidad, los Experienced (nunca salen con los demás) */
+  function candidatos(p,w,soloEquipo,necesidad){
     const out=[];
-    for(const s of sups){
+    for(const s of necesidad?expertos:normales){
       if(!libre(s.id,w) || hueco(s.id,w,p)<1) continue;
       if(soloEquipo && !deEquipo(s.id,p.id,w)) continue;
       const ev=elegible(s,p,w,cov,equipo,W);
@@ -1553,7 +1632,7 @@ function planificar(opt){
       /* con estancia mínima dura (fuera de Europa, o la del proyecto), solo quien puede quedarse */
       const em=estanciaMin(p,w,W);
       if(em && em.sev==="dura" && maxRotacion(s,w,p)<em.semanas) continue;
-      out.push({s,score:puntuar(s,p,w,occ,equipo,W,ultimo,cov)+ev.bonus});
+      out.push({s,score:puntuar(s,p,w,occ,equipo,W,ultimo,cov,hayVeterano(p.id,w))+ev.bonus});
     }
     return out.sort((a,b)=>b.score-a.score);
   }
@@ -1567,6 +1646,9 @@ function planificar(opt){
     return on;
   }
 
+  /* Un Experienced que ya está en la obra y puede cubrir la plaza que falta */
+  const extraEnObra=(p,w)=>extras[p.id][w].find(id=>!aus[id][w]&&elegible(sup(id),p,w,cov,equipo,W,true).ok);
+
   /* Cubre lo que falte de p en la semana w (paso B) */
   function cubrir(p,w){
     let guard=0;
@@ -1576,7 +1658,13 @@ function planificar(opt){
          reemplazable, no se manda a nadie: la obra espera a que vuelvan. Si alguien del
          equipo puede volver ya, vuelve. */
       if(!p.bolsa && !candidatos(p,w,true).length && faltan<=sinSustituto(p,w).length){ anotarFalta(p,w); break }
-      const cands=candidatos(p,w,false);
+      let cands=candidatos(p,w,false), necesidad=false;
+      if(!cands.length){
+        /* extrema necesidad: primero el Experienced que ya está en la obra; si no, uno libre */
+        const aqui=extraEnObra(p,w);
+        if(aqui){ contar(aqui,p.id,w); continue }
+        cands=candidatos(p,w,false,true); necesidad=true;
+      }
       if(!cands.length){ anotarFalta(p,w); break }
       const el=cands[0].s;
       const vuelve=deEquipo(el.id,p.id,w);
@@ -1589,6 +1677,7 @@ function planificar(opt){
       while(len<on && w+len<W && libre(el.id,w+len)){
         const k=w+len;
         if(!(p.demanda[k]>cov[p.id][k])) break;
+        if(necesidad && (extras[p.id][k].length||candidatos(p,k,false).length)) break;   // esa semana ya hay otro
         /* sale cuando vuelve el equipo; es relevo si entró porque alguien del equipo faltaba */
         if((!sinRelevo(p)||sust) && !vuelve && cov[p.id][k]+vuelven(p,k)>=p.demanda[k]) break;
         len++;
@@ -1596,7 +1685,7 @@ function planificar(opt){
       /* es relevo si entró a cubrir una ausencia reemplazable y no se queda más allá de ella
          (si la vuelta ya estaba en el plan, el bucle acaba por «obra cubierta») */
       const sigue=k=>k>=0&&k<W&&occ[el.id][k]&&occ[el.id][k].p===p.id;   // ya está en p justo antes o después
-      if(sust && !vuelve && !sigue(w-1) && !sigue(w+len)){ relevo=true; for(let k=w;k<w+len;k++) if(!conSustituto(p,k).length){ relevo=false; break } }
+      if(sust && !necesidad && !vuelve && !sigue(w-1) && !sigue(w+len)){ relevo=true; for(let k=w;k<w+len;k++) if(!conSustituto(p,k).length){ relevo=false; break } }
       /* estancia mínima: se queda las semanas que pida, aunque alguna la obra ya esté cubierta */
       const em=estanciaMin(p,w,W);
       if(em && len<em.semanas){
@@ -1610,7 +1699,8 @@ function planificar(opt){
           break;
         } else desvios.push({tipo:"estancia",txt:`${el.nombre}: solo ${len} sem. en ${p.nombre} (mínimo ${em.semanas})`});
       }
-      colocar(el.id,p.id,w,w+len-1,null,relevo?{relevo:true}:null);
+      colocar(el.id,p.id,w,w+len-1,null,necesidad?{apoyo:true}:relevo?{relevo:true}:null);
+      if(necesidad) for(let k=w;k<w+len;k++) if(p.demanda[k]>cov[p.id][k]) contar(el.id,p.id,k);
     }
   }
 
@@ -1632,6 +1722,11 @@ function planificar(opt){
     /* sin mover a nadie: solo se anotan las plazas que quedan sin cubrir */
     for(let w=0;w<W;w++) for(const p of S.proyectos){
       if(p.bolsa || cov[p.id][w]>=p.demanda[w]) continue;
+      /* el Experienced de la obra cuenta solo si no hay a quién mandar (libre o en EUROPA) */
+      sinBolsa=true;
+      while(p.demanda[w]-cov[p.id][w]>sinSustituto(p,w).length && !candidatos(p,w,false).length){
+        const id=extraEnObra(p,w); if(!id) break; contar(id,p.id,w) }
+      sinBolsa=false;
       anotarFalta(p,w);
     }
   } else {
@@ -1674,7 +1769,7 @@ function planificar(opt){
     const bs=porSup[s.id].slice().sort((a,b)=>a.w0-b.w0);
     for(let i=1;i<bs.length;i++){
       const a=bs[i-1], b=bs[i];
-      if(a.pid!==b.pid || rotacionDe(a.pid) || b.w0!==a.w1+1 || !suelto(a) || !suelto(b) || !!a.relevo!==!!b.relevo) continue;
+      if(a.pid!==b.pid || rotacionDe(a.pid) || b.w0!==a.w1+1 || !suelto(a) || !suelto(b) || !!a.relevo!==!!b.relevo || !!a.apoyo!==!!b.apoyo) continue;
       a.w1=b.w1;
       bloques.splice(bloques.indexOf(b),1); porSup[s.id].splice(porSup[s.id].indexOf(b),1);
       bs.splice(i,1); i--;
@@ -1719,12 +1814,18 @@ function planificar(opt){
     let t=null;
     for(let w=0;w<W;w++){
       const ids=equipo[p.id][w];
-      if(!ids.length || ids.some(id=>veterano(sup(id)))){ t=null; continue }
+      if(!ids.length || hayVeterano(p.id,w)){ t=null; continue }
       if(!t){ t={pid:p.id,w0:w,w1:w,quien:[]}; novatos.push(t) }
       t.w1=w; ids.forEach(id=>{ if(!t.quien.includes(id)) t.quien.push(id) });
     }
   });
   novatos.forEach(t=>desvios.push({tipo:"novatos",txt:`${proy(t.pid).nombre}: S${SEM[t.w0].num}${t.w1>t.w0?"–S"+SEM[t.w1].num:""} sin nadie con ${anosVet()} de experiencia o más`}));
+  /* Lo que estaría bien y no se cumple, en tramos de semanas */
+  const deseos=[];
+  S.proyectos.forEach(p=>{ if(p.bolsa) return;
+    deseosDe(p).forEach(d=>{ const ws=[];
+      for(let w=0;w<W;w++) if(p.demanda[w]>0&&equipo[p.id][w].length&&!equipo[p.id][w].some(id=>d.ok(sup(id)))) ws.push(w);
+      if(ws.length) deseos.push({pid:p.id,k:d.k,txt:d.txt,ws}) }) });
   const conflictos=bloques.filter(b=>b.conflicto).concat(inactivos);
 
   /* --- Métricas --- */
@@ -1735,12 +1836,13 @@ function planificar(opt){
   for(let w=0;w<W;w++){
     sups.forEach(s=>{
       const o=occ[s.id][w];
+      if(esExtra(s)&&!apoyos.some(a=>a.sid===s.id&&a.w===w)) return;   // no cuentan como supervisor
       if(o&&o.p&&o.p!==(bolsa&&bolsa.id))enObra[w]++;
       if(o!=="DESC"&&!aus[s.id][w])disp[w]++;
       if(o===null&&!aus[s.id][w])libres[w]++;
     });
   }
-  return {occ,aus,rep,cov,equipo,bloques,huecos,tolerados,desvios,conflictos,retenidos,novatos,
+  return {occ,aus,rep,cov,equipo,extras,apoyos,deseos,bloques,huecos,tolerados,desvios,conflictos,retenidos,novatos,
     m:{demTot,cubTot,tolTot,pct:demTot?Math.floor((cubTot+tolTot)/demTot*100):100,
        huecoSem:demTot-cubTot-tolTot, enObra,disp,libres},
     generado:new Date().toISOString()};
@@ -1879,7 +1981,7 @@ const tira=v=>`<span class="tira">${v.dias.map((e,d)=>d<5||(e&&e.mano)?`<i style
 /* Gente en una obra un día: la de la semana más y menos los días sueltos */
 function covDia(pid,f){
   let n=PLAN.cov[pid][semanasEntre(INICIO,lunesISO(f))];
-  (DIAS_FECHA.get(f)||[]).forEach(x=>{ const b=estadoBase(x.sid,f), antes=!!b&&b.pid===pid, ahora=x.pid===pid; n+=ahora-antes });
+  (DIAS_FECHA.get(f)||[]).forEach(x=>{ const b=estadoBase(x.sid,f), antes=!!b&&b.pid===pid, ahora=x.pid===pid; if(!esExtra(sup(x.sid))) n+=ahora-antes });
   return n;
 }
 function difDias(p,s){
@@ -2028,7 +2130,7 @@ function abrirDia(sid,f,pid,sinElegir){
 }
 
 /* --- elegibilidad (restricciones duras) --- */
-function elegible(s,p,w,cov,equipo,W,sinLib){
+function elegible(s,p,w,cov,equipo,W,sinLib,sinCuota){   // sinCuota: va de extra, no ocupa plaza
   let bonus=0;
   if(!sinLib&&liberado(s.id,p.id,w)) return {ok:false,rz:`Liberado a mano de ${p.nombre} en S${SEM[w].num}`};
   if(p.bolsa) return {ok:true,bonus:0};
@@ -2044,18 +2146,19 @@ function elegible(s,p,w,cov,equipo,W,sinLib){
   if(ln && ln.p.sups.includes(s.id)) return {ok:false,rz:"Excluido por el cliente"};
   // experiencia
   const ex=rest("proyecto",p.id,"experiencia")[0];
-  if(ex && s.experiencia<ex.p.anos){
-    if(ex.sev==="dura") return {ok:false,rz:`Experiencia insuficiente (${s.experiencia} años, pide ${ex.p.anos})`};
+  if(ex && anosDe(s)<ex.p.anos){
+    if(ex.sev==="dura") return {ok:false,rz:`Antigüedad insuficiente (${antigTxt(s)}, pide ${ex.p.anos} años)`};
   } else if(ex) bonus+=8;
   // requisitos con cuota: tecnología / perfil / idioma
+  if(sinCuota) return {ok:true,bonus};
   const libresSlots = p.demanda[w]-cov[p.id][w];
   for(const r of S.restricciones.filter(r=>r.ambito==="proyecto"&&r.ref===p.id&&["tec_min","perfil","idioma"].includes(r.tipo))){
-    const cumple = r.tipo==="tec_min" ? (s.tecnologias[r.p.tec]||0)>=r.p.nivel
+    const cumple = r.tipo==="tec_min" ? nivelDe(s,r.p.tec)>=r.p.nivel
                  : r.tipo==="perfil"  ? (s.perfil===r.p.perfil||s.perfil==="MIX")
                  : s.idiomas.includes(r.p.idioma);
     const ya = equipo[p.id][w].filter(id=>{
       const o=sup(id); if(!o)return false;
-      return r.tipo==="tec_min"?(o.tecnologias[r.p.tec]||0)>=r.p.nivel
+      return r.tipo==="tec_min"?nivelDe(o,r.p.tec)>=r.p.nivel
            : r.tipo==="perfil" ?(o.perfil===r.p.perfil||o.perfil==="MIX")
            : o.idiomas.includes(r.p.idioma);
     }).length;
@@ -2063,7 +2166,7 @@ function elegible(s,p,w,cov,equipo,W,sinLib){
     if(deficit>0){
       if(cumple) bonus+=55;
       else if(r.sev==="dura" && libresSlots<=deficit)
-        return {ok:false,rz: r.tipo==="tec_min"?`Sin nivel ${r.p.nivel} en ${NIVEL[r.p.tec]} (tiene ${s.tecnologias[r.p.tec]||0})`
+        return {ok:false,rz: r.tipo==="tec_min"?`Sin nivel ${r.p.nivel} en ${NIVEL[r.p.tec]} (tiene ${nivelDe(s,r.p.tec)||"sin valorar"})`
                           : r.tipo==="perfil" ?`Se necesita perfil ${PERFIL[r.p.perfil]} en esta plaza`
                           : `No habla ${IDIOMA[r.p.idioma]}`};
     }
@@ -2071,7 +2174,7 @@ function elegible(s,p,w,cov,equipo,W,sinLib){
   return {ok:true,bonus};
 }
 
-function puntuar(s,p,w,occ,equipo,W,ultimo,cov){
+function puntuar(s,p,w,occ,equipo,W,ultimo,cov,hayVet){
   let sc=0;
   const prev=(PLAN_PREVIO&&PLAN_PREVIO.bloques||[]).find(b=>b.sid===s.id&&b.pid===p.id&&w>=b.w0&&w<=b.w1);
   if(prev) sc+=45;                                   // cambio mínimo
@@ -2094,13 +2197,16 @@ function puntuar(s,p,w,occ,equipo,W,ultimo,cov){
      quien la tiene; donde ya hay uno, entra antes el novato (aprende con él y no se gastan
      veteranos que harán falta en otras obras). */
   if(VET() && !p.bolsa && equipo){
-    const hay=equipo[p.id][w].some(id=>veterano(sup(id)));
-    if(!hay) sc+=veterano(s)?100:-100;
+    if(!hayVet) sc+=veterano(s)?100:-100;
     else if(!veterano(s)) sc+=20;
   }
-  sc+=(s.tecnologias[p.tecnologia]||0)*9;
-  sc+=s.desempeno*3.5;
-  sc+=Math.min(s.experiencia,15)*0.6;
+  /* Características: lo que le falta a la obra pesa más que el nivel de cada uno. Sin valorar = un 2. */
+  const nv=k=>nivelDe(s,k)||2;
+  sc+=nv("tecnico")*(p.complejo?10:3.5)+nv("ordenador")*2;
+  if(p.hormigon) sc+=nv("tc")*6;
+  if(esN175(p)) sc+=nv("n175")*6;
+  if(!p.bolsa && equipo) deseosDe(p).forEach(d=>{ if(d.ok(s)&&!equipo[p.id][w].some(id=>d.ok(sup(id)))) sc+=d.pts });
+  sc+=Math.min(anosDe(s),15)*0.6;
   if(s.pais===p.pais) sc+=16; else if(!lejos(p)) sc+=6;    // coste de desplazamiento
   /* Cercanía de su base a la obra, como último criterio: −0,5 por cada 100 km, hasta −6
      (Pamplona–Sevilla, unos 880 km: −4,4, algo más que un punto de desempeño) */
@@ -2122,6 +2228,9 @@ function diagnostico(p,w,occ,aus,cov,equipo,W){
     if(!s.activo){out.push({sid:s.id,nombre:s.nombre,rz:"Inactivo"});continue}
     const o=occ[s.id][w];
     if(aus[s.id][w]){out.push({sid:s.id,nombre:s.nombre,rz:"No disponible: "+aus[s.id][w]});continue}
+    if(esExtra(s)){ const ev=elegible(s,p,w,cov,equipo,W);
+      out.push({sid:s.id,nombre:s.nombre,rz:o&&o.p&&o.p!==p.id?"Ocupado en "+(proy(o.p)||{nombre:o.p}).nombre+" (Experienced, recurso extra)":!ev.ok?ev.rz
+        :o&&o.p?"Experienced: está en la obra como recurso extra, no cuenta como supervisor":"Experienced: recurso extra, solo entra si no queda nadie más"}); continue }
     if(o==="DESC"){out.push({sid:s.id,nombre:s.nombre,rz:`En descanso de rotación (${textoCiclo()} fuera de España)`});continue}
     if(o&&o.p){const q=proy(o.p);out.push({sid:s.id,nombre:s.nombre,rz:"Ocupado en "+(q?q.nombre:o.p)});continue}
     let run=0; while(w+run<W && occ[s.id][w+run]===null && !aus[s.id][w+run]) run++;
@@ -2198,7 +2307,7 @@ function renderRejilla(){
   if(!PLAN){R.innerHTML=h;return}
   const vacias=(cont)=>cols.map(c=>`<div class="cell${claseCol(c)}">${cont?cont(c):""}</div>`).join("");
   const etiqueta=s=>`<div class="cell lab" data-edsup="${esc(s.id)}" title="Ver el perfil de ${esc(s.nombre)}"><span class="sn">${esc(s.nombre)}</span>
-        <span class="pill ${s.perfil.toLowerCase()}">${s.perfil}</span></div>`;
+        ${pillPerfil(s)}</div>`;
 
   S.proyectos.forEach(p=>{
     const deDias=soloDias(p.id);
@@ -2396,7 +2505,7 @@ function metProy(p){
   for(let w=0;w<HORIZONTE;w++){
     const d=p.bolsa?0:p.demanda[w], k=c?c[w]:0;
     dem+=d; cub+=Math.min(k,d); pico=Math.max(pico,k);
-    if(d>0){act++; fuera+=Math.max(0,ids.length-k)}
+    if(d>0){act++; fuera+=Math.max(0,ids.filter(id=>!esExtra(sup(id))).length-k)}
   }
   bs.forEach(b=>semAsig+=b.w1-b.w0+1);
   return {dem,cub,tol,huecos,pico,ids,act,semAsig,
@@ -2475,7 +2584,7 @@ function renderDetalle(){
   D.innerHTML=`<div class="hero">${escena(p,"h",900,180)}
       <div class="ht"><span class="badge ${p.bolsa?"bolsa":p.criticidad}">${p.bolsa?"Bolsa":CRIT[p.criticidad][0].toUpperCase()+CRIT[p.criticidad].slice(1)}</span>
         <h2 title="${esc(p.nombre)}">${esc(p.nombre)}</h2>
-        <div class="loc">${ic("pin")}${esc(lugar)}${conRotacion(p)?` · rotación ${textoCiclo()}`:p.bolsa?"":" · sin rotación"}${p.modelo?" · "+esc(p.modelo):""}${p.bienestar?" · bienestar: "+esc(p.bienestar):""}
+        <div class="loc">${ic("pin")}${esc(lugar)}${conRotacion(p)?` · rotación ${textoCiclo()}`:p.bolsa?"":" · sin rotación"}${p.modelo?" · "+esc(p.modelo):""}${p.turbinas?` · ${p.turbinas} turbinas`:""}${p.hormigon?" · torre de hormigón":""}${p.complejo?" · complejidad técnica":""}${p.bienestar?" · bienestar: "+esc(p.bienestar):""}
           ${p.bolsa?"":`<button class="btn sm" data-edproy="${esc(p.id)}" style="margin-left:8px">Editar proyecto</button>`}</div></div>
       <button class="hx" id="detCerrar" title="Cerrar y ver todos los proyectos" aria-label="Cerrar">${ic("x")}</button></div>
     <nav class="subtabs">${subs.map(([k,t])=>`<button class="subtab${SUB===k?" on":""}" data-sub="${k}">${t}</button>`).join("")}</nav>
@@ -2493,7 +2602,7 @@ function detResumen(p,m){
       <div class="mk"><span class="mic">${ic("cal")}</span><div><div class="k">Pico en obra</div><div class="v">${m.pico}</div><div class="n">de ${m.ids.length}</div></div></div>
       <div class="mk" title="Media de supervisores del grupo que no están en esta obra, en las semanas en que la obra pide gente"><span class="mic">${ic("users")}</span><div><div class="k">Libres de media</div><div class="v">${m.libres}</div><div class="n">cada semana</div></div></div>
     </div>
-    ${avisoNovatos(p)}
+    ${avisoNovatos(p)}${avisoApoyos(p)}${avisoDeseos(p)}
     <div class="sec-h"><h3>Plan semanal</h3><div class="r">${btnAgrupar()}<button class="btn sm" data-alta="${esc(p.id)}" title="Meter a mano a otro supervisor en este proyecto">${ic("plus")}Añadir supervisor</button><span class="pill-r">${MES[SEM[0].mes].toUpperCase()} ${SEM[0].ano} – ${MES[SEM[HORIZONTE-1].mes].toUpperCase()} ${SEM[HORIZONTE-1].ano} <span style="color:var(--ink-3)">(${HORIZONTE} semanas)</span></span></div></div>
     ${ganttProy(p,m)}
     <div class="gleg">
@@ -2513,7 +2622,21 @@ function detResumen(p,m){
 const novatosDe=pid=>PLAN?(PLAN.novatos||[]).filter(t=>t.pid===pid):[];
 const soloNovatos=(pid,w)=>novatosDe(pid).some(t=>w>=t.w0&&w<=t.w1);
 const tramoTxt=t=>`S${SEM[t.w0].num}${t.w1>t.w0?"–S"+SEM[t.w1].num:""}`;
-const quienTxt=t=>t.quien.map(id=>{const s=sup(id); return s?`${s.nombre} (${String(s.experiencia).replace(".",",")} años)`:id}).join(", ");
+const quienTxt=t=>t.quien.map(id=>{const s=sup(id); return s?`${s.nombre} (${antigTxt(s)})`:id}).join(", ");
+/* «Nombre (S4–S5)» de cada Experienced que está cubriendo una plaza en p */
+function apoyosTxt(plan,pid){
+  const m=new Map(); (plan.apoyos||[]).filter(a=>a.pid===pid).forEach(a=>m.set(a.sid,(m.get(a.sid)||[]).concat(a.w)));
+  return [...m].map(([id,ws])=>`${(sup(id)||{nombre:id}).nombre} (${textoTramos(ws)})`).join(", ");
+}
+function avisoApoyos(p){
+  const t=PLAN?apoyosTxt(PLAN,p.id):""; if(!t) return "";
+  return `<div class="alerta nov"><b>Experienced cubriendo plaza.</b> ${esc(t)}. Cuenta como supervisor porque no queda nadie más libre para esas semanas.</div>`;
+}
+function avisoDeseos(p){
+  const L=PLAN?(PLAN.deseos||[]).filter(d=>d.pid===p.id):[]; if(!L.length) return "";
+  return `<details class="bien"><summary>Estaría bien tener (no imprescindible): ${esc(L.map(d=>d.txt).join(" · "))}</summary>
+    ${L.map(d=>`<div>Nadie del equipo con <b>${esc(d.txt)}</b> en ${textoTramos(d.ws)}</div>`).join("")}</details>`;
+}
 function avisoNovatos(p){
   const L=novatosDe(p.id); if(!L.length) return "";
   return `<div class="alerta nov"><b>Sin nadie con experiencia en obra.</b> ${L.map(t=>`${tramoTxt(t)}: solo ${esc(quienTxt(t))}`).join(" · ")}.<br>
@@ -2531,7 +2654,7 @@ function ganttProy(p,m){
   ids.forEach(sid=>{
     const s=sup(sid); if(!s) return;
     const bs=PLAN.bloques.filter(b=>b.sid===sid&&b.pid===p.id), es=cols.map(c=>estadoCol(sid,p.id,c,bs));
-    let row=`<div class="gr gs" data-fila="${sid}|${p.id}"><div class="gl" data-edsup="${esc(sid)}" title="Ver el perfil de ${esc(s.nombre)}">${avatar(s)}<span class="gn">${esc(s.nombre)}</span><span class="pill ${s.perfil.toLowerCase()}">${s.perfil}</span></div>${fondo}`;
+    let row=`<div class="gr gs" data-fila="${sid}|${p.id}"><div class="gl" data-edsup="${esc(sid)}" title="Ver el perfil de ${esc(s.nombre)}">${avatar(s)}<span class="gn">${esc(s.nombre)}</span>${pillPerfil(s)}</div>${fondo}`;
     /* columnas seguidas con lo mismo = una sola barra; una semana con varias cosas va siempre suelta */
     const marcados=new Set();
     for(let i=0;i<cols.length;){
@@ -2575,13 +2698,13 @@ function detSupervisores(p,m){
     const est=bs.some(b=>b.conflicto)?'<span style="color:var(--bad);font-weight:600">En conflicto</span>'
       :bs.some(b=>b.origen==="excel")?'<span style="color:var(--pin);font-weight:600">Fijado en el Excel</span>'
       :bs.some(b=>b.estado==="anclada")?'<span style="color:var(--pin);font-weight:600">Anclado</span>'
-      :bs.every(b=>b.relevo)?"Relevo":"Propuesto";
+      :bs.every(b=>b.relevo)?"Relevo":"Propuesto", ap=(PLAN.apoyos||[]).filter(a=>a.sid===sid&&a.pid===p.id).map(a=>a.w);
     return `<tr class="cl" data-bloq="${sid}|${p.id}|${bs[0].w0}"><td><span class="who" data-edsup="${esc(sid)}" title="Ver el perfil">${avatar(s)}<span><b>${esc(s.nombre)}</b>
-        <div style="font-size:11px;color:var(--ink-3)">${esc(s.base)} · ${s.experiencia} años</div></span></span></td>
-      <td><span class="pill ${s.perfil.toLowerCase()}">${PERFIL[s.perfil]}</span></td>
+        <div style="font-size:11px;color:var(--ink-3)">${esc(s.base)} · ${antigTxt(s)}</div></span></span></td>
+      <td>${pillPerfil(s)}</td>
       <td class="n">${sem}</td>
       <td><span class="wk-in">${bs.map(b=>`S${SEM[b.w0].num}–S${SEM[b.w1].num}`).join(" · ")}</span></td>
-      <td>${est}</td>
+      <td>${est}${esExtra(s)&&!p.bolsa?`<div style="font-size:11px;color:var(--ink-3)">${ap.length?`<b style="color:var(--warn)">Cuenta en ${textoTramos(ap)}</b>`:"Extra, no cuenta"}</div>`:""}</td>
       <td style="font-size:11.5px;color:var(--ink-2)">${otros.length?esc(otros.join(", ")):'<span style="color:var(--ink-3)">—</span>'}</td></tr>`;
   }).join("");
   return `${alta}<div style="overflow-x:auto"><table class="dt"><thead><tr><th>Supervisor</th><th>Perfil</th><th class="n">Semanas aquí</th><th>Bloques</th><th>Estado</th><th>Otros destinos</th></tr></thead>
@@ -2676,24 +2799,26 @@ function renderSupervisores(){
     const vet=restSup(s.id).filter(r=>r.tipo==="veto_pais").flatMap(r=>r.p.paises);
     const aus=restSup(s.id).filter(r=>r.tipo==="no_disponible");
     const ext=s.tipo==="externo", disp=ext?semanasDisp(s.id):[];
-    return `<tr data-edsup="${esc(s.id)}"><td><b>${esc(s.nombre)}</b>${ext?'<span class="tag ext">externo</span>':""}${s.activo?"":'<span class="tag off">inactivo</span>'}
-      <div style="font-size:11px;color:var(--ink-3)">${esc(s.base)} · ${String(s.experiencia).replace(".",",")} años${VET()&&!veterano(s)?' · <b style="color:var(--warn)" title="No se queda solo en obra">novato</b>':""}</div>
+    return `<tr data-edsup="${esc(s.id)}"><td class="ancho"><b>${esc(s.nombre)}</b>${ext?'<span class="tag ext">externo</span>':""}${s.activo?"":'<span class="tag off">inactivo</span>'}
+      <div style="font-size:11px;color:var(--ink-3)">${esc(s.base)}${VET()&&!veterano(s)?' · <b style="color:var(--warn)" title="No se queda solo en obra">novato</b>':""}</div>
       ${prefsDe(s).length?`<div style="font-size:11px;color:var(--ink-3)" title="Preferencias: pesan al elegir quién va, más cuanto más arriba">♡ ${prefsHTML(s)}</div>`:""}</td>
-      <td><span class="pill ${s.perfil.toLowerCase()}">${PERFIL[s.perfil]}</span></td>
+      <td>${pillPerfil(s)}</td>
+      <td title="${s.alta?"Se incorporó el "+fechaCorta(s.alta)+" de "+s.alta.slice(0,4):"Sin fecha de incorporación: años apuntados a mano"}">${antigTxt(s)}${s.alta?"":" *"}</td>
+      <td class="mono" style="font-size:11.5px">${s.idiomas.join(" ")}</td>
+      ${CAR.map(c=>`<td class="c">${chipCar(s,c)}</td>`).join("")}
       ${rot?`<td><span class="ini"><select data-ini-e="${s.id}" title="Dónde estaba la semana anterior a S${SEM[0].num}">
           <option value="casa"${ini.estado!=="fuera"?" selected":""}>En casa</option>
           <option value="fuera"${ini.estado==="fuera"?" selected":""}>Fuera</option></select>
         <input class="wk" type="number" min="0" max="99" data-ini-n="${s.id}" value="${ini.semanas==null?"":ini.semanas}"
           placeholder="—" title="${ini.estado==="fuera"?"Semanas seguidas que lleva fuera":"Semanas que lleva en casa (vacío = descansado)"}"> sem.</span></td>`:""}
-      <td>${Object.keys(NIVEL).map(t=>`<span title="${NIVEL[t]}: ${s.tecnologias[t]||0} de ${MAXNIVEL(t)}" class="lvl" style="margin-right:5px">${barras(s,t)}</span>`).join("")}</td>
-      <td class="mono" style="font-size:11.5px">${s.idiomas.join(" ")}</td>
       <td style="font-size:11.5px;color:var(--ink-3)">${vet.length?"⊘ "+vet.map(p=>PAIS[p]||p).join(", "):""}${aus.length?`<div>◷ ${aus.map(a=>`S${SEM[a.p.desde].num}–S${SEM[a.p.hasta].num}`).join(", ")}</div>`:""}${ext?`<div style="color:var(--ok)">✓ ${disp.length?textoTramos(disp):"sin semanas disponibles"}</div>`:""}${!vet.length&&!aus.length&&!ext?"—":""}</td>
       <td class="n">${sem}</td>
-      <td style="font-size:11.5px">${dest.length?esc(dest.join(" → ")):'<span style="color:var(--ink-3)">sin destino</span>'}</td></tr>`;
+      <td class="ancho" style="font-size:11.5px">${dest.length?esc(dest.join(" → ")):'<span style="color:var(--ink-3)">sin destino</span>'}</td></tr>`;
   }).join("");
-  $("tblSup").innerHTML=`<thead><tr><th>Supervisor</th><th>Perfil</th>
+  $("tblSup").innerHTML=`<thead><tr><th>Supervisor</th><th>Perfil</th><th>Antigüedad</th><th>Idiomas</th>
+    ${CAR.map(c=>`<th class="c" title="${esc(c.n+(c.sino?"":` (1 a ${c.max}${c.auto?"; desde 3, autónomo":""})`)+": "+c.d)}">${c.n}</th>`).join("")}
     ${rot?`<th title="Estado de rotación justo antes de la primera semana del horizonte. Se actualiza solo cada lunes.">Al empezar S${SEM[0].num}</th>`:""}
-    <th>${Object.values(NIVEL).map(t=>t.slice(0,3)).join(" · ")}</th><th>Idiomas</th><th>Vetos · ausencias · disponibilidad</th>
+    <th>Vetos · ausencias · disponibilidad</th>
     <th class="n">Sem. con destino</th><th>Destinos en el horizonte</th></tr></thead><tbody>${rows}</tbody>`;
   const nInt=S.supervisores.filter(s=>s.tipo!=="externo").length, nExt=S.supervisores.length-nInt;
   const media=PLAN&&nInt?Math.round(S.supervisores.filter(s=>s.tipo!=="externo").reduce((a,s)=>a+PLAN.bloques.filter(b=>b.sid===s.id).reduce((x,b)=>x+b.w1-b.w0+1,0),0)/nInt):0;
@@ -2986,8 +3111,8 @@ function fijasHTML(sid){
     :`<div style="color:var(--ink-3)">Ninguna. El motor lo coloca donde haga falta.</div>`;
 }
 function abrirSup(sid){
-  const nuevo=!sid, s=nuevo?{id:null,nombre:"",tipo:"interno",activo:true,base:"",pais:"ES",perfil:"MIX",experiencia:1,desempeno:3,
-    tecnologias:{energ:0},idiomas:["es"],prefs:[],inicio:{estado:"casa",semanas:null}}:sup(sid);
+  const nuevo=!sid, s=nuevo?{id:null,nombre:"",tipo:"interno",activo:true,base:"",pais:"ES",perfil:"MEC",experiencia:1,
+    tecnologias:{},idiomas:["es"],prefs:[],inicio:{estado:"casa",semanas:null}}:sup(sid);
   if(!s) return;
   const vet=nuevo?[]:restSup(s.id).filter(r=>r.tipo==="veto_pais").flatMap(r=>r.p.paises);
   const semOpts=SEM.map(x=>`<option value="${x.i}">S${x.num} · ${x.fecha}</option>`).join("");
@@ -3000,11 +3125,14 @@ function abrirSup(sid){
       <label><span>País base</span><select id="ePais">${Object.entries(PAIS).map(([k,v])=>`<option value="${k}"${s.pais===k?" selected":""}>${v}</option>`).join("")}</select></label>
     </div>
     <div class="tres">
-      <label><span>Perfil</span><select id="ePerf">${Object.entries(PERFIL).map(([k,v])=>`<option value="${k}"${s.perfil===k?" selected":""}>${v}</option>`).join("")}</select></label>
-      <label><span>Experiencia (años)</span><input type="number" id="eExp" min="0" max="50" step="0.1" value="${s.experiencia}"></label>
-      <label><span>Desempeño (1-5)</span><input type="number" id="eDes" min="1" max="5" value="${s.desempeno}"></label>
+      <label><span>Perfil</span><select id="ePerf">${Object.entries({MEC:"MSV",ELE:"ESV",MIX:"Mixto"}).map(([k,v])=>`<option value="${k}"${s.perfil===k?" selected":""}>${v}</option>`).join("")}</select></label>
+      <label><span>¿Experienced?</span><select id="eExtra"><option value="0">No</option><option value="1"${esExtra(s)?" selected":""}>Sí (extra)</option></select></label>
+      <label><span>Incorporación</span><input type="date" id="eAlta" value="${esc(s.alta||"")}" max="${hoyISO()}"></label>
     </div>
-    <label><span>Energización</span><select id="eEne">${["0 · nunca la ha visto","1 · la ha visto, no podría liderarla","2 · podría liderarla"].map((t,i)=>`<option value="${i}"${(s.tecnologias.energ||0)===i?" selected":""}>${t}</option>`).join("")}</select></label>
+    ${s.alta?"":`<label><span>Antigüedad en años (solo si no sabes la fecha)</span><input type="number" id="eExp" min="0" max="50" step="0.1" value="${+s.experiencia||0}"></label>`}
+    <div class="lbl">Características <span style="text-transform:none;letter-spacing:0;font-weight:400">(1 = cero experiencia; «–» = sin valorar)</span></div>
+    <div class="tres">${CAR.map(c=>`<label title="${esc(c.d)}"><span>${c.n}</span><select data-ecar="${c.k}">${(c.sino?[["","–"],["si","Sí"],["no","No"]]:[["","–"],...Array.from({length:c.max},(_,i)=>[i+1,`${i+1}${c.auto&&i===2?" · autónomo":""}`])])
+      .map(([v,t])=>`<option value="${v}"${v===(c.sino?(s[c.k]===true?"si":s[c.k]===false?"no":""):nivelDe(s,c.k)||"")?" selected":""}>${t}</option>`).join("")}</select></label>`).join("")}</div>
     <div class="lbl">Idiomas</div><div style="margin-bottom:10px">${Object.entries(IDIOMA).map(([k,v])=>`<label class="chk"><input type="checkbox" data-idi="${k}"${s.idiomas.includes(k)?" checked":""}>${v}</label>`).join("")}</div>
     <label><span>Países vetados (no puede viajar: visado, veto del cliente…)</span><input type="text" id="eVeto" list="dlZonas" value="${esc(vet.map(p=>PAIS[p]||p).join(", "))}" placeholder="Canadá, Polonia…"></label>
     <h4>Preferencias</h4>
@@ -3070,8 +3198,8 @@ function abrirSup(sid){
     const vt=terminos($("eVeto").value), paises=vt.map(codPais), malos=vt.filter((t,i)=>!paises[i]);
     if(malos.length) return aviso("No reconozco estos países vetados: "+malos.join(", "));
     const datos={nombre,tipo:$("eTipo").value,activo:$("eAct").value==="1",base:$("eBase").value.trim()||"—",pais:$("ePais").value,
-      perfil:$("ePerf").value,experiencia:Math.max(0,Math.round((+$("eExp").value||0)*10)/10),
-      desempeno:Math.max(1,Math.min(5,Math.round(+$("eDes").value||3))),
+      perfil:$("ePerf").value,experienced:$("eExtra").value==="1",alta:$("eAlta").value||null,
+      ...($("eExp")?{experiencia:Math.max(0,Math.round((+$("eExp").value||0)*10)/10)}:{}),
       idiomas:idiomas.length?idiomas:["es"],prefs};
     let obj=s;
     if(nuevo){
@@ -3081,7 +3209,7 @@ function abrirSup(sid){
       obj=Object.assign(s,{id}); S.supervisores.push(obj);
     }
     Object.assign(obj,datos);
-    obj.tecnologias=Object.assign({},obj.tecnologias,{energ:+$("eEne").value});
+    B.querySelectorAll("[data-ecar]").forEach(x=>fijarCar(obj,x.dataset.ecar,x.value));
     S.restricciones=S.restricciones.filter(r=>!(r.ambito==="supervisor"&&r.ref===obj.id&&r.tipo==="veto_pais"));
     const uniq=[...new Set(paises)];
     if(uniq.length) S.restricciones.push({id:nuevoRid(),ambito:"supervisor",ref:obj.id,tipo:"veto_pais",sev:"dura",p:{paises:uniq}});
@@ -3113,7 +3241,13 @@ function abrirPerfil(sid){
 }
 function cerrarPerfil(){ FICHA=null; $("perfil").hidden=true; $("perfil").innerHTML=""; document.body.classList.remove("conPerfil") }
 
-/* Características técnicas: las de siempre (s.tecnologias, 0–3; las usa el motor) y las que se
+/* Pone o quita (v vacío) una de las características de la tabla SBA */
+function fijarCar(s,k,v){
+  const c=CAR.find(x=>x.k===k); if(!c) return;
+  if(c.sino){ if(v==="") delete s[k]; else s[k]=v==="si"; return }
+  s.tecnologias={...s.tecnologias}; if(v==="") delete s.tecnologias[k]; else s.tecnologias[k]=+v;
+}
+/* Características: las de la tabla SBA (CAR; las usa el motor) y las que se
    añadan desde la app. Estas se definen una vez para todos en S.config.caract = {id:{nombre,tipo,orden}}
    y cada supervisor guarda su valor en s.caract[id]. */
 const TIPO_CAR={nivel:"Nivel de 0 a 3",sino:"Sí / No",numero:"Número",texto:"Texto",fecha:"Fecha (p. ej. caducidad)"};
@@ -3122,7 +3256,8 @@ const segmentos=(car,ops,val,nombre)=>`<span class="seg" role="group" aria-label
   `<button type="button" data-car="${esc(car)}" data-v="${v}" aria-pressed="${String(val)===String(v)}">${t}</button>`).join("")}</span>`;
 function tecnicasHTML(s){
   const cero=n=>Array.from({length:n+1},(_,i)=>[i,i]);
-  const fijas=Object.keys(NIVEL).map(t=>`<div class="ct"><span>${esc(NIVEL[t])}</span>${segmentos("tec:"+t,cero(MAXNIVEL(t)),s.tecnologias[t]||0,NIVEL[t])}</div>`);
+  const fijas=CAR.map(c=>`<div class="ct" title="${esc(c.d)}"><span>${esc(c.n)}</span>${c.sino?segmentos("tec:"+c.k,[["si","Sí"],["no","No"]],s[c.k]===true?"si":s[c.k]===false?"no":"",c.n)
+    :segmentos("tec:"+c.k,cero(c.max).slice(1),nivelDe(s,c.k),c.n)}</div>`);
   const mias=caracteristicas().map(c=>{
     const v=(s.caract||{})[c.id], k="car:"+c.id;
     const campo=c.tipo==="nivel"?segmentos(k,cero(3),v||0,c.nombre):c.tipo==="sino"?segmentos(k,[["si","Sí"],["no","No"]],v||"",c.nombre)
@@ -3141,7 +3276,7 @@ function abrirCaract(id){
   $("dFoot").onclick=null; $("caNom").focus();
   $("caOk").onclick=()=>{
     const nombre=$("caNom").value.trim(); if(!nombre) return aviso("Falta el nombre.");
-    if(caracteristicas().some(x=>x.id!==id&&nrm(x.nombre)===nrm(nombre))||Object.values(NIVEL).some(x=>nrm(x)===nrm(nombre))) return aviso("Ya hay una característica con ese nombre.");
+    if(caracteristicas().some(x=>x.id!==id&&nrm(x.nombre)===nrm(nombre))||CAR.some(x=>nrm(x.n)===nrm(nombre))) return aviso("Ya hay una característica con ese nombre.");
     const k=id||"c"+Date.now().toString(36);
     S.config.caract={...(S.config.caract||{}),[k]:{...c,nombre,tipo:c.tipo&&id?c.tipo:$("caTipo").value,orden:id?c.orden||0:Date.now()}};
     cerrar(); render(); guardar(); aviso(id?"Característica cambiada.":`«${nombre}» añadida para todo el equipo.`);
@@ -3157,7 +3292,8 @@ function abrirCaract(id){
 function ponerCaract(k,v){
   const s=FICHA&&sup(FICHA.sid); if(!s) return;
   const [t,id]=k.split(":");
-  if(t==="tec"){ s.tecnologias={...s.tecnologias,[id]:+v}; reevaluar() }
+  if(t==="tec"){ const c=CAR.find(x=>x.k===id), ya=c.sino?s[id]===(v==="si"):nivelDe(s,id)===+v;
+    fijarCar(s,id,ya?"":v); reevaluar() }                                     // volver a pulsar lo mismo lo deja sin valorar
   else{
     const c=(S.config.caract||{})[id]; if(!c) return;
     s.caract={...(s.caract||{})};
@@ -3197,7 +3333,6 @@ function renderPerfil(){
   const aus=restSup(s.id).filter(r=>r.tipo==="no_disponible").sort((a,b)=>a.p.desde-b.p.desde);
   const fijas=S.plan.asignaciones.filter(b=>b.sid===s.id&&b.estado==="anclada").sort((a,b)=>a.w0-b.w0);
   const bs=PLAN?PLAN.bloques.filter(b=>b.sid===s.id).sort((a,b)=>a.w0-b.w0):[];
-  const ene=["Nunca la ha visto","La ha visto, no podría liderarla","Podría liderarla"][s.tecnologias.energ||0];
   const dato=(k,v)=>`<div><dt>${k}</dt><dd>${v||"—"}</dd></div>`;
   const cuenta=new Map(), meses=[2,1,0].map(k=>mesHTML(s.id,FICHA.mes-k,cuenta)).join("");
   const leyenda=[...cuenta.values()].sort((a,b)=>b.h+b.p-a.h-a.p).map(g=>`<span><i style="background:${colorEstado(g.e)}"></i><b>${esc(nombreEstado(g.e))}</b>
@@ -3206,14 +3341,13 @@ function renderPerfil(){
   P.innerHTML=`<div class="pf">
     <div class="pf-cab card"><button class="btn" id="pfVolver">← Volver</button>${avatar(s)}
       <div class="pf-nom"><h1 id="pfNom">${esc(s.nombre)}</h1><p>${esc([s.base==="—"?"":s.base,PAIS[s.pais]||s.pais].filter(Boolean).join(", "))}
-        <span class="pill ${s.perfil.toLowerCase()}">${PERFIL[s.perfil]}</span>${ext?'<span class="tag ext">externo</span>':""}${s.activo?"":'<span class="tag off">inactivo</span>'}</p></div>
+        ${pillPerfil(s)}${ext?'<span class="tag ext">externo</span>':""}${s.activo?"":'<span class="tag off">inactivo</span>'}</p></div>
       <button class="btn primary" id="pfEditar">Editar datos</button></div>
     <div class="pf-dos">
       <section class="card"><h2>Cualidades</h2><dl class="pf-dl">
         ${dato("Tipo",ext?"Externo (solo si hace falta)":"Interno (de la casa)")}
-        ${dato("Experiencia",`${String(s.experiencia).replace(".",",")} años${VET()&&!veterano(s)?' · <b style="color:var(--warn)">novato</b>':""}`)}
-        ${dato("Desempeño",`${s.desempeno} de 5`)}
-        ${dato("Energización",ene)}
+        ${dato("Perfil",`${perfilTxt(s)}${esExtra(s)?" · recurso extra, no cuenta como supervisor":s.perfil==="MIX"?"":` (${s.perfil==="ELE"?"eléctrico":"mecánico"})`}`)}
+        ${dato("Antigüedad",`${antigTxt(s)}${s.alta?`, desde el ${fechaCorta(s.alta)} de ${s.alta.slice(0,4)}`:" (sin fecha de incorporación)"}${VET()&&!veterano(s)?' · <b style="color:var(--warn)">novato</b>':""}`)}
         ${dato("Idiomas",s.idiomas.map(i=>IDIOMA[i]||i).join(", "))}
         ${dato("Países vetados",esc(vet.map(p=>PAIS[p]||p).join(", "))||"Ninguno")}
         ${dato("Preferencias",prefsHTML(s))}
@@ -3223,8 +3357,8 @@ function renderPerfil(){
         ${dato("Asignaciones fijas",esc(fijas.map(b=>`${(proy(b.pid)||{nombre:b.pid}).nombre} ${tramoS(b.w0,Math.min(b.w1,HORIZONTE-1))}`).join(" · "))||"Ninguna")}
         ${dato("Próximas ausencias",esc(aus.map(r=>`${r.p.motivo||"Ausencia"} ${tramoS(r.p.desde,r.p.hasta)}`).join(" · "))||"Ninguna")}
       </dl></section>
-      <section class="card"><div class="pf-h"><h2>Características técnicas</h2><button class="btn sm" id="pfCar">${ic("plus")}Añadir característica</button></div>
-        <div class="pf-ct">${tecnicasHTML(s)}</div><p class="pf-n">Se guardan al pulsarlas. 0 = no la conoce.</p></section>
+      <section class="card"><div class="pf-h"><h2>Características</h2><button class="btn sm" id="pfCar">${ic("plus")}Añadir característica</button></div>
+        <div class="pf-ct">${tecnicasHTML(s)}</div><p class="pf-n">Se guardan al pulsarlas; volver a pulsar lo mismo lo deja sin valorar. 1 = cero experiencia. En Técnico, Ordenador, Energización, Eléctrico y Mecánico, desde 3 es autónomo.</p></section>
     </div>
     <section class="card"><div class="pf-h"><h2>Qué ha hecho, día a día</h2><div class="pf-nav">
         <button class="btn" id="pfAntes" aria-label="Un mes antes" title="Un mes antes"${FICHA.mes<=minMes?" disabled":""}>←</button>
@@ -3266,7 +3400,10 @@ function abrirProy(pid){
         <label><span>Modelo (opcional)</span><input type="text" id="pMod" value="${esc(p.modelo||"")}" placeholder="N163, N175…"></label>
         <label><span>Criticidad</span><select id="pCrit">${Object.entries(CRIT).map(([k,v])=>`<option value="${k}"${p.criticidad===k?" selected":""}>${v}</option>`).join("")}</select></label>
         <label><span>Bienestar (opcional)</span><input type="text" id="pBien" value="${esc(p.bienestar||"")}" placeholder="Bien, Normal, Mal…"></label>
+        <label><span>Nº de turbinas</span><input type="number" id="pTur" min="0" max="500" value="${+p.turbinas||""}" placeholder="Desde 5, mejor con un líder"></label>
       </div>
+      <label class="chk"><input type="checkbox" id="pTC"${p.hormigon?" checked":""}>Torre de hormigón (se mira TC)</label>
+      <label class="chk"><input type="checkbox" id="pCom"${p.complejo?" checked":""}>Complejidad técnica (pesa más Técnico)</label>
       <div style="font-size:11px;color:var(--ink-3)">El emplazamiento sirve para saber qué supervisores viven cerca. La necesidad por semana se rellena en la tabla, arrastrando.</div>
     </div>`,
     `<button class="btn primary" id="pOk">${nuevo?"Añadir proyecto":"Guardar"}</button><button class="btn" onclick="window.__cerrar()">Cancelar</button>
@@ -3296,7 +3433,8 @@ function abrirProy(pid){
       if(b>=0) S.proyectos.splice(b,0,obj); else S.proyectos.push(obj);
     }
     Object.assign(obj,{nombre,pais:$("pPais").value,emplazamiento:$("pEmp").value.trim()||"—",tecnologia:$("pTec").value,
-      modelo:$("pMod").value.trim(),criticidad:$("pCrit").value,bienestar:$("pBien").value.trim()});
+      modelo:$("pMod").value.trim(),criticidad:$("pCrit").value,bienestar:$("pBien").value.trim(),
+      turbinas:Math.max(0,Math.round(+$("pTur").value||0)),hormigon:$("pTC").checked,complejo:$("pCom").checked});
     cerrar(); reevaluar(); guardar();
     aviso(nuevo?`${nombre} añadido. Rellena su necesidad en la tabla (escribe un número y arrastra).`:`${nombre} guardado.`);
   };
@@ -3361,10 +3499,10 @@ document.addEventListener("dragstart",e=>{ if(e.target.closest&&e.target.closest
 /* --- árbol de restricciones --- */
 const CATALOGO=[
  {amb:"proyecto",cat:"Competencia técnica",items:[
-   {tipo:"tec_min",t:"Requiere tecnología con nivel mínimo",e:"Ej.: 1 persona con nivel 3 en Hidrógeno"},
-   {tipo:"perfil",t:"Requiere perfil eléctrico o mecánico",e:"Ej.: al menos 1 eléctrico en obra"},
+   {tipo:"tec_min",t:"Requiere una característica con nivel mínimo",e:"Ej.: 1 persona con nivel 3 en Energización, o 4 en Comunicación"},
+   {tipo:"perfil",t:"Requiere perfil eléctrico o mecánico",e:"Ej.: al menos 1 ESV en obra"},
    {tipo:"idioma",t:"Requiere idioma",e:"Ej.: 2 personas con inglés"},
-   {tipo:"experiencia",t:"Experiencia mínima del equipo",e:"Años mínimos para pisar la obra"}]},
+   {tipo:"experiencia",t:"Antigüedad mínima del equipo",e:"Años mínimos para pisar la obra"}]},
  {amb:"proyecto",cat:"Personas aprobadas",items:[
    {tipo:"lista_blanca",t:"Solo supervisores aprobados",e:"El cliente ha validado una lista cerrada"},
    {tipo:"lista_negra",t:"Excluir supervisores",e:"Vetados para este cliente o emplazamiento"}]},
@@ -3389,7 +3527,7 @@ function textoRestriccion(r){
     case "tec_min":return `Al menos ${p.cuantos} con nivel ${p.nivel} en ${NIVEL[p.tec]}`;
     case "perfil":return `Al menos ${p.cuantos} de perfil ${PERFIL[p.perfil]}`;
     case "idioma":return `Al menos ${p.cuantos} que hable ${IDIOMA[p.idioma]}`;
-    case "experiencia":return `Experiencia mínima de ${p.anos} años`;
+    case "experiencia":return `Antigüedad mínima de ${p.anos} años`;
     case "lista_blanca":return `Solo ${p.sups.length} supervisores aprobados`;
     case "lista_negra":return `${p.sups.length} supervisores excluidos`;
     case "estancia_min":return `Estancia mínima de ${p.semanas} semanas seguidas`;
@@ -3466,7 +3604,7 @@ function renderChart(){
 function infoCapacidad(i,dem,cap,obra){
   if(i==null||i>=HORIZONTE) return `<div style="grid-column:1/-1;border:0;padding:0">Pulsa una columna del gráfico para ver sus números.</div>`;
   let int=0,ext=0,aus=0;
-  S.supervisores.filter(s=>s.activo).forEach(s=>{
+  S.supervisores.filter(s=>s.activo&&!esExtra(s)).forEach(s=>{
     const o=PLAN.occ[s.id]&&PLAN.occ[s.id][i], a=PLAN.aus[s.id]&&PLAN.aus[s.id][i];
     if(o==="DESC") return;
     if(a){ if(s.tipo!=="externo") aus++; return }
@@ -3720,7 +3858,7 @@ function abrirBloque(sid,pid,w0,wc){
       <span style="color:var(--ink-3)">Destino</span><span><b>${esc(p.nombre)}</b> — ${esc(p.emplazamiento)}, ${PAIS[p.pais]||p.pais}</span>
       <span style="color:var(--ink-3)">Semanas</span><span class="mono">S${SEM[b.w0].num} → S${SEM[b.w1].num} (${b.w1-b.w0+1} semanas)</span>
       <span style="color:var(--ink-3)">Rotación</span><span class="mono">${conRotacion(p)?`${ROT().on} fuera + ${ROT().off} en casa`:"Sin rotación (España)"}</span>
-      <span style="color:var(--ink-3)">Perfil</span><span>${PERFIL[s.perfil]} · ${s.experiencia} años · desempeño ${s.desempeno}/5</span>
+      <span style="color:var(--ink-3)">Perfil</span><span>${perfilTxt(s)} · ${antigTxt(s)}${esExtra(s)&&!p.bolsa?(t=>t.length?`<br><b style="color:var(--warn)">Cuenta como supervisor en ${textoTramos(t)}</b>: no queda nadie más libre`:"<br>Recurso extra en el parque: no cuenta como supervisor")((PLAN.apoyos||[]).filter(a=>a.sid===sid&&a.pid===pid&&a.w>=b.w0&&a.w<=b.w1).map(a=>a.w)):""}</span>
       <span style="color:var(--ink-3)">Base</span><span>${esc(s.base)}, ${PAIS[s.pais]||esc(s.pais)}${km!==null&&!p.bolsa?(km<25?" · en la misma zona que la obra":` · a unos ${km.toLocaleString("es-ES")} km de la obra`):""}</span>
       ${prefsDe(s).length?`<span style="color:var(--ink-3)">Preferencias</span><span>${prefsHTML(s,ep)}</span>`:""}
       <span style="color:var(--ink-3)">Estado</span><span>${b.origen==="excel"?'<b style="color:var(--pin)">Fijado en el Excel</b> (pestaña Asignaciones) — '+
@@ -3730,11 +3868,9 @@ function abrirBloque(sid,pid,w0,wc){
         :congelado?"Propuesto, pero dentro de las semanas congeladas: el motor no lo mueve":"Propuesto por el motor"}${b.forzado?
         '<br><b style="color:var(--warn)">Asignado a mano por encima de su tope de semanas fuera</b>':""}</span>
     </div>
-    <h3 style="font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin:16px 0 6px">Nivel técnico</h3>
-    <div style="display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:12px">
-      ${Object.keys(NIVEL).map(t=>`<span${t===p.tecnologia?' style="font-weight:600"':""}>${NIVEL[t]}${t===p.tecnologia?" ← del proyecto":""}</span>
-        <span class="lvl">${barras(s,t)}</span>`).join("")}
-    </div>
+    <h3 style="font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin:16px 0 6px">Características</h3>
+    <div class="cars">${CAR.map(c=>{const q=!p.bolsa&&(c.k==="tc"?p.hormigon:c.k==="n175"?esN175(p):c.k==="lider"?p.turbinas>=5:c.k==="tecnico"&&p.complejo);
+      return `<span${q?' class="pide" title="Importa en este proyecto"':""}>${c.n}${q?" ●":""}${chipCar(s,c)}</span>`}).join("")}</div>
     <h3 style="font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin:16px 0 6px">Cambiar semanas a mano</h3>
     <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;font-size:12px">
       <label><span style="display:block;font-size:11px;color:var(--ink-3);margin-bottom:2px">Desde</span><select id="bkD">${optSem(b.w0)}</select></label>
@@ -3841,7 +3977,7 @@ function choquesDe(sid,pid,n0,n1){
     if(a) add("aus",a,w,a);
     else if(o==="DESC") add("desc","d",w,"Descanso de rotación");
   }
-  if(s&&p){ const ev=elegible(s,p,n0,PLAN.cov,PLAN.equipo,HORIZONTE,true); if(!ev.ok) out.push({tipo:"regla",txt:ev.rz}) }
+  if(s&&p){ const ev=elegible(s,p,n0,PLAN.cov,PLAN.equipo,HORIZONTE,true,esExtra(s)); if(!ev.ok) out.push({tipo:"regla",txt:ev.rz}) }
   return out;
 }
 function textoChoque(c){
@@ -3860,7 +3996,7 @@ function ponerEn(sid,pid,n0,n1,base){
   const b0=base||junto.find(x=>x.origen)||junto[0];
   S.plan.asignaciones=S.plan.asignaciones.filter(x=>!junto.includes(x));
   const nb={...(b0||{}),sid,pid,w0:a,w1:z,estado:"anclada"};
-  delete nb.conflicto; delete nb.relevo;
+  delete nb.conflicto; delete nb.relevo; delete nb.apoyo;
   if(!b0) nb.origen="manual";
   S.plan.asignaciones.push(nb);
   desmarcarLiberadas(sid,pid,n0,n1);
@@ -3921,7 +4057,7 @@ function abrirAlta(pid,sid,w0,w1){
   };
   const opcionesSup=(a,z,actual)=>{
     const L=S.supervisores.filter(x=>x.activo).map(x=>({x,r:resumen(x.id,a,z)})).sort((u,v)=>u.x.nombre.localeCompare(v.x.nombre,"es"));
-    const o=r=>`<option value="${r.x.id}"${r.x.id===actual?" selected":""}>${esc(r.x.nombre)}${r.x.tipo==="externo"?" (externo)":""} — ${esc(r.r.txt)}</option>`;
+    const o=r=>`<option value="${r.x.id}"${r.x.id===actual?" selected":""}>${esc(r.x.nombre)}${r.x.tipo==="externo"?" (externo)":esExtra(r.x)?" (Experienced, extra)":""} — ${esc(r.r.txt)}</option>`;
     return ["Libres esas semanas","Solo en la bolsa (EUROPA)","Con otro destino o ausencia","Ya están en este proyecto"]
       .map((t,g)=>{ const l=L.filter(r=>r.r.g===g); return l.length?`<optgroup label="${t} (${l.length})">${l.map(o).join("")}</optgroup>`:"" }).join("");
   };
@@ -3973,10 +4109,10 @@ function abrirNueva(amb,tipo){
     <select id="fRef">${objetos.map(o=>`<option value="${o.id}">${esc(o.nombre)}</option>`).join("")}</select></label>`;
   const semOpts=SEM.map(s=>`<option value="${s.i}">S${s.num} · ${s.fecha}</option>`).join("");
   const campos={
-    tec_min:`<label><span>Tecnología o competencia</span><select id="f1">${Object.entries(NIVEL).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></label>
-             <label><span>Nivel mínimo (1–3; en Energización, 2 = puede liderarla)</span><input id="f2" type="number" min="1" max="3" value="2"></label>
+    tec_min:`<label><span>Característica</span><select id="f1">${Object.entries(NIVEL).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></label>
+             <label><span>Nivel mínimo (desde 3, autónomo; TC, N175 y Energización llegan a 4, el resto a 5)</span><input id="f2" type="number" min="1" max="5" value="3"></label>
              <label><span>Para al menos… personas</span><input id="f3" type="number" min="1" max="6" value="1"></label>`,
-    perfil:`<label><span>Perfil</span><select id="f1"><option value="ELE">Eléctrico</option><option value="MEC">Mecánico</option></select></label>
+    perfil:`<label><span>Perfil</span><select id="f1"><option value="ELE">ESV (eléctrico)</option><option value="MEC">MSV (mecánico)</option></select></label>
             <label><span>Para al menos… personas</span><input id="f3" type="number" min="1" max="6" value="1"></label>`,
     idioma:`<label><span>Idioma</span><select id="f1">${Object.entries(IDIOMA).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></label>
             <label><span>Para al menos… personas</span><input id="f3" type="number" min="1" max="6" value="1"></label>`,
@@ -4001,7 +4137,7 @@ function abrirNueva(amb,tipo){
     const v=id=>{const e=$(id);if(!e)return null;
       return e.multiple?[...e.selectedOptions].map(o=>o.value):e.value};
     let p={};
-    if(tipo==="tec_min")p={tec:v("f1"),nivel:+v("f2"),cuantos:+v("f3")};
+    if(tipo==="tec_min")p={tec:v("f1"),nivel:Math.max(1,Math.min(MAXNIVEL(v("f1")),+v("f2")||3)),cuantos:+v("f3")};
     else if(tipo==="perfil")p={perfil:v("f1"),cuantos:+v("f3")};
     else if(tipo==="idioma")p={idioma:v("f1"),cuantos:+v("f3")};
     else if(tipo==="experiencia")p={anos:+v("f1")};
@@ -4032,6 +4168,11 @@ function mostrarDiff(filas,nuevo,titulo){
     if((nuevo.novatos||[]).length){
       h+=sec(`Obras sin nadie con ${anosVet()} de experiencia o más (${nuevo.novatos.length})`);
       h+=nuevo.novatos.map(t=>`<div class="rep adv">${nom(t.pid)} ${tramoTxt(t)}: ${esc(quienTxt(t))}</div>`).join("");
+    }
+    const ap=S.proyectos.map(p=>[p,apoyosTxt(nuevo,p.id)]).filter(x=>x[1]);
+    if(ap.length){
+      h+=sec(`Experienced cubriendo plaza por falta de gente (${ap.length})`);
+      h+=ap.map(([p,t])=>`<div class="rep adv">${esc(p.nombre)}: ${esc(t)}</div>`).join("");
     }
     if(nuevo.conflictos.length){
       h+=sec(`Bloques en conflicto (${nuevo.conflictos.length}) — se mantienen, decide tú`);
@@ -4068,7 +4209,7 @@ function mostrarDiff(filas,nuevo,titulo){
         <span>${Object.values(decision).filter(x=>x).length} aceptados · ${Object.values(decision).filter(x=>!x).length} rechazados</span></div>
       <div class="progreso"><i style="width:${Math.round(k/total*100)}%"></i></div>
       <div style="margin-top:16px"><span class="who">${esc(s.nombre)}</span>${s.tipo==="externo"?'<span class="tag ext">externo</span>':""}
-        <div style="font-size:11.5px;color:var(--ink-3)">${esc(s.base||"")}${s.experiencia!=null?` · ${String(s.experiencia).replace(".",",")} años`:""}</div></div>
+        <div style="font-size:11.5px;color:var(--ink-3)">${esc(s.base||"")}${s.perfil?` · ${perfilTxt(s)} · ${antigTxt(s)}`:""}</div></div>
       <div class="tr">${g.tramos.map(f=>`<span class="mono">S${SEM[f.w0].num}${f.w1>f.w0?"–S"+SEM[f.w1].num:""}</span>
         <span><b>${nom(f.de)}</b><span class="arrow"> → </span><b>${nom(f.a)}</b></span>`).join("")}</div>
       ${km?`<div style="font-size:11.5px;color:var(--ink-3);margin-top:10px">${km}</div>`:""}
@@ -4428,12 +4569,11 @@ function mapearLibro(hojas){
   const c=mapaCols(hs[hr]);
   const cId=col(c,"ID"), cNom=col(c,"Nombre y apellidos","Nombre"), cBase=col(c,"Base"),
         cPais=col(c,"Pais base","Pais"), cPer=col(c,"Perfil"),
-        cExp=col(c,"Experiencia (anos)","Experiencia"), cDes=col(c,"Desempeno (1-5)","Desempeno"),
+        cExp=col(c,"Experiencia (anos)","Experiencia"),
         cIdi=col(c,"Idiomas"), cVeto=col(c,"Paises vetados","vetados"), cAct=col(c,"Activo"),
         cPref=col(c,"Preferencias","Preferencia");
   const cTec={};
-  for(const k in NIVEL){ const x=k==="energ"?col(c,"Energizacion","Energiza","Energ"):col(c,NIVEL[k]); if(x!==null) cTec[k]=x;
-    else if(k==="energ") nota("Falta la columna de nivel: todos quedan a nivel 0",NIVEL[k]); }
+  { const x=col(c,"Energizacion","Energiza","Energ"); if(x!==null) cTec.energ=x }
   /* para avisar de preferencias que no apuntan a nada conocido */
   const cartera=[...((hojaDe(hojas,"Proyectos")&&Object.values(hojaDe(hojas,"Proyectos")).flatMap(f=>Object.values(f)))||[]),
     ...S.proyectos.map(p=>p.nombre)].map(nrm);
@@ -4454,9 +4594,7 @@ function mapearLibro(hojas){
     /* las columnas de ciclo, si siguen en la hoja, se ignoran: la rotación es común (Proyectos y necesidades) */
 
     const tecnologias={};
-    for(const k in NIVEL){ const v=Math.max(0,Math.round(nNum(f[cTec[k]],0)));
-      if(v>MAXNIVEL(k)) nota(`${NIVEL[k]} va de 0 a ${MAXNIVEL(k)}: se toma ${MAXNIVEL(k)}`,`${nombre} («${f[cTec[k]]}»)`);
-      tecnologias[k]=Math.min(MAXNIVEL(k),v) }
+    { const v=Math.max(0,Math.round(nNum(f[cTec.energ],0))); if(v) tecnologias.energ=Math.min(4,v+1) }   // iba de 0 a 2
     const preferencias=String(f[cPref]||"").split(/[,;/\n]+/).map(x=>x.trim()).filter(Boolean);
     preferencias.filter(x=>!conocida(nrm(x))).forEach(x=>
       nota("Preferencia que no coincide con ningún proyecto, país, provincia ni zona conocida (se guarda igualmente)",`${nombre} («${x}»)`));
@@ -4475,7 +4613,6 @@ function mapearLibro(hojas){
 
     supervisores.push({id,nombre,base:base||"—",pais,perfil,tecnologias,idiomas,preferencias,
       experiencia:Math.max(0,Math.round(nNum(f[cExp],5)*10)/10),   /* viene con decimales de una fórmula */
-      desempeno:Math.max(1,Math.min(5,Math.round(nNum(f[cDes],3)))),
       activo:cAct!==null?!esNo(f[cAct]):true});
 
     const vp=String(f[cVeto]||"").trim();
@@ -4639,7 +4776,11 @@ function aplicarImport(imp){
   /* el Excel no trae el estado de rotación: se conserva el de cada persona */
   const ini={}; S.supervisores.forEach(s=>{ if(s.inicio) ini[s.id]=s.inicio });
   imp._tiposPrevios=S.supervisores.map(s=>[s.id,s.tipo]);
-  imp.supervisores.forEach(s=>{ s.inicio=ini[s.id]||{estado:"casa",semanas:null} });
+  imp.supervisores.forEach(s=>{ s.inicio=ini[s.id]||{estado:"casa",semanas:null};
+    /* lo que viene de la tabla SBA (características, incorporación, Experienced) no lo pisa la plantilla */
+    const a=sup(s.id); if(!a) return;
+    s.tecnologias={...s.tecnologias,...a.tecnologias};
+    ["alta","experienced","buddy","lider","caract"].forEach(k=>{ if(a[k]!=null) s[k]=a[k] }) });
   S.supervisores=imp.supervisores;
   const vivosS=new Set(imp.supervisores.map(s=>s.id));
 
@@ -4671,7 +4812,7 @@ function aplicarImport(imp){
     tipo:"veto_pais",sev:"dura",p:{paises:v.paises}}));
   imp.ausencias.forEach(a=>S.restricciones.push({id:nid(),ambito:"supervisor",ref:a.sid,
     tipo:"no_disponible",sev:"dura",p:Object.assign({desde:a.desde,hasta:a.hasta,motivo:a.motivo},a.reemplazable?{reemplazable:true}:{})}));
-  /* Energización: cada fila marcada pide «al menos N con nivel 2 en Energización» (dura).
+  /* Energización: cada fila marcada pide «al menos N con nivel 3 en Energización» (dura).
      El requisito del Excel se rehace en cada importación; si en ese proyecto hay uno de
      energización puesto a mano, manda el tuyo. */
   if(imp.proyectos.length){
@@ -4680,7 +4821,7 @@ function aplicarImport(imp){
       if(!p.energizan) return;
       if(S.restricciones.some(r=>r.ref===p.id&&r.tipo==="tec_min"&&r.p.tec==="energ")) return;
       S.restricciones.push({id:nid(),ambito:"proyecto",ref:p.id,tipo:"tec_min",sev:"dura",
-        p:{tec:"energ",nivel:2,cuantos:p.energizan},origen:"excel"});
+        p:{tec:"energ",nivel:3,cuantos:p.energizan},origen:"excel"});
     });
   }
   const b=S.proyectos.find(p=>p.bolsa);
@@ -4704,6 +4845,127 @@ function aplicarImport(imp){
           anclasPerdidas};
 }
 
+/* ---------- Tabla SBA de supervisores ----------
+   Un .xlsx con una fila por persona (Employee = «Apellidos, Nombre»). Solo actualiza sus
+   características: no toca base, preferencias, ausencias, proyectos ni plan. Los «Team Lead» no
+   entran. Las columnas se buscan por su nombre exacto (sin espacios ni signos). */
+const claveCol=x=>nrm(x).replace(/[^a-z0-9]/g,"");
+function hojaSBA(hojas){
+  for(const k in hojas) for(const r of Object.keys(hojas[k]).map(Number).sort((a,b)=>a-b).slice(0,20)){
+    const m={}; for(const c in hojas[k][r]) m[claveCol(hojas[k][r][c])]=+c;
+    if(m.employee&&m.title&&m.technical) return {filas:hojas[k],cab:r,m};
+  }
+  return null;
+}
+/* Fecha de Excel (nº de serie) o escrita: «2023-05-01», «01/05/2023» */
+function fechaExcel(v){
+  const t=String(v||"").trim(); let f=null, m;
+  if(/^\d+(\.\d+)?$/.test(t)) f=new Date(Date.UTC(1899,11,30)+Math.floor(+t)*864e5).toISOString().slice(0,10);
+  else if(m=/^(\d{4})-(\d{2})-(\d{2})/.exec(t)) f=m[0];
+  else if(m=/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/.exec(t)) f=`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;
+  return f&&f>"1970"&&f<="2100"?f:null;
+}
+const trozos=x=>nrm(x).split(/[^a-z0-9]+/).filter(t=>t.length>1&&!["de","del","la"].includes(t));
+/* A quién del equipo corresponde cada fila: tienen que coincidir el nombre y algún apellido. Gana la que
+   más coincide y nadie se usa dos veces. dudoso = los apellidos no cuadran: sobra alguno a los dos lados. */
+function emparejarSBA(filas,equipo){
+  const igual=(a,b)=>a===b||(a.length>3&&b.length>3&&(a.startsWith(b)||b.startsWith(a)));
+  const pares=[];
+  filas.forEach(f=>{ const ap=trozos(f.apellidos), no=trozos(f.pila);
+    equipo.forEach(s=>{ const t=trozos(s.nombre), hay=x=>t.some(y=>igual(x,y));
+      const na=ap.filter(hay).length, nn=no.filter(hay).length;
+      if(!nn||!na||!no.slice(0,1).some(hay)) return;
+      pares.push({f,s,pts:na+nn-(ap.length+no.length-na-nn)*.5,dudoso:na<ap.length&&t.some(y=>!ap.concat(no).some(x=>igual(x,y)))}) }) });
+  pares.sort((a,b)=>b.pts-a.pts);
+  const usados=new Set();
+  pares.forEach(p=>{ if(p.f.sid||usados.has(p.s.id)) return; p.f.sid=p.s.id; p.f.dudoso=p.dudoso; usados.add(p.s.id) });
+}
+function mapearSBA({filas,cab,m},equipo){
+  const out=[], fuera=[], avisos=[], nota=(t,q)=>{ const a=avisos.find(x=>x.t===t); a?a.q.push(q):avisos.push({t,q:[q]}) };
+  const faltan=["Position Entry Date","Language",...CAR.map(c=>c.col)].filter(x=>!m[claveCol(x)]);
+  if(faltan.length) nota("Columnas que no están en la tabla (se dejan como estaban)",faltan.join(", "));
+  for(const r of Object.keys(filas).map(Number).sort((a,b)=>a-b)){
+    if(r<=cab) continue;
+    const v=x=>{ const c=m[claveCol(x)]; return c?String(filas[r][c]||"").trim():"" }, nombre=v("Employee"), titulo=v("Title");
+    if(!nombre) continue;
+    const [ap,pila]=nombre.includes(",")?nombre.split(",").map(x=>x.trim()):[nombre.split(" ").slice(1).join(" "),nombre.split(" ")[0]];
+    const quien=(pila+" "+ap).trim(), t=nrm(titulo);
+    if(/team\s*lead/.test(t)){ fuera.push(quien); continue }
+    const d={experienced:/exper\w*ced/.test(t), car:{}};
+    if(/\besv\b|electric/.test(t)) d.perfil="ELE"; else if(/\bmsv\b|mechanic/.test(t)) d.perfil="MEC";
+    else nota("Title que no dice si es MSV o ESV: se deja su perfil como estaba",`${quien} («${titulo}»)`);
+    if(/expert/.test(t)) nota("«Expert» no es «Experienced»: entra como supervisor normal, que sí cuenta",`${quien} («${titulo}»)`);
+    if(m[claveCol("Position Entry Date")]){ d.alta=fechaExcel(v("Position Entry Date")); if(!d.alta) nota("Sin fecha de incorporación válida: se deja la antigüedad que tuviera",quien) }
+    const idi=[...new Set(nrm(v("Language")).split(/[^a-z]+/).filter(Boolean))];
+    idi.filter(x=>!IDIOMA[x]).forEach(x=>nota("Idioma no reconocido, se ignora",`${quien} («${x}»)`));
+    d.idiomas=Object.keys(IDIOMA).filter(x=>idi.includes(x));
+    const sin=[];
+    CAR.forEach(c=>{ if(!m[claveCol(c.col)]) return;
+      const x=v(c.col), k=nrm(x);
+      if(c.sino){ d.car[c.k]=/^(yes|y|si|s)$/.test(k)?"si":/^(no|n)$/.test(k)?"no":""; if(!d.car[c.k]) sin.push(c.n); return }
+      const z=/^\d+$/.test(x)?+x:0;
+      if(z>c.max) nota(`${c.n} va de 1 a ${c.max}: se toma ${c.max}`,`${quien} («${x}»)`);
+      d.car[c.k]=z?String(Math.min(c.max,z)):""; if(!z) sin.push(c.n) });
+    if(sin.length) nota("Sin valorar (vacío o «X» en la tabla)",`${quien}: ${sin.join(", ")}`);
+    out.push({quien,apellidos:ap,pila,titulo,d});
+  }
+  emparejarSBA(out,equipo);
+  return {filas:out,fuera,avisos};
+}
+function aplicarSBA(imp){
+  imp.filas.forEach((f,i)=>{
+    let s=f.sid&&sup(f.sid);
+    if(!s){
+      const nums=S.supervisores.map(x=>parseInt(String(x.id).replace(/\D/g,""),10)).filter(n=>!isNaN(n)&&n<1e6);
+      let id=EQUIPO?"s"+Date.now().toString(36)+i:String((nums.length?Math.max(...nums):0)+1); while(sup(id)) id+="b";
+      s={id,nombre:f.quien,tipo:"interno",activo:true,base:"—",pais:"ES",perfil:"MIX",experiencia:0,tecnologias:{},idiomas:["es"],prefs:[],inicio:{estado:"casa",semanas:null}};
+      S.supervisores.push(s);
+    }
+    const d=f.d;
+    if(d.perfil) s.perfil=d.perfil;
+    s.experienced=d.experienced;
+    if(d.alta) s.alta=d.alta;
+    if(d.idiomas.length) s.idiomas=d.idiomas;
+    for(const k in d.car) fijarCar(s,k,d.car[k]);
+  });
+}
+function informeSBA(imp,subtitulo){
+  const sec=t=>`<div style="padding:8px 18px;background:var(--panel);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:700;border-bottom:1px solid var(--line-2)">${t}</div>`;
+  const li=(n,t)=>`<div class="rep"><span class="n">${n}</span><span>${t}</span></div>`;
+  const nom=f=>esc((sup(f.sid)||{nombre:f.quien}).nombre), lista=l=>esc(l.join(", "));
+  const ya=imp.filas.filter(f=>f.sid), nuevos=imp.filas.filter(f=>!f.sid), dud=ya.filter(f=>f.dudoso), ex=imp.filas.filter(f=>f.d.experienced);
+  const sin=S.supervisores.filter(s=>s.tipo!=="externo"&&!ya.some(f=>f.sid===s.id));
+  $("mTit").textContent="Tabla SBA de supervisores"; $("mSub").textContent=subtitulo;
+  $("mBody").innerHTML=sec("Lo que se va a cargar")
+    +li(ya.length,"supervisores del equipo reciben su perfil, antigüedad, idiomas y características")
+    +(nuevos.length?li(nuevos.length,`no están en la app y se añaden (les faltará la base): ${lista(nuevos.map(f=>f.quien))}`):"")
+    +(ex.length?li(ex.length,`Experienced, que pasan a ser un recurso extra y no cuentan como supervisor: ${ex.map(nom).join(", ")}`):"")
+    +(imp.fuera.length?li(imp.fuera.length,`Team Lead, no se cargan: ${lista(imp.fuera)}`):"")
+    +(dud.length||sin.length||imp.avisos.length?sec("Revisa"):"")
+    +dud.map(f=>`<div class="rep adv"><b>${esc(f.quien)}</b> de la tabla se toma como <b>${nom(f)}</b>: el apellido no coincide del todo</div>`).join("")
+    +(sin.length?`<div class="rep adv">Están en la app y no en la tabla (no se tocan): ${lista(sin.map(s=>s.nombre+(s.activo?"":" (inactivo)")))}</div>`:"")
+    +imp.avisos.map(a=>`<div class="rep adv">${esc(a.t)}<span style="color:var(--ink-3)"> — ${lista(a.q).replace(/, (?=[^,:]+:)/g," · ")}</span></div>`).join("")
+    +`<div class="note">No cambian la base, las preferencias, las ausencias, los proyectos ni el plan. Después, pulsa <b>Actualizar plan</b> para que el motor tenga en cuenta las características.</div>`;
+  pieModal(`<button class="btn" id="mClose">Cancelar</button><button class="btn primary" id="sbaOk"${imp.filas.length?"":" disabled"}>Cargar ${imp.filas.length} supervisores</button>`);
+  $("sbaOk").onclick=()=>{ aplicarSBA(imp); cerrar(); reevaluar(); guardar();
+    aviso(`Características de ${imp.filas.length} supervisores cargadas. Pulsa «Actualizar plan» para tenerlas en cuenta.`) };
+  $("modal").classList.add("on"); $("scrim").classList.add("on");
+}
+async function cargarSBA(file){
+  try{
+    const h=hojaSBA(await leerLibro(await file.arrayBuffer()));
+    if(!h) throw new Error("No encuentro una hoja con las columnas «Employee», «Title» y «Technical».");
+    if(esEjemplo()) throw new Error("Ahora mismo están los datos de ejemplo. Abre antes tu plan (Archivo) y vuelve a cargar la tabla.");
+    informeSBA(mapearSBA(h,S.supervisores),file.name);
+  }catch(e){
+    $("mTit").textContent="No he podido cargar la tabla"; $("mSub").textContent=file.name;
+    $("mBody").innerHTML=`<div class="rep adv x" style="padding:16px 18px">${esc(e&&e.message?e.message:String(e))}</div>`;
+    pieModal(); $("modal").classList.add("on"); $("scrim").classList.add("on");
+  }
+}
+$("btnSBA").onclick=()=>$("fileSBA").click();
+$("fileSBA").onchange=e=>{ const f=e.target.files[0]; e.target.value=""; if(f) cargarSBA(f) };
+
 /* ---------- informe previo ---------- */
 function informeImport(imp,subtitulo){
   const sec=t=>`<div style="padding:8px 18px;background:var(--panel);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:700;border-bottom:1px solid var(--line-2)">${t}</div>`;
@@ -4723,29 +4985,11 @@ function informeImport(imp,subtitulo){
             `asignaciones fijas (pestaña Asignaciones), en ${imp.asignaciones.length} rotaci${imp.asignaciones.length===1?"ón":"ones"}: quedan ancladas`)
         : li("—","asignaciones fijas: no hay pestaña «Asignaciones»; se conservan las de la importación anterior"));
 
-  const ene=imp.proyectos.filter(p=>p.energizan), saben=imp.supervisores.filter(s=>s.activo&&(s.tecnologias.energ||0)>=2).length;
-  if(ene.length){
-    h+=li(ene.length,`fila${ene.length===1?"":"s"} de energización: ${esc(ene.map(p=>p.energizan>1?`${p.nombre} (${p.energizan})`:p.nombre).join(", "))}.
-      En cada una, al menos 1 de los que van (o los indicados entre paréntesis) tiene que tener nivel 2 o más en Energización.
-      Hay <b>${saben}</b> supervisor${saben===1?"":"es"} activo${saben===1?"":"s"} con ese nivel`);
-    if(!saben) h+=`<div class="rep adv x"><b>Nadie con nivel 2 en Energización.</b> Rellena la columna «Energización» de la
-      pestaña Supervisores (0–3): si no, las filas de energización se quedarán sin cubrir.</div>`;
-  }
+  const ene=imp.proyectos.filter(p=>p.energizan);
+  if(ene.length) h+=li(ene.length,`fila${ene.length===1?"":"s"} de energización: ${esc(ene.map(p=>p.energizan>1?`${p.nombre} (${p.energizan})`:p.nombre).join(", "))}.
+      En cada una, al menos 1 de los que van (o los indicados entre paréntesis) tiene que tener un 3 o más en Energización`);
 
-  /* comprobaciones que cambian el plan, no simples avisos de formato */
-  const sinTec=imp.supervisores.filter(s=>Object.values(s.tecnologias).every(v=>!v)).length;
   h+=sec("Comprobaciones");
-  if(sinTec===N)
-    h+=`<div class="rep adv x"><b>Nadie trae nivel de Energización.</b> La columna «Energización (0-2)» está vacía
-      en todas las filas, así que todos quedan a 0. Los proyectos que piden energizar (filas -ENERG) y las
-      restricciones de «nivel mínimo» no las podrá cumplir nadie y dejarán hueco.</div>`;
-  else if(sinTec>N/2)
-    h+=`<div class="rep adv x"><b>${sinTec} de ${N} supervisores sin ningún nivel de tecnología.</b>
-      Quedan a 0 en todo. El motor los podrá colocar, pero no contarán para ningún requisito técnico
-      ni ganarán puntos por especialidad, así que las plazas con nivel mínimo se repartirán entre
-      los ${N-sinTec} que sí lo traen.</div>`;
-  else if(sinTec)
-    h+=`<div class="rep adv">${sinTec} de ${N} supervisores sin ningún nivel de tecnología: quedan a 0.</div>`;
   h+=li("",`Horizonte de la app: <b>S${SEM[0].num}</b> a <b>S${SEM[HORIZONTE-1].num}</b>, 26 semanas desde el lunes de esta semana.`);
   if(imp.fuera.length)
     h+=`<div class="rep adv"><b>Fuera del horizonte.</b> Hay datos en ${imp.fuera.map(x=>"S"+x).join(", ")},
